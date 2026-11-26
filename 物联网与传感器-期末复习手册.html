@@ -1,0 +1,2351 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>物联网与传感网 · 期末复习手册</title>
+<style>
+:root{
+  --paper:#f4f1e9; --paper2:#efeade; --card:#fffdf7; --ink:#1c211d; --muted:#6d726c;
+  --line:#ded7c8; --line2:#eae4d6;
+  --teal:#0e6f63; --teal-l:#e3f0ec; --amber:#a9701e; --amber-l:#f7ecd9;
+  --red:#a83f38; --red-l:#f8e6e3; --indigo:#3b4a86; --indigo-l:#e7e9f5;
+  --plum:#7a3d63; --plum-l:#f2e6ee;
+  --shadow:0 1px 2px rgba(30,28,22,.05),0 8px 24px -18px rgba(30,28,22,.35);
+  --serif:"Source Han Serif SC","Songti SC","SimSun",Georgia,"Times New Roman",serif;
+  --sans:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  --mono:"Cascadia Code","Consolas","SF Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.78;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background-image:radial-gradient(circle at 1px 1px,rgba(28,33,29,.05) 1px,transparent 0);background-size:22px 22px}
+.shell{position:relative;z-index:1;display:grid;grid-template-columns:236px minmax(0,1fr);max-width:1420px;margin:0 auto;gap:0}
+/* ---------- sidebar ---------- */
+.side{position:sticky;top:0;align-self:start;height:100vh;padding:34px 18px 24px 26px;display:flex;flex-direction:column;gap:18px;border-right:1px solid var(--line)}
+.brand{font-family:var(--serif);font-size:19px;letter-spacing:.04em;line-height:1.35}
+.brand b{display:block;font-size:11px;letter-spacing:.28em;color:var(--muted);font-family:var(--sans);font-weight:600;margin-bottom:6px}
+.nav{display:flex;flex-direction:column;gap:2px;font-size:13.5px;overflow:auto}
+.nav a{color:#3c423c;text-decoration:none;padding:7px 10px 7px 12px;border-left:2px solid transparent;border-radius:0 8px 8px 0;transition:.18s}
+.nav a:hover{background:var(--paper2)}
+.nav a.active{border-left-color:var(--teal);background:var(--teal-l);color:var(--teal);font-weight:600}
+.nav a span{color:var(--muted);font-size:11px;margin-right:7px;font-family:var(--mono)}
+.side-foot{margin-top:auto;font-size:11.5px;color:var(--muted);line-height:1.7}
+.side-foot .btn-print{display:inline-flex;align-items:center;gap:6px;margin-bottom:10px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer;font-size:12px;font-family:var(--sans)}
+.side-foot .btn-print:hover{border-color:var(--teal);color:var(--teal)}
+/* ---------- main ---------- */
+main{min-width:0;padding:0 0 90px}
+section{scroll-margin-top:24px}
+.wrap{padding:0 clamp(20px,4.5vw,68px)}
+/* ---------- hero ---------- */
+.hero{position:relative;padding:clamp(44px,6vw,84px) clamp(20px,4.5vw,68px) 40px;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-140px;width:520px;height:520px;border-radius:50%;
+  background:radial-gradient(circle,rgba(14,111,99,.13),transparent 62%);pointer-events:none}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.32em;color:var(--teal);text-transform:uppercase}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(34px,4.6vw,54px);line-height:1.18;margin:14px 0 10px;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero .sub{max-width:640px;color:#4b514b;font-size:15px}
+.blueprint{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px;max-width:760px}
+.bp{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 17px;box-shadow:var(--shadow)}
+.bp b{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--muted);font-weight:600;margin-bottom:6px}
+.bp strong{font-family:var(--serif);font-size:19px;font-weight:700}
+.bp p{margin:4px 0 0;font-size:12.5px;color:var(--muted);line-height:1.6}
+.bp .val{font-family:var(--serif);font-size:26px;color:var(--teal)}
+/* ---------- chapter header ---------- */
+.ch-head{display:flex;align-items:flex-end;gap:18px;padding:56px 0 8px;border-bottom:1px solid var(--line);margin-bottom:26px}
+.ch-no{font-family:var(--serif);font-size:56px;line-height:.85;color:var(--teal);opacity:.9;font-weight:700}
+.ch-title h2{margin:0;font-family:var(--serif);font-size:clamp(24px,2.6vw,31px);letter-spacing:.01em}
+.ch-title p{margin:6px 0 0;color:var(--muted);font-size:13px}
+.ch-head .ch-tag{margin-left:auto;font-size:11px;letter-spacing:.12em;color:var(--muted);font-family:var(--mono);white-space:nowrap;padding-bottom:6px;text-align:right}
+@media (max-width:900px){.ch-head{flex-wrap:wrap}.ch-head .ch-tag{white-space:normal;margin-left:0}}
+/* ---------- blocks ---------- */
+h3{font-family:var(--serif);font-size:20px;margin:42px 0 14px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;letter-spacing:.01em}
+h3::before{content:"";width:4px;height:19px;border-radius:2px;background:var(--teal);display:inline-block;flex:none}
+h3 .ref{font-family:var(--mono);font-size:10.5px;color:var(--muted);font-weight:400;letter-spacing:.08em;margin-left:auto;flex:none;white-space:nowrap}
+  /* 时间轴（.timeline > .tl > .yr/b/.d） */
+  .timeline{position:relative;margin:14px 0 18px;padding-left:26px;border-left:2px solid #ded7c6}
+  .timeline .tl{position:relative;display:grid;grid-template-columns:124px 1fr;grid-template-rows:auto auto;column-gap:14px;row-gap:1px;padding:9px 0 10px;break-inside:avoid;page-break-inside:avoid}
+  .timeline .tl:not(:last-child){border-bottom:1px dashed #e6dfce}
+  .timeline .tl::before{content:"";position:absolute;left:-32px;top:16px;width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 3px #f4f1e9}
+  .timeline .yr{grid-column:1;grid-row:1;font-size:12.5px;font-weight:700;color:var(--amber);line-height:1.55;letter-spacing:.02em}
+  .timeline .tl > b{grid-column:2;grid-row:1;font-size:14.5px;line-height:1.55}
+  .timeline .d{grid-column:2;grid-row:2;font-size:13.5px;color:#4a5348;line-height:1.72}
+  @media (max-width:700px){.timeline .tl{grid-template-columns:1fr}.timeline .tl > b{grid-column:1;grid-row:2}.timeline .d{grid-column:1;grid-row:3}}
+h4{font-size:15px;margin:22px 0 8px;font-weight:700}
+p{margin:10px 0}
+ul,ol{margin:10px 0;padding-left:1.25em}
+li{margin:5px 0}
+li::marker{color:var(--teal)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow)}
+.card > h4:first-child{margin-top:0}
+.card p:last-child{margin-bottom:0}
+.lead{font-size:15.5px;color:#333934}
+.muted{color:var(--muted)}
+.center{text-align:center}
+.kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin-bottom:4px;display:block}
+/* accent cards */
+.tint-teal{background:var(--teal-l);border-color:#c6e0d9}
+.tint-amber{background:var(--amber-l);border-color:#e9d9bd}
+.tint-red{background:var(--red-l);border-color:#eed3cf}
+.tint-indigo{background:var(--indigo-l);border-color:#d6daee}
+.tint-plum{background:var(--plum-l);border-color:#e6d3df}
+/* memory chip */
+.mem{position:relative;border-left:3px solid var(--amber);background:linear-gradient(180deg,#fffaf0,#fffdf7);border-radius:0 12px 12px 0;padding:14px 52px 14px 18px;margin:16px 0;border-top:1px solid var(--line2);border-right:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.mem::before{content:"背";position:absolute;right:14px;top:10px;font-family:var(--serif);font-size:13px;color:var(--amber);opacity:.75}
+.mem b{color:var(--amber)}
+/* flow steps */
+.steps{counter-reset:s;display:grid;gap:10px;margin:16px 0}
+.step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 16px 11px 48px;line-height:1.72}
+.step::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:12px;font-family:var(--serif);font-size:15px;color:#fff;background:var(--teal);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:700}
+.step > .n{display:none}
+.step > div{min-width:0}
+.step > b:first-of-type{font-size:14px}
+.step strong{display:block;font-size:14px;margin-bottom:2px}
+.step span{color:#4a504a;font-size:13.5px}
+/* table */
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:14px 0;box-shadow:var(--shadow)}
+.tbl th,.tbl td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line2)}
+.tbl thead th{background:#eee9dc;font-family:var(--sans);font-weight:700;font-size:12.5px;letter-spacing:.03em;color:#3a3f3a;border-bottom:1px solid var(--line)}
+.tbl tbody tr:last-child td{border-bottom:none}
+.tbl tbody tr:nth-child(even){background:#fdfbf4}
+.tbl td.term{font-weight:700;white-space:nowrap}
+.tbl code{font-family:var(--mono);font-size:12.5px;background:#efeade;padding:1px 5px;border-radius:4px}
+/* formula */
+.formula{background:#14211d;color:#e7f3ee;border-radius:12px;padding:14px 18px;margin:14px 0;font-family:var(--mono);font-size:13.5px;line-height:2;overflow-x:auto;box-shadow:var(--shadow)}
+.formula .lbl{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.16em;color:#8fbdb1;margin-bottom:4px}
+.formula em{color:#f0c987;font-style:normal}
+.formula .note{display:block;color:#a9c3bb;font-size:12px;font-family:var(--sans);margin-top:6px;line-height:1.7}
+/* svg figure */
+figure{margin:20px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 10px;box-shadow:var(--shadow)}
+figure svg{display:block;width:100%;height:auto;max-width:100%}
+figcaption{font-size:12px;color:var(--muted);text-align:center;margin-top:8px;line-height:1.6}
+figcaption b{color:#3a3f3a}
+/* pills */
+.pills{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.pill{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--paper2);border:1px solid var(--line);color:#41473f;white-space:nowrap}
+.pill.t{background:var(--teal-l);border-color:#c6e0d9;color:var(--teal)}
+.pill.a{background:var(--amber-l);border-color:#e9d9bd;color:var(--amber)}
+.pill.r{background:var(--red-l);border-color:#eed3cf;color:var(--red)}
+/* callout */
+.callout{position:relative;border-radius:12px;padding:12px 16px 12px 56px;margin:14px 0;font-size:13.5px;background:#fbf6e8;border:1px solid #ecdfba;line-height:1.78}
+.callout .ic{position:absolute;left:14px;top:12px;font-family:var(--serif);font-weight:700;color:var(--amber);font-size:15px;line-height:1.6;max-width:36px}
+.callout.warn{background:#fdf0ee;border-color:#f0d6d1}.callout.warn .ic{color:var(--red)}
+.callout.info{background:#eef4f2;border-color:#cfe3dd}.callout.info .ic{color:var(--teal)}
+/* tags inline */
+.tag{display:inline-block;font-size:11px;font-family:var(--mono);letter-spacing:.06em;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-left:6px;vertical-align:2px}
+/* quiz */
+.quiz-cover{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 6px}
+.quiz-cover button{font-family:var(--sans);font-size:12.5px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;color:#3c423c}
+.quiz-cover button:hover{border-color:var(--teal);color:var(--teal)}
+.q-table td.ans{color:var(--teal);font-weight:600;transition:.2s}
+body.hide-ans .q-table td.ans{filter:blur(5px);user-select:none;cursor:pointer}
+.q-table td.ans.reveal{filter:none!important}
+/* checklist */
+.check{display:grid;gap:6px}
+.check label{display:grid;grid-template-columns:20px 1fr;gap:10px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13.5px;cursor:pointer;transition:.15s}
+.check label:hover{border-color:#c9c1ae}
+.check input{margin-top:4px;accent-color:var(--teal)}
+.check input:checked + span{color:#9b9e97;text-decoration:line-through}
+/* footer */
+.foot{margin-top:70px;padding:26px clamp(20px,4.5vw,68px) 0;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:1080px){
+  .shell{grid-template-columns:1fr}
+  .side{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line);padding:20px}
+  .nav{flex-direction:row;flex-wrap:wrap}
+  .nav a{border-left:none;border-bottom:2px solid transparent;border-radius:8px 8px 0 0}
+  .nav a.active{border-left:none;border-bottom-color:var(--teal)}
+  .side-foot{margin-top:0}
+  .g3,.blueprint{grid-template-columns:1fr}
+  .g2{grid-template-columns:1fr}
+}
+@media print{
+  @page{size:A4;margin:13mm 13mm 15mm}
+  body{background:#fff;font-size:10.5pt;line-height:1.62}
+  body::before{display:none}
+  .shell{display:block;max-width:none}
+  .side,.quiz-cover button{display:none!important}
+  main{padding:0}
+  .wrap{padding:0}
+  .hero{padding:0 0 12pt}
+  .hero h1{font-size:30pt}
+  .blueprint{margin-top:12pt;gap:8pt}
+  .bp{box-shadow:none}
+  .card,figure,.tbl,.mem,.step{box-shadow:none}
+  .ch-head{break-before:page;page-break-before:always;padding-top:0}
+  h3{break-after:avoid;page-break-after:avoid;margin-top:16pt}
+  .ch-head{flex-wrap:wrap}
+  .ch-head .ch-tag{white-space:normal;margin-left:auto;max-width:62%;text-align:right}
+  .card,figure,.step,.mem,.formula,.callout,.check label,.timeline li{break-inside:avoid;page-break-inside:avoid}
+  .tbl{break-inside:auto;page-break-inside:auto}
+  .tbl td,.tbl th{orphans:2;widows:2}
+  .grid{break-inside:auto;page-break-inside:auto}
+  .grid.g2,.grid.g3{break-inside:avoid;page-break-inside:avoid}
+  /* 打印时视口宽度 < 1080px，会把 .g2/.g3 压成单列——这里按设计意图恢复多列 */
+  .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .timeline{break-inside:avoid;page-break-inside:avoid}
+  .tbl thead{display:table-header-group}
+  h2,h4{break-after:avoid;page-break-after:avoid}
+  figcaption{break-before:avoid;page-break-before:avoid}
+  .formula{background:#14211d!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .tbl thead th,.pill,.tint-teal,.tint-amber,.tint-red,.tint-indigo,.tint-plum,.callout{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  a{color:inherit;text-decoration:none}
+  body.hide-ans .q-table td.ans{filter:none}
+  .foot{break-before:auto}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="side">
+  <div class="brand"><b>FINAL REVIEW</b>物联网与传感网<br>期末复习手册</div>
+  <nav class="nav" id="nav">
+    <a href="#map"><span>00</span>考试地图</a>
+    <a href="#ch1"><span>01</span>绪论 · 感知</a>
+    <a href="#ch2"><span>02</span>无线局域网</a>
+    <a href="#ch3"><span>03</span>无线传感网</a>
+    <a href="#ch4"><span>04</span>工业互联网 · 大模型</a>
+    <a href="#ch5"><span>05</span>端边协同 · 具身智能</a>
+    <a href="#exam"><span>06</span>综合题模板</a>
+    <a href="#quiz"><span>07</span>课堂练习 21 题</a>
+    <a href="#check"><span>08</span>考前自检</a>
+  </nav>
+  <div class="side-foot">
+    <button class="btn-print" onclick="window.print()">⎙ 打印 / 导出 PDF</button>
+    <div>共 5 章 · 约 40 个考点<br>标注页码可回看原课件</div>
+  </div>
+</aside>
+<main>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="eyebrow">中国矿业大学 · 计算机学院 · 物联网与传感网</div>
+  <h1>从<em>感知</em>到<em>智能</em><br>一页读懂整门课</h1>
+  <p class="sub">依据老师给出的《总复习》考点逐条整理：先给「背什么」，再给「怎么理解」——每个考点配一句话答案、对比表或示意图，页码标注可回看原课件。</p>
+
+  <div class="blueprint">
+    <div class="bp">
+      <b>PART Ⅰ · 简答</b>
+      <div class="val">40<span style="font-size:13px;color:var(--muted);font-family:var(--sans)"> 分 / 5 题</span></div>
+      <p>基本概念与基本知识，一题 8 分左右。答「定义 + 3~4 个要点」即可拿满。</p>
+    </div>
+    <div class="bp">
+      <b>PART Ⅱ · 分析</b>
+      <div class="val">35<span style="font-size:13px;color:var(--muted);font-family:var(--sans)"> 分 / 3 题</span></div>
+      <p>比较、推演类：RSSI vs CSI、为何 CSMA/CD 不适用、定位误差、时间同步。</p>
+    </div>
+    <div class="bp">
+      <b>PART Ⅲ · 综合</b>
+      <div class="val">25<span style="font-size:13px;color:var(--muted);font-family:var(--sans)"> 分 / 2 题</span></div>
+      <p>没有标准答案的开放设计题（如「大模型 + 物联网」方案），给架构就能得分。</p>
+    </div>
+  </div>
+</header>
+
+<!-- ============ 00 考试地图 ============ -->
+<section id="map">
+  <div class="wrap">
+    <div class="ch-head">
+      <div class="ch-no">00</div>
+      <div class="ch-title"><h2>考试地图：这 40 个考点怎么分布</h2><p>先看清「分值结构 → 答题策略」，再按章节逐个击破</p></div>
+      <div class="ch-tag">MAP</div>
+    </div>
+
+    <div class="grid g3">
+      <div class="card tint-teal">
+        <span class="kicker">Strategy</span>
+        <h4>简答题：写「定义 + 分点」</h4>
+        <p class="muted" style="font-size:13.5px">阅卷按点给分。开头一句定义定性，随后 3~4 个短要点，一点一行、用序号。宁短勿乱，关键词必须出现（如 SIFS、隐蔽终端、CSI 子载波）。</p>
+      </div>
+      <div class="card tint-amber">
+        <span class="kicker">Strategy</span>
+        <h4>分析题：写「机制 + 后果」</h4>
+        <p class="muted" style="font-size:13.5px">凡是「为什么 / 比较 / 计算」题，必须给出因果链：现象 → 原因 → 导致的问题 → 现有解法。能画一笔示意图就画，图本身就是分。</p>
+      </div>
+      <div class="card tint-indigo">
+        <span class="kicker">Strategy</span>
+        <h4>综合题：写「分层架构」</h4>
+        <p class="muted" style="font-size:13.5px">送分题也要有骨架：场景痛点 → 端/边/云三层架构 → 关键技术 → 指标与价值 → 挑战。按这个五段式写，两页纸稳拿 20+。</p>
+      </div>
+    </div>
+
+    <h3>三条主线，串起全部内容<span class="ref">IoT = 感知层 · 网络层 · 智能计算层</span></h3>
+    <figure>
+      <svg viewBox="0 0 860 250" role="img" aria-label="物联网三层模型与对应章节">
+        <defs>
+          <marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#6d726c"/></marker>
+        </defs>
+        <g font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif">
+          <!-- layer 1 -->
+          <rect x="30" y="40" width="240" height="150" rx="14" fill="#e3f0ec" stroke="#0e6f63" stroke-opacity=".45"/>
+          <text x="150" y="70" text-anchor="middle" font-size="17" font-weight="700" fill="#0e6f63">感知层</text>
+          <text x="150" y="93" text-anchor="middle" font-size="12" fill="#41564f">传感器 · RFID · 摄像头 · WiFi 信号</text>
+          <text x="150" y="115" text-anchor="middle" font-size="12" fill="#41564f">数据采集 / 识别 / 无线感知</text>
+          <text x="150" y="147" text-anchor="middle" font-size="11.5" fill="#7b8c86">第 1 章 · 感知技术</text>
+          <text x="150" y="167" text-anchor="middle" font-size="11.5" fill="#7b8c86">RSSI / CSI / 无源感知</text>
+
+          <!-- layer 2 -->
+          <rect x="310" y="40" width="240" height="150" rx="14" fill="#f7ecd9" stroke="#a9701e" stroke-opacity=".45"/>
+          <text x="430" y="70" text-anchor="middle" font-size="17" font-weight="700" fill="#a9701e">网络层</text>
+          <text x="430" y="93" text-anchor="middle" font-size="12" fill="#5c503a">WLAN · WSN · 蜂窝网 · 工业以太网</text>
+          <text x="430" y="115" text-anchor="middle" font-size="12" fill="#5c503a">MAC 接入 / 路由 / 定位 / 时间同步</text>
+          <text x="430" y="147" text-anchor="middle" font-size="11.5" fill="#8d7c5f">第 2 章 · 无线局域网</text>
+          <text x="430" y="167" text-anchor="middle" font-size="11.5" fill="#8d7c5f">第 3 章 · 无线传感网</text>
+
+          <!-- layer 3 -->
+          <rect x="590" y="40" width="240" height="150" rx="14" fill="#e7e9f5" stroke="#3b4a86" stroke-opacity=".45"/>
+          <text x="710" y="70" text-anchor="middle" font-size="17" font-weight="700" fill="#3b4a86">智能计算层</text>
+          <text x="710" y="93" text-anchor="middle" font-size="12" fill="#3d4463">云 / 边 / 端协同 · 大数据 · 大模型</text>
+          <text x="710" y="115" text-anchor="middle" font-size="12" fill="#3d4463">数字孪生 / 工业互联网 / 具身智能</text>
+          <text x="710" y="147" text-anchor="middle" font-size="11.5" fill="#6d7391">第 4 章 · 工业互联网与大模型</text>
+          <text x="710" y="167" text-anchor="middle" font-size="11.5" fill="#6d7391">第 5 章 · 端边协同与具身智能</text>
+
+          <line x1="272" y1="115" x2="306" y2="115" stroke="#6d726c" stroke-width="1.6" marker-end="url(#ar)"/>
+          <line x1="552" y1="115" x2="586" y2="115" stroke="#6d726c" stroke-width="1.6" marker-end="url(#ar)"/>
+          <text x="430" y="222" text-anchor="middle" font-size="11.5" fill="#6d726c">数据向上流动（感知 → 传输 → 智能），控制命令向下流动 —— 每一层都要回答：采什么、怎么传、怎么算</text>
+        </g>
+      </svg>
+      <figcaption><b>图 0-1</b>　课程结构其实就对应物联网的三层参考模型，考试的五道简答题基本按层分布</figcaption>
+    </figure>
+
+    <div class="grid g2" style="margin-top:6px">
+      <div class="card">
+        <span class="kicker">Must-answer</span>
+        <h4>简答题高频 12 个</h4>
+        <div class="pills">
+          <span class="pill t">物联网特征</span><span class="pill t">传感器数据特点</span><span class="pill t">RSSI vs CSI</span>
+          <span class="pill t">CSMA/CD 不适用</span><span class="pill t">三类帧间间隔</span><span class="pill t">CSMA/CA 过程</span>
+          <span class="pill t">ZigZag</span><span class="pill t">节点组成</span><span class="pill t">定位分类</span>
+          <span class="pill t">NTP 局限</span><span class="pill t">时间同步分类</span><span class="pill t">内爆与重叠</span>
+        </div>
+      </div>
+      <div class="card">
+        <span class="kicker">Must-analyze</span>
+        <h4>分析题高频 6 个</h4>
+        <div class="pills">
+          <span class="pill a">隐藏终端</span><span class="pill a">ToA/TDOA/RTOF</span><span class="pill a">APIT / DV-Hop</span>
+          <span class="pill a">序列定位相似度</span><span class="pill a">工业互联网 vs 消费互联网</span><span class="pill a">边缘 AI vs 云 AI</span>
+        </div>
+      </div>
+    </div>
+
+    <h3>考前一页速览：这些数字必须记<span class="ref">数字题最容易「送分也最容易丢分」</span></h3>
+    <table class="tbl">
+      <thead><tr><th style="width:24%">关键字</th><th style="width:20%">数值 / 结论</th><th>记忆钩子</th></tr></thead>
+      <tbody>
+        <tr><td class="term">SIFS / PIFS / DIFS</td><td><code>10μs / 30μs / 50μs</code><br><span class="muted" style="font-size:12px">（802.11b 典型值）</span></td><td>SIFS 最短最高优先；DIFS = SIFS + 2×SlotTime（20μs 时隙）</td></tr>
+        <tr><td class="term">802.11b / g</td><td>11 / 54 Mbps</td><td>2.4 GHz 从 11 到 54，b 用 CCK、g 用 OFDM</td></tr>
+        <tr><td class="term">802.11n / ac</td><td>600 Mbps / 6.9 Gbps</td><td>n 引入 MIMO；ac 只做 5 GHz、80/160 MHz</td></tr>
+        <tr><td class="term">802.11ax(Wi‑Fi 6)</td><td>9.6 Gbps</td><td>OFDMA + 上行 MU‑MIMO + BSS Coloring</td></tr>
+        <tr><td class="term">RTS/CTS 阈值</td><td>DIFS 之后竞争</td><td>RTS 不是高优先级帧，否则就无法解决隐藏终端</td></tr>
+        <tr><td class="term">DV‑Hop</td><td>3 个阶段</td><td>跳数泛洪 → 平均每跳距离 → 三边/极大似然</td></tr>
+        <tr><td class="term">APIT</td><td>3 个步骤</td><td>PIT 测试 → APIT 聚合 → 重叠区重心</td></tr>
+        <tr><td class="term">时间同步</td><td>SRS / RRS 两类</td><td>发送者‑接收者（成对握手）/ 接收者‑接收者（监听信标）</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+<!-- ============ 01 绪论 ============ -->
+<section id="ch1">
+  <div class="wrap">
+    <div class="ch-head">
+      <div class="ch-no">01</div>
+      <div class="ch-title"><h2>绪论：物联网是什么，传感器数据长什么样</h2><p>背景与定义 · 概念模型 · 数据特点 · 无线感知方法</p></div>
+      <div class="ch-tag">感知层</div>
+    </div>
+
+    <h3>1.1　物联网的定义：一句话 + 三句话<span class="ref">绪论必考</span></h3>
+    <div class="card">
+      <p class="lead"><b>一句话定义：</b>物联网（IoT）是通过<b>射频识别、红外感应器、全球定位系统、激光扫描器</b>等信息传感设备，按约定的协议把<b>任何物品与互联网连接</b>起来，进行信息交换和通信，以实现<b>智能化识别、定位、跟踪、监控和管理</b>的一种网络。</p>
+      <p class="muted" style="font-size:13.5px">这句话来自 ITU 2005 年报告的经典表述，考场上写出「传感设备 + 约定协议 + 连入互联网 + 智能识别管理」四个要素即可。</p>
+    </div>
+
+    <div class="grid g3" style="margin-top:14px">
+      <div class="card tint-teal"><span class="kicker">Feature 01</span><h4>全面感知</h4><p class="muted" style="font-size:13.5px">利用 RFID、传感器、二维码、摄像头等随时随地获取物体的信息——解决「数据从哪来」。</p></div>
+      <div class="card tint-amber"><span class="kicker">Feature 02</span><h4>可靠传输</h4><p class="muted" style="font-size:13.5px">通过各类通信网络与互联网融合，把感知数据准确、实时地传出去——解决「数据怎么走」。</p></div>
+      <div class="card tint-indigo"><span class="kicker">Feature 03</span><h4>智能处理</h4><p class="muted" style="font-size:13.5px">利用云计算、大数据、AI 对海量数据进行分析处理，实现智能化的决策与控制——解决「数据怎么用」。</p></div>
+    </div>
+
+    <div class="mem"><b>记忆钩子：</b>感知（眼睛）— 传输（神经）— 处理（大脑）。三个特征正好对应下面概念模型的三层，答题时「特征」和「模型」可以互相印证，不容易忘。</div>
+
+    <h3>1.2　物联网概念模型：三层 + 两条流<span class="ref">老师口径：感知层 / 网络层 / 智能计算层</span></h3>
+    <figure>
+      <svg viewBox="0 0 840 300" role="img" aria-label="物联网概念模型三层结构">
+        <defs><marker id="ar2" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#0e6f63"/></marker></defs>
+        <g font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif">
+          <rect x="0" y="0" width="840" height="300" fill="none"/>
+          <!-- 应用层 -->
+          <rect x="200" y="24" width="440" height="62" rx="10" fill="#e7e9f5" stroke="#3b4a86" stroke-opacity=".35"/>
+          <text x="220" y="50" font-size="15" font-weight="700" fill="#3b4a86">应用层</text>
+          <text x="220" y="72" font-size="12" fill="#4b5172">智慧矿山 · 智能家居 · 智慧交通 · 工业互联网 · 数字孪生</text>
+          <!-- 网络层 -->
+          <rect x="150" y="112" width="540" height="62" rx="10" fill="#f7ecd9" stroke="#a9701e" stroke-opacity=".35"/>
+          <text x="170" y="138" font-size="15" font-weight="700" fill="#a9701e">网络层</text>
+          <text x="170" y="160" font-size="12" fill="#6b5a3c">WLAN / 蜂窝网 / WSN / 以太网 · 接入与传输 · 定位与时间同步</text>
+          <!-- 感知层 -->
+          <rect x="100" y="200" width="640" height="62" rx="10" fill="#e3f0ec" stroke="#0e6f63" stroke-opacity=".35"/>
+          <text x="120" y="226" font-size="15" font-weight="700" fill="#0e6f63">感知层</text>
+          <text x="120" y="248" font-size="12" fill="#41564f">传感器 · RFID · 二维码 · 摄像头 · WiFi/声波等无线信号 · 执行器</text>
+          <!-- 箭头 上行 -->
+          <line x1="420" y1="200" x2="420" y2="176" stroke="#0e6f63" stroke-width="2" marker-end="url(#ar2)"/>
+          <line x1="420" y1="112" x2="420" y2="88" stroke="#0e6f63" stroke-width="2" marker-end="url(#ar2)"/>
+          <text x="432" y="193" font-size="11.5" fill="#0e6f63">数据上行</text>
+          <text x="432" y="105" font-size="11.5" fill="#0e6f63">数据上行</text>
+          <!-- 下行 -->
+          <line x1="360" y1="88" x2="360" y2="112" stroke="#a83f38" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#ar2)"/>
+          <line x1="360" y1="176" x2="360" y2="200" stroke="#a83f38" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#ar2)"/>
+          <text x="228" y="105" font-size="11.5" fill="#a83f38">控制下行</text>
+          <text x="228" y="193" font-size="11.5" fill="#a83f38">控制下行</text>
+        </g>
+      </svg>
+      <figcaption><b>图 1-1</b>　三层概念模型：感知层「采」、网络层「传」、应用层「用」；数据向上、控制向下，构成闭环</figcaption>
+    </figure>
+
+    <div class="callout info"><div class="ic">辨</div><div><b>易混：</b>「感知层 / 网络层 / 应用层」是<b>概念模型</b>；而「感知层 / 网络层 / <b>智能计算层</b>」是老师课上的讲法，把应用层中「算」的部分单独提出来强调（云、边、AI）。两种说法答题都对，写清对应关系即可。</div></div>
+
+    <h3>1.3　传感器数据的主要特点<span class="ref">简答/分析常考，答 4~5 点即可</span></h3>
+    <table class="tbl">
+      <thead><tr><th style="width:20%">特点</th><th style="width:44%">含义</th><th>对系统的要求</th></tr></thead>
+      <tbody>
+        <tr><td class="term">海量性</td><td>节点多、采样频、长期连续运行，数据量呈爆炸式增长</td><td>需要压缩、边缘预处理、分层存储</td></tr>
+        <tr><td class="term">多模态 / 异构</td><td>数值、图像、声音、无线信号特征等格式与语义各不相同</td><td>统一时空基准、多模态融合</td></tr>
+        <tr><td class="term">时空相关性</td><td>数据自带采集时间与位置，邻近节点取值高度相关</td><td>时空索引、冗余消除、事件检测</td></tr>
+        <tr><td class="term">噪声与不确定性</td><td>低成本传感器精度低，受温漂、遮挡、干扰影响，存在缺失与异常</td><td>滤波、校准、容错与数据清洗</td></tr>
+        <tr><td class="term">冗余性</td><td>密集部署导致同一事件被多个节点重复记录</td><td>数据聚合（aggregation）、去重</td></tr>
+        <tr><td class="term">价值密度低</td><td>大量数据无用，真正有用的只是其中极少数片段</td><td>事件驱动采样、按需唤醒</td></tr>
+        <tr><td class="term">动态 / 流式</td><td>数据持续到达、无法一次性存储，具有时效性</td><td>流式计算、实时处理</td></tr>
+      </tbody>
+    </table>
+    <div class="mem"><b>口诀：</b>「<b>海、杂、时空、噪、冗、稀、流</b>」—— 海量、异构、时空相关、含噪、冗余、价值密度低、流式。七个字背下来，简答题按点铺开就是 7 分。</div>
+
+    <h3>1.4　无线感知：不用传感器也能「感知」<span class="ref">课件主线：Sensor-based → Sensorless</span></h3>
+    <p>课件把感知分成两大类：<b>有源（Sensor-based Sensing）</b>用专用传感器直接测量物理量；<b>无源（Sensorless Sensing）</b>不部署专用传感器，而是<b>利用环境中已有的无线信号</b>（WiFi、RFID、声波、可见光）被人或物扰动后产生的变化反推目标状态。</p>
+
+    <figure>
+      <svg viewBox="0 0 840 310" role="img" aria-label="无线感知原理示意图" style="max-width:660px;margin:0 auto;display:block">
+        <defs><marker id="ar3" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#a9701e"/></marker></defs>
+        <g font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif">
+          <!-- 发射机 -->
+          <rect x="44" y="118" width="72" height="58" rx="8" fill="#e3f0ec" stroke="#0e6f63" stroke-opacity=".5"/>
+          <text x="80" y="144" text-anchor="middle" font-size="13" font-weight="700" fill="#0e6f63">发射</text>
+          <text x="80" y="162" text-anchor="middle" font-size="11" fill="#41564f">TX</text>
+          <!-- 接收机 -->
+          <rect x="724" y="118" width="72" height="58" rx="8" fill="#e7e9f5" stroke="#3b4a86" stroke-opacity=".5"/>
+          <text x="760" y="144" text-anchor="middle" font-size="13" font-weight="700" fill="#3b4a86">接收</text>
+          <text x="760" y="162" text-anchor="middle" font-size="11" fill="#4b5172">RX</text>
+          <!-- 直射路径 -->
+          <path d="M116 147 L724 147" fill="none" stroke="#0e6f63" stroke-width="2" marker-end="url(#ar3)"/>
+          <text x="215" y="131" text-anchor="middle" font-size="11.5" fill="#0e6f63">直射路径 LOS（最强）</text>
+          <!-- 人体站在路径上（火柴人） -->
+          <circle cx="430" cy="76" r="14" fill="#fffdf7" stroke="#a83f38" stroke-width="2"/>
+          <line x1="430" y1="90" x2="430" y2="130" stroke="#a83f38" stroke-width="2"/>
+          <path d="M410 112 Q430 98 450 112" fill="none" stroke="#a83f38" stroke-width="2"/>
+          <line x1="430" y1="130" x2="416" y2="147" stroke="#a83f38" stroke-width="2"/>
+          <line x1="430" y1="130" x2="444" y2="147" stroke="#a83f38" stroke-width="2"/>
+          <text x="430" y="42" text-anchor="middle" font-size="12" fill="#a83f38">人体（扰动源）</text>
+          <!-- 反射 / 散射多径 -->
+          <path d="M116 176 C 300 236, 560 236, 724 176" fill="none" stroke="#a9701e" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ar3)"/>
+          <path d="M116 194 C 330 268, 520 268, 724 194" fill="none" stroke="#7a3d63" stroke-width="1.6" stroke-dasharray="5 4"/>
+          
+          <!-- 图例 -->
+          <line x1="80" y1="292" x2="122" y2="292" stroke="#0e6f63" stroke-width="2"/>
+          <text x="130" y="296" font-size="11" fill="#41564f">直射：能量最强</text>
+          <line x1="262" y1="292" x2="304" y2="292" stroke="#a9701e" stroke-width="1.8" stroke-dasharray="5 4"/>
+          <text x="312" y="296" font-size="11" fill="#41564f">多径：长度、相位随人改变</text>
+          <text x="560" y="296" font-size="11" fill="#6d726c">人一动 → 信道变 → 反演行为</text>
+        </g>
+      </svg>
+      <figcaption><b>图 1-2</b>　无源感知的核心：把「人」当成信道的一部分，用信道的变化反演人的行为、位置与生理状态</figcaption>
+    </figure>
+
+    <div class="callout"><div class="ic">思</div><div><b>为什么「无源」能感知：</b>无线信号在传播中带着环境信息——<b>多径叠加</b>让接收信号成为环境的函数；目标一动，各径的<b>幅度/相位/时延</b>随之变化，于是「信号即传感器」。这也是后面 RSSI 粗、CSI 细的根源：CSI 保留每个子载波的幅相，信息量远大于一个 RSSI 值。</div></div>
+
+    <h3>1.5　WiFi 雷达：四大优势与典型场景<span class="ref">简答/综合素材，能举例就加分</span></h3>
+
+    <div class="grid g2">
+      <div class="card">
+        <span class="kicker">Why WiFi</span>
+        <h4>WiFi 雷达的四大优势 <span class="tag">课件原文</span></h4>
+        <ul style="margin-bottom:0">
+          <li><b>Wireless</b>：无需布线，利用已有 WiFi 基础设施</li>
+          <li><b>Sensorless</b>：不需要部署专用传感器，复用通信设备</li>
+          <li><b>Contactless</b>：不用穿戴设备，对老人、儿童、病人友好</li>
+          <li><b>Through-wall &amp; Privacy-preserving</b>：可穿墙，且不采集图像，隐私风险低</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="kicker">Typical Apps</span>
+        <h4>典型应用场景</h4>
+        <ul style="margin-bottom:0">
+          <li>跌倒检测、睡眠质量评估、呼吸/心率监测</li>
+          <li>手势识别、人体跟踪（Widar 系列）、身份识别</li>
+          <li>入侵检测、资产安全、门禁与家居控制</li>
+          <li>跨场景感知、相似液体识别（RFID）、矿山皮带异物检测、群智感知</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <span class="kicker">第 1 章速记 · 考前 60 秒</span>
+      <div class="grid g3" style="margin:6px 0 0">
+        <ul style="margin-bottom:0">
+          <li><b>定义四要素</b>：传感设备 + 约定协议 + 接入互联网 + 智能识别/定位/跟踪/监控</li>
+          <li><b>三大特征</b>：全面感知 · 可靠传输 · 智能处理</li>
+        </ul>
+        <ul style="margin-bottom:0">
+          <li><b>三层模型</b>：感知层（采）→ 网络层（传）→ 智能计算层（算）</li>
+          <li><b>数据七特点</b>：海、杂、时空、噪、冗、稀、流</li>
+        </ul>
+        <ul style="margin-bottom:0">
+          <li><b>两条路线</b>：有源 Sensor-based vs 无源 Sensorless</li>
+          <li><b>无源一句话</b>：人一动 → 多径变 → 信道变 → 反演行为</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ============ 02 无线局域网 ============ -->
+<section id="ch2">
+  <style>#ch2 table tr{break-inside:avoid;page-break-inside:avoid}</style>
+  <div class="wrap">
+    <div class="ch-head">
+      <div class="ch-no">02</div>
+      <div class="ch-title"><h2>无线局域网：从 WiFi 到 CSMA/CA</h2><p>发展历程 · RSSI 与 CSI · 信号传播 · MAC 协议 · ZigZag</p></div>
+      <div class="ch-tag">网络层</div>
+    </div>
+
+    <h3>2.1　WLAN 的组成：四个部件<span class="ref">课堂练习原题</span></h3>
+<figure>
+    <svg viewBox="0 0 700 296" role="img" aria-label="WLAN 组成结构">
+      <g font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif">
+        <text x="34" y="40" font-size="15" fill="#3b4a86">分布式系统 DS（有线骨干网 / 交换机）</text>
+        <line x1="34" y1="78" x2="666" y2="78" stroke="#3b4a86" stroke-width="3" stroke-opacity=".5"/>
+        <rect x="116" y="60" width="116" height="36" rx="8" fill="#f7ecd9" stroke="#a9701e"/>
+        <text x="174" y="84" text-anchor="middle" font-size="15" font-weight="700" fill="#a9701e">AP 接入点</text>
+        <rect x="298" y="57" width="144" height="42" rx="8" fill="#e7e9f5" stroke="#3b4a86"/>
+        <text x="370" y="84" text-anchor="middle" font-size="14.5" font-weight="700" fill="#3b4a86">AC 无线控制器</text>
+        <rect x="550" y="60" width="116" height="36" rx="8" fill="#f7ecd9" stroke="#a9701e"/>
+        <text x="608" y="84" text-anchor="middle" font-size="15" font-weight="700" fill="#a9701e">AP 接入点</text>
+        <text x="370" y="122" text-anchor="middle" font-size="12.5" fill="#4b5172">管理 FIT AP / STA（CAPWAP）</text>
+        <line x1="174" y1="96" x2="174" y2="116" stroke="#0e6f63" stroke-dasharray="3 4"/>
+        <path d="M134 134 Q174 100 214 134" fill="none" stroke="#0e6f63" stroke-width="1.8"/>
+        <path d="M120 152 Q174 110 228 152" fill="none" stroke="#0e6f63" stroke-width="1.8" stroke-opacity=".7"/>
+        <path d="M106 170 Q174 120 242 170" fill="none" stroke="#0e6f63" stroke-width="1.8" stroke-opacity=".45"/>
+        <line x1="160" y1="166" x2="154" y2="232" stroke="#0e6f63" stroke-dasharray="3 4" stroke-opacity=".6"/>
+        <line x1="198" y1="166" x2="232" y2="232" stroke="#0e6f63" stroke-dasharray="3 4" stroke-opacity=".6"/>
+        <path d="M544 178 Q608 140 672 178" fill="none" stroke="#0e6f63" stroke-width="1.8" stroke-opacity=".55"/>
+        <text x="608" y="138" text-anchor="middle" font-size="12.5" fill="#0e6f63">BSS（基本服务集）</text>
+        <line x1="608" y1="168" x2="608" y2="232" stroke="#0e6f63" stroke-dasharray="3 4" stroke-opacity=".6"/>
+        <text x="276" y="198" font-size="14" fill="#0e6f63">无线介质 WM（2.4 / 5 / 6 GHz 电磁波）</text>
+        <rect x="118" y="232" width="72" height="34" rx="7" fill="#e3f0ec" stroke="#0e6f63"/>
+        <text x="154" y="255" text-anchor="middle" font-size="14" font-weight="700" fill="#0e6f63">STA</text>
+        <rect x="196" y="232" width="72" height="34" rx="7" fill="#e3f0ec" stroke="#0e6f63"/>
+        <text x="232" y="255" text-anchor="middle" font-size="14" font-weight="700" fill="#0e6f63">STA</text>
+        <rect x="572" y="232" width="72" height="34" rx="7" fill="#e3f0ec" stroke="#0e6f63"/>
+        <text x="608" y="255" text-anchor="middle" font-size="14" font-weight="700" fill="#0e6f63">STA</text>
+      </g>
+    </svg>
+    <figcaption><b>图 2-1</b>　WLAN 四要素：<b>STA</b>（站）、<b>AP</b>（接入点）、<b>WM</b>（无线介质）、<b>DS</b>（分布式系统）；AP 覆盖的圈子叫 BSS</figcaption>
+    </figure>
+    <div class="card">
+      <ul style="margin-bottom:0">
+        <li><b>STA（Station，站）</b>：带无线网卡的终端，是网络的「端点」</li>
+        <li><b>AP（Access Point，接入点）</b>：把无线终端接入有线 LAN 的桥，BSS 的中心</li>
+        <li><b>WM（Wireless Medium，无线介质）</b>：自由空间的电磁波信道</li>
+        <li><b>DS（Distribution System，分布式系统）</b>：连接多个 AP 的骨干，通常是以太网</li>
+      </ul>
+      <p class="muted" style="font-size:13px;margin:10px 0 0">图中 AC（无线控制器）是集中管理瘦 AP 的扩展设备，不算 802.11 四要素。</p>
+    </div>
+    <div class="mem"><b>填空秒答：</b>「无线局域网由 <b>站 STA、接入点 AP、无线介质 WM、分布式系统 DS</b> 四部分组成。」——四个词按顺序背，考场直接默写。</div>
+
+        <div class="card" style="margin-top:14px">
+      <h4 style="margin-top:0">两种组网形态</h4>
+      <ul style="margin-bottom:0">
+        <li><b>基础结构（Infrastructure）</b>：终端都经 AP 接入 DS；多个 BSS 用 DS 连成 <b>ESS</b>，共用同一 SSID、支持漫游。</li>
+        <li><b>自组织（Ad-hoc / IBSS）</b>：终端直连、没有 AP，<b>不能接入 DS</b>。</li>
+      </ul>
+    </div>
+
+<h3>2.2　WiFi 发展历程：一条时间轴<span class="ref">简答常考</span></h3>
+    <div class="timeline">
+      <div class="tl"><span class="yr">1997</span><b>802.11</b><span class="d">首个标准：2.4 GHz，红外 + DSSS/FHSS</span></div>
+      <div class="tl"><span class="yr">1999</span><b>802.11b</b><span class="d">2.4 GHz，<b>11 Mbps</b>，覆盖好、成本低 → WiFi 真正普及</span></div>
+      <div class="tl"><span class="yr">1999</span><b>802.11a</b><span class="d">5 GHz，<b>54 Mbps</b>，速率高但穿透差、设备贵</span></div>
+      <div class="tl"><span class="yr">2003</span><b>802.11g</b><span class="d">2.4 GHz + OFDM，<b>54 Mbps</b>，兼顾速率与覆盖</span></div>
+      <div class="tl"><span class="yr">2009</span><b>802.11n（WiFi 4）</b><span class="d">引入 <b>MIMO</b> 与信道绑定，2.4 / 5 GHz 双频</span></div>
+      <div class="tl"><span class="yr">2013</span><b>802.11ac（WiFi 5）</b><span class="d">5 GHz 专用，<b>MU-MIMO</b>、256-QAM</span></div>
+      <div class="tl"><span class="yr">2019</span><b>802.11ax（WiFi 6）</b><span class="d"><b>OFDMA</b> + 1024-QAM，面向高密场景</span></div>
+    </div>
+    <div class="callout info"><div class="ic">史</div><div><b>课件按「四代」讲：</b>① 1985 年 FCC 开放 ISM 频段；② 基于 IEEE 802.11 标准；③ 802.11b/a/g 产品普及；④ 802.11n 及以后。<b>问「几代」按四代答，问 WiFi 4/5/6 才按 n/ac/ax 答。</b></div></div>
+    <p class="muted" style="font-size:13.5px;margin-top:8px">越来越快的三条腿：更宽的频谱、更多天线（MIMO/MU-MIMO）、更高阶调制（QAM）+ OFDMA 让多用户共享子载波。</p>
+
+    <h3>2.3　RSSI 与 CSI：同一个 WiFi，两种「眼睛」<span class="ref">必考对比</span></h3>
+    <table class="tbl">
+      <thead><tr><th style="width:13%">维度</th><th style="width:44%">RSSI（接收信号强度指示）</th><th>CSI（信道状态信息）</th></tr></thead>
+      <tbody>
+        <tr><td class="term">本质</td><td>MAC 层读到的<b>一个标量</b>（dBm），所有子载波、所有多径<b>叠加后的总功率</b></td><td>物理层每个<b>子载波</b>上的幅值与相位，是一个多维复数矩阵</td></tr>
+        <tr><td class="term">粒度</td><td>粗。多径叠加后被「平均」掉，微小动作淹没在噪声里</td><td>细。能分辨多径、刻画频率选择性衰落，可感知厘米级位移</td></tr>
+        <tr><td class="term">稳定性</td><td>同一位置也波动，受功率控制、遮挡影响</td><td><b>固定位置稳定，相邻位置不同</b> → 天然适合做「指纹」</td></tr>
+        <tr><td class="term">获取</td><td>易。普通网卡 API 直接读，不用改驱动</td><td>难。需专业信道测量设备，或<b>修改网卡/网关驱动</b>才能导出</td></tr>
+        <tr><td class="term">用途</td><td>粗略测距、存在检测、粗定位</td><td>手势/呼吸/跌倒识别、精细定位、穿墙成像</td></tr>
+      </tbody>
+    </table>
+    <figure>
+      <svg viewBox="0 0 840 200" role="img" aria-label="RSSI 与 CSI 波形对比">
+        <g font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif">
+          <text x="30" y="24" font-size="12.5" font-weight="700" fill="#a9701e">RSSI：一条粗线，起伏有限</text>
+          <line x1="40" y1="120" x2="360" y2="120" stroke="#cfc9b8"/>
+          <polyline points="40,100 70,96 100,104 130,92 160,99 190,90 220,101 250,95 280,103 310,94 340,100 360,97" fill="none" stroke="#a9701e" stroke-width="2.4"/>
+          <text x="30" y="150" font-size="11" fill="#6d726c">所有子载波叠加成一个数 → 细节丢失</text>
+
+          <text x="440" y="24" font-size="12.5" font-weight="700" fill="#0e6f63">CSI：每个子载波一条曲线</text>
+          <line x1="450" y1="120" x2="780" y2="120" stroke="#cfc9b8"/>
+          <polyline points="450,70 470,110 490,60 510,105 530,75 550,112 570,66 590,100 610,80 630,108 650,72 670,104 690,64 710,100 730,78 750,106 770,70" fill="none" stroke="#0e6f63" stroke-width="1.6" stroke-opacity=".9"/>
+          <polyline points="450,85 470,120 490,80 510,118 530,88 550,122 570,82 590,112 610,92 630,120 650,86 670,116 690,80 710,112 730,90 750,118 770,84" fill="none" stroke="#7a3d63" stroke-width="1.4" stroke-dasharray="4 3" stroke-opacity=".8"/>
+          <text x="440" y="150" font-size="11" fill="#6d726c">幅度 + 相位，逐子载波刻画信道 → 信息量大</text>
+        </g>
+      </svg>
+      <figcaption><b>图 2-2</b>　RSSI 只看「总音量」，CSI 相当于拿到「每个频段的均衡器曲线」</figcaption>
+    </figure>
+    <div class="mem"><b>一句话记忆：</b>RSSI 是「一维总功率」，CSI 是「多维信道指纹」——<b>RSSI 易得但粗，CSI 精细但难拿</b>。</div>
+
+    <h3>2.4　无线信号怎么走：五种传播方式<span class="ref">考点：直射 / 反射 / 折射 / 绕射 / 散射</span></h3>
+    <p>电磁波从发射端到接收端往往不止一条路，这几条典型路径决定了无线信道的「脾气」。</p>
+<figure>
+    <svg viewBox="0 0 700 300" role="img" aria-label="无线信号的五种传播方式">
+      <defs>
+        <marker id="arP5" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L7 3 L0 6 z" fill="#6d726c"/></marker>
+      </defs>
+      <g font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif">
+        <rect x="20" y="120" width="76" height="56" rx="8" fill="#e3f0ec" stroke="#0e6f63" stroke-opacity=".5"/>
+        <text x="58" y="146" text-anchor="middle" font-size="14" font-weight="700" fill="#0e6f63">发射</text>
+        <text x="58" y="164" text-anchor="middle" font-size="12" fill="#41564f">TX</text>
+        <rect x="604" y="120" width="76" height="56" rx="8" fill="#e7e9f5" stroke="#3b4a86" stroke-opacity=".5"/>
+        <text x="642" y="146" text-anchor="middle" font-size="14" font-weight="700" fill="#3b4a86">接收</text>
+        <text x="642" y="164" text-anchor="middle" font-size="12" fill="#4b5172">RX</text>
+        <line x1="120" y1="34" x2="580" y2="34" stroke="#8a8578" stroke-width="2"/>
+        <text x="120" y="24" font-size="11.5" fill="#8a8578">反射面（墙 / 金属）</text>
+        <polyline points="88,124 350,36 610,124" fill="none" stroke="#a9701e" stroke-width="1.7" stroke-dasharray="6 4"/>
+        <text x="500" y="66" font-size="13" fill="#a9701e" paint-order="stroke" stroke="#fffdf7" stroke-width="3">② 反射</text>
+        <line x1="96" y1="148" x2="604" y2="148" stroke="#0e6f63" stroke-width="2.4" marker-end="url(#arP5)"/>
+        <text x="150" y="168" font-size="13" font-weight="700" fill="#0e6f63" paint-order="stroke" stroke="#fffdf7" stroke-width="3">① 直射</text>
+        <rect x="268" y="96" width="15" height="120" fill="#9fc7d4" fill-opacity=".45" stroke="#5e8fa0"/>
+        <text x="276" y="90" text-anchor="middle" font-size="11.5" fill="#4a7a8a">玻璃</text>
+        <polyline points="96,182 268,184 283,202 604,202" fill="none" stroke="#4a7a8a" stroke-width="1.7"/>
+        <text x="314" y="220" font-size="13" fill="#4a7a8a" paint-order="stroke" stroke="#fffdf7" stroke-width="3">③ 折射</text>
+        <rect x="420" y="126" width="52" height="64" rx="4" fill="#d8d3c6" stroke="#8a8578"/>
+        <path d="M96,136 L412,116 Q424 105 436 105 L470 105 L604,154" fill="none" stroke="#7a3d63" stroke-width="1.7"/>
+        <text x="486" y="92" font-size="13" fill="#7a3d63" paint-order="stroke" stroke="#fffdf7" stroke-width="3">④ 绕射</text>
+        <circle cx="512" cy="240" r="9" fill="#cfc9b8"/>
+        <g stroke="#a83f38" stroke-width="1.3">
+          <line x1="521" y1="234" x2="533" y2="224"/><line x1="503" y1="233" x2="492" y2="221"/>
+          <line x1="520" y1="247" x2="532" y2="256"/><line x1="506" y1="247" x2="497" y2="258"/>
+        </g>
+        <path d="M96,188 C 240 236, 420 248, 503 242" fill="none" stroke="#a83f38" stroke-width="1.6" stroke-dasharray="4 4"/>
+        <path d="M521 240 C 560 226, 588 200, 604 186" fill="none" stroke="#a83f38" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#arP5)"/>
+        <text x="300" y="284" font-size="12.5" fill="#a83f38" paint-order="stroke" stroke="#fffdf7" stroke-width="3">⑤ 散射（粗糙面 / 雨雾向四周散开）</text>
+      </g>
+    </svg>
+    <figcaption><b>图 2-3</b>　五种传播方式叠加起来就是<b>多径</b>：同一条信号经多条路径先后到达接收端</figcaption>
+    </figure>
+    <div class="grid g2">
+      <div class="card">
+        <h4 style="margin-top:0">五种方式</h4>
+        <ul style="margin-bottom:0">
+          <li><b>直射（LOS）</b>：无遮挡直达，能量最强、最稳定</li>
+          <li><b>反射</b>：碰到远大于波长的光滑面（墙、地面、金属）弹回</li>
+          <li><b>折射</b>：穿过不同介质（玻璃、水）时方向改变，路径变长</li>
+          <li><b>绕射（衍射）</b>：擦过障碍边缘时能量拐进阴影区——「看不见也能通」</li>
+          <li><b>散射</b>：遇到粗糙面、雨雾、树叶（尺寸与波长相当），能量向四周散开</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4 style="margin-top:0">后果：多径效应</h4>
+        <p style="margin:0 0 6px">同一信号沿多条路径到达，<b>长度不同 → 到达时刻与相位不同</b>，叠加后可能增强，也可能<b>深衰落</b>（频率选择性衰落）。</p>
+        <p class="muted" style="font-size:13px;margin:0">这解释了三件事：RSSI 为什么抖、CSI 为什么能当「指纹」、「信号强度 ↔ 距离」为什么不可靠。</p>
+      </div>
+    </div>
+
+    <h3>2.5　无线 MAC 的三个「坑」<span class="ref">CSMA/CD 为什么不适用</span></h3>
+<div class="card tint-red" style="margin-top:0">
+      <h4 style="margin-top:0">隐蔽站问题（Hidden Terminal）</h4>
+      <figure style="margin:8px 0 4px">
+        <svg viewBox="0 0 700 212" role="img" aria-label="隐蔽站问题示意">
+          <defs><marker id="arH2" markerWidth="10" markerHeight="10" refX="7" refY="3.2" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L7 3.2 L0 6.4 z" fill="#0e6f63"/></marker></defs>
+          <g font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif">
+            <ellipse cx="200" cy="106" rx="175" ry="70" fill="#a83f38" fill-opacity=".05" stroke="#a83f38" stroke-opacity=".32" stroke-dasharray="6 5"/>
+            <ellipse cx="520" cy="106" rx="175" ry="70" fill="#a83f38" fill-opacity=".05" stroke="#a83f38" stroke-opacity=".32" stroke-dasharray="6 5"/>
+            <line x1="226" y1="106" x2="318" y2="106" stroke="#0e6f63" stroke-width="2.6" marker-end="url(#arH2)"/>
+            <line x1="494" y1="106" x2="382" y2="106" stroke="#0e6f63" stroke-width="2.6" marker-end="url(#arH2)"/>
+            <circle cx="200" cy="106" r="26" fill="#fffdf7" stroke="#1c211d" stroke-width="1.8"/><text x="200" y="113" text-anchor="middle" font-size="15">A</text>
+            <circle cx="350" cy="106" r="26" fill="#fffdf7" stroke="#1c211d" stroke-width="1.8"/><text x="350" y="113" text-anchor="middle" font-size="15">B</text>
+            <circle cx="520" cy="106" r="26" fill="#fffdf7" stroke="#1c211d" stroke-width="1.8"/><text x="520" y="113" text-anchor="middle" font-size="15">C</text>
+            <text x="200" y="50" text-anchor="middle" font-size="12.5" fill="#a83f38">A 的覆盖</text>
+            <text x="520" y="50" text-anchor="middle" font-size="12.5" fill="#a83f38">C 的覆盖</text>
+            <text x="350" y="198" text-anchor="middle" font-size="15" fill="#a83f38">A、C 的范围都盖住 B，却够不到对方 → 同时发 B 就撞</text>
+          </g>
+        </svg>
+      </figure>
+          </div>
+    <div class="card tint-amber" style="margin-top:14px">
+      <h4 style="margin-top:0">暴露站问题（Exposed Terminal）</h4>
+      <figure style="margin:8px 0 4px">
+        <svg viewBox="0 0 700 212" role="img" aria-label="暴露站问题示意">
+          <defs><marker id="arE2" markerWidth="10" markerHeight="10" refX="7" refY="3.2" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L7 3.2 L0 6.4 z" fill="#0e6f63"/></marker></defs>
+          <g font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif">
+            <ellipse cx="280" cy="106" rx="215" ry="70" fill="#a9701e" fill-opacity=".06" stroke="#a9701e" stroke-opacity=".32" stroke-dasharray="6 5"/>
+            <ellipse cx="470" cy="106" rx="200" ry="70" fill="#0e6f63" fill-opacity=".05" stroke="#0e6f63" stroke-opacity=".3" stroke-dasharray="6 5"/>
+            <line x1="256" y1="106" x2="146" y2="106" stroke="#0e6f63" stroke-width="2.6" marker-end="url(#arE2)"/>
+            <line x1="494" y1="106" x2="596" y2="106" stroke="#a83f38" stroke-width="2.6" stroke-dasharray="6 4"/>
+            <circle cx="120" cy="106" r="24" fill="#fffdf7" stroke="#1c211d" stroke-width="1.8"/><text x="120" y="113" text-anchor="middle" font-size="15">A</text>
+            <circle cx="280" cy="106" r="24" fill="#fffdf7" stroke="#1c211d" stroke-width="1.8"/><text x="280" y="113" text-anchor="middle" font-size="15">B</text>
+            <circle cx="470" cy="106" r="24" fill="#fffdf7" stroke="#1c211d" stroke-width="1.8"/><text x="470" y="113" text-anchor="middle" font-size="15">C</text>
+            <circle cx="620" cy="106" r="24" fill="#fffdf7" stroke="#1c211d" stroke-width="1.8"/><text x="620" y="113" text-anchor="middle" font-size="15">D</text>
+            <text x="205" y="50" text-anchor="middle" font-size="12.5" fill="#a9701e">B 的覆盖</text>
+            <text x="520" y="50" text-anchor="middle" font-size="12.5" fill="#0e6f63">C 的覆盖</text>
+            <text x="350" y="198" text-anchor="middle" font-size="15" fill="#a9701e">C 听到 B 忙就不发，可 A 根本不在 C 的范围内 → 白等</text>
+          </g>
+        </svg>
+      </figure>
+          </div>
+    <div class="card tint-red" style="margin-top:14px">
+      <h4 style="margin-top:0">为什么 CSMA/CD 不能直接搬到无线？<span class="tag">三条理由，按点给分</span></h4>
+      <ol style="margin:2px 0 0;padding-left:20px">
+        <li><b>「边听边发」代价太大</b>：无线设备同时收发需要昂贵的天线/射频隔离，做不到像有线那样边发边测电压。</li>
+        <li><b>「本节点没冲突」≠「接收端没冲突」</b>：隐蔽站使发送方检测不到远端碰撞，冲突检测直接失效。</li>
+        <li><b>冲突「检测到也没用」</b>：信号衰减快，碰撞往往发生在接收端，等发送方察觉数据已浪费——不如事先<b>避免</b>（Collision Avoidance）。</li>
+      </ol>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h4 style="margin-top:0">另外两个常被顺带问的「经典问题」</h4>
+      <ul style="margin-bottom:0">
+        <li><b>近远效应</b>：近处站信号强、远处站弱，AP 处弱信号被强信号压住（信噪比不足），远处站几乎抢不到信道 → 需要功率控制。</li>
+        <li><b>干扰</b>：相邻 AP 同频/邻频、微波炉与蓝牙等非 WiFi 设备，都会抬高噪声底 → 丢包、速率回退。</li>
+      </ul>
+    </div>
+    <div class="mem"><b>CSMA/CD 四句话（有线）：</b>先听后发 → 边听边发 → 冲突停止 → 延迟重发。<b>无线改成：「先听后发 + 避免冲突 + 确认重传」</b>，即 CSMA/CA（CA = Collision Avoidance）。</div>
+
+    <h3>2.6　CSMA/CA：先预约，再说话<span class="ref">原理 + 过程，大题</span></h3>
+    <div class="grid g2">
+      <div class="card">
+        <h4 style="margin-top:0">两种「载波监听」</h4>
+        <ul style="margin-bottom:0">
+          <li><b>物理载波监听</b>：在空中接口测信号强度是否超过门限，判断信道忙闲</li>
+          <li><b>虚拟载波监听（NAV）</b>：源站在 MAC 帧头「持续时间」字段声明要占到什么时候（含 ACK），其他站据此设 <b>NAV 计时器</b>，到点前不发——「收到通知后自觉闭嘴」</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4 style="margin-top:0">为什么还要随机退避</h4>
+        <p style="margin:0">信道由忙转闲时多个站可能同时发送，于是各自再等一个 <b>DIFS</b>，进入<b>争用窗口</b>随机取退避值倒数，谁先数到 0 谁发；<b>每冲突一次窗口翻倍</b>（指数退避），负载重时减少碰撞、负载轻时少等待。</p>
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step"><div class="n">1</div><div><b>听</b>：有帧要发 → 监听信道；空闲则等 <b>DIFS</b>，忙则等当前传输结束再等 DIFS。</div></div>
+      <div class="step"><div class="n">2</div><div><b>退避</b>：DIFS 后仍空闲 → 进入争用窗口倒数；每过一个空闲时隙减 1，信道变忙则<b>冻结计数</b>，再次空闲继续。</div></div>
+      <div class="step"><div class="n">3</div><div><b>预约（可选）</b>：数据较大先发 <b>RTS</b>，AP 回 <b>CTS</b>（复制持续时间），邻居听到 CTS 就设 NAV 闭嘴 → 解决隐蔽站。</div></div>
+      <div class="step"><div class="n">4</div><div><b>发 + 确认</b>：收到 CTS 后等 <b>SIFS</b> 发数据；接收方正确收到后等 SIFS 回 <b>ACK</b>。</div></div>
+      <div class="step"><div class="n">5</div><div><b>没收到 ACK</b>：判定失败 → 窗口翻倍、重新退避重传；超过重传上限则丢弃并上报。</div></div>
+    </div>
+
+<figure>
+    <svg viewBox="0 0 700 292" role="img" aria-label="RTS CTS 四次握手时序图">
+      <defs><marker id="ax23" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L7 3 L0 6 z" fill="#b6ae9c"/></marker></defs>
+      <g font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif">
+        <rect x="40" y="14" width="14" height="14" fill="#f0dcb4" stroke="#a9701e" stroke-opacity=".55"/>
+        <text x="60" y="26" font-size="12.5" fill="#6d726c">DIFS</text>
+        <rect x="112" y="14" width="14" height="14" fill="#e6e2d6" stroke="#8a8578" stroke-opacity=".55"/>
+        <text x="132" y="26" font-size="12.5" fill="#6d726c">退避</text>
+        <rect x="186" y="14" width="14" height="14" fill="#0e6f63"/>
+        <text x="206" y="26" font-size="12.5" fill="#6d726c">RTS</text>
+        <rect x="254" y="14" width="14" height="14" fill="#3b4a86"/>
+        <text x="274" y="26" font-size="12.5" fill="#6d726c">CTS</text>
+        <rect x="322" y="14" width="14" height="14" fill="#7fb3a8"/>
+        <text x="342" y="26" font-size="12.5" fill="#6d726c">分片数据</text>
+        <rect x="412" y="14" width="14" height="14" fill="#8a92cc"/>
+        <text x="432" y="26" font-size="12.5" fill="#6d726c">ACK</text>
+        <text x="16" y="76" font-size="14">源站</text>
+        <text x="16" y="146" font-size="14">目的站</text>
+        <text x="16" y="208" font-size="14">其他站</text>
+        <line x1="70" y1="82" x2="680" y2="82" stroke="#ece6d8"/>
+        <line x1="70" y1="152" x2="680" y2="152" stroke="#ece6d8"/>
+        <line x1="70" y1="234" x2="680" y2="234" stroke="#ece6d8"/>
+        <rect x="80" y="58" width="60" height="24" fill="#f0dcb4" stroke="#a9701e" stroke-opacity=".55"/>
+        <text x="110" y="75" text-anchor="middle" font-size="12" fill="#8a6420">DIFS</text>
+        <rect x="140" y="58" width="40" height="24" fill="#e6e2d6" stroke="#8a8578" stroke-opacity=".55"/>
+        <text x="160" y="75" text-anchor="middle" font-size="12" fill="#6d726c">退避</text>
+        <rect x="180" y="58" width="82" height="24" fill="#0e6f63"/>
+        <text x="221" y="75" text-anchor="middle" font-size="13.5" fill="#ffffff">RTS</text>
+        <rect x="382" y="58" width="170" height="24" fill="#7fb3a8"/>
+        <text x="467" y="75" text-anchor="middle" font-size="13.5" fill="#0f3a33">分片数据</text>
+        <rect x="292" y="128" width="60" height="24" fill="#3b4a86"/>
+        <text x="322" y="145" text-anchor="middle" font-size="13.5" fill="#ffffff">CTS</text>
+        <rect x="582" y="128" width="58" height="24" fill="#8a92cc"/>
+        <text x="611" y="145" text-anchor="middle" font-size="13.5" fill="#ffffff">ACK</text>
+        <line x1="262" y1="50" x2="262" y2="234" stroke="#ddd6c6" stroke-dasharray="3 4"/>
+        <line x1="292" y1="50" x2="292" y2="234" stroke="#ddd6c6" stroke-dasharray="3 4"/>
+        <line x1="352" y1="50" x2="352" y2="234" stroke="#ddd6c6" stroke-dasharray="3 4"/>
+        <line x1="382" y1="50" x2="382" y2="234" stroke="#ddd6c6" stroke-dasharray="3 4"/>
+        <line x1="552" y1="50" x2="552" y2="234" stroke="#ddd6c6" stroke-dasharray="3 4"/>
+        <line x1="582" y1="50" x2="582" y2="234" stroke="#ddd6c6" stroke-dasharray="3 4"/>
+        <text x="277" y="116" text-anchor="middle" font-size="11.5" fill="#6d726c">SIFS</text>
+        <text x="367" y="116" text-anchor="middle" font-size="11.5" fill="#6d726c">SIFS</text>
+        <text x="567" y="116" text-anchor="middle" font-size="11.5" fill="#6d726c">SIFS</text>
+        <rect x="262" y="184" width="378" height="22" fill="#f2d8d4"/>
+        <text x="451" y="200" text-anchor="middle" font-size="12.5" fill="#8c3b34">NAV（RTS 声明）→ 邻居推迟接入</text>
+        <rect x="292" y="208" width="348" height="22" fill="#f7e2df"/>
+        <text x="466" y="224" text-anchor="middle" font-size="12.5" fill="#8c3b34">NAV（CTS 声明，覆盖更远的邻居）</text>
+        <line x1="80" y1="262" x2="676" y2="262" stroke="#c9c3b4" marker-end="url(#ax23)"/>
+        <text x="676" y="284" text-anchor="end" font-size="12.5" fill="#8a8578">时间</text>
+      </g>
+    </svg>
+    <figcaption><b>图 2-4</b>　RTS/CTS 四次握手：DIFS + 退避 → RTS → SIFS → CTS → SIFS → 数据 → SIFS → ACK</figcaption>
+    </figure>
+
+    <h4 style="margin-top:22px">三类帧间间隔：优先级就藏在「等多久」里</h4>
+    <table class="tbl">
+      <thead><tr><th style="width:12%">类型</th><th style="width:18%">长度关系</th><th style="width:32%">谁用它</th><th>含义</th></tr></thead>
+      <tbody>
+        <tr><td class="term">SIFS</td><td>最短</td><td><b>ACK、CTS</b>、分片后的数据帧、回答 AP 探询的帧</td><td>一次对话内部的立即响应，站必须在这段时间内从发切换到收</td></tr>
+        <tr><td class="term">PIFS</td><td>SIFS + 1 个时隙</td><td>PCF 模式下 AP 轮询</td><td>集中控制时抢在普通站之前拿到信道（无争用）</td></tr>
+        <tr><td class="term">DIFS</td><td>PIFS + 1 个时隙（最长）</td><td>DCF 下的<b>数据帧、管理帧、RTS</b></td><td>分布式争用的基准等待</td></tr>
+      </tbody>
+    </table>
+    <div class="callout warn"><div class="ic">坑</div><div><b>高频易错：RTS 没有优先权！</b>课件原话「<b>RTS 报文数据分组没有优先权</b>」——RTS 和普通数据帧一样要等 <b>DIFS</b> 并参与退避，只有 <b>CTS/ACK</b> 才用 SIFS。顺序 <b>SIFS &lt; PIFS &lt; DIFS</b>，等得越短优先级越高。</div></div>
+    <p class="muted" style="font-size:13.5px"><b>DCF</b>：分布式争用、必须实现；<b>PCF</b>：AP 用 PIFS 轮询、可选——两者就是「争用 / 无争用」的两种协调方式。</p>
+
+    <h3>2.7　ZigZag：把「碰撞」变成「拼图」<span class="ref">课件压轴，简答/分析都可能出</span></h3>
+    <p>隐蔽站导致碰撞 → 802.11 重传 → 再次碰撞。<b>ZigZag 的洞察：两次碰撞的位置不一样</b>——发送端每次重传都有随机抖动，第一次被干扰的比特，第二次可能是干净的。</p>
+    <figure>
+      <svg viewBox="0 0 840 220" role="img" aria-label="ZigZag 解码原理">
+        <g font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5">
+          <text x="20" y="34" font-weight="700">第 1 次碰撞</text>
+          <g>
+            <rect x="130" y="20" width="60" height="22" fill="#0e6f63" fill-opacity=".55"/><text x="160" y="35" text-anchor="middle" fill="#0b3b34">1</text>
+            <rect x="190" y="20" width="60" height="22" fill="#a83f38" fill-opacity=".45"/><text x="220" y="35" text-anchor="middle" fill="#7c2b26">×</text>
+            <rect x="250" y="20" width="60" height="22" fill="#0e6f63" fill-opacity=".55"/><text x="280" y="35" text-anchor="middle" fill="#0b3b34">3</text>
+            <rect x="310" y="20" width="60" height="22" fill="#a83f38" fill-opacity=".45"/><text x="340" y="35" text-anchor="middle" fill="#7c2b26">×</text>
+            <rect x="370" y="20" width="60" height="22" fill="#0e6f63" fill-opacity=".55"/><text x="400" y="35" text-anchor="middle" fill="#0b3b34">5</text>
+            <rect x="430" y="20" width="60" height="22" fill="#a83f38" fill-opacity=".45"/><text x="460" y="35" text-anchor="middle" fill="#7c2b26">×</text>
+            <rect x="490" y="20" width="60" height="22" fill="#0e6f63" fill-opacity=".55"/><text x="520" y="35" text-anchor="middle" fill="#0b3b34">7</text>
+          </g>
+          <text x="570" y="35" font-size="10.5" fill="#6d726c">干净块先解出</text>
+
+          <text x="20" y="104" font-weight="700">第 2 次碰撞</text>
+          <g>
+            <rect x="130" y="90" width="60" height="22" fill="#a83f38" fill-opacity=".45"/><text x="160" y="105" text-anchor="middle" fill="#7c2b26">×</text>
+            <rect x="190" y="90" width="60" height="22" fill="#0e6f63" fill-opacity=".55"/><text x="220" y="105" text-anchor="middle" fill="#0b3b34">2</text>
+            <rect x="250" y="90" width="60" height="22" fill="#a83f38" fill-opacity=".45"/><text x="280" y="105" text-anchor="middle" fill="#7c2b26">×</text>
+            <rect x="310" y="90" width="60" height="22" fill="#0e6f63" fill-opacity=".55"/><text x="340" y="105" text-anchor="middle" fill="#0b3b34">4</text>
+            <rect x="370" y="90" width="60" height="22" fill="#a83f38" fill-opacity=".45"/><text x="400" y="105" text-anchor="middle" fill="#7c2b26">×</text>
+            <rect x="430" y="90" width="60" height="22" fill="#0e6f63" fill-opacity=".55"/><text x="460" y="105" text-anchor="middle" fill="#0b3b34">6</text>
+            <rect x="490" y="90" width="60" height="22" fill="#a83f38" fill-opacity=".45"/><text x="520" y="105" text-anchor="middle" fill="#7c2b26">×</text>
+          </g>
+          <text x="570" y="105" font-size="10.5" fill="#6d726c">已知块可「剥离」出去</text>
+
+          <text x="20" y="174" font-weight="700">拼接结果</text>
+          <g>
+            <rect x="130" y="160" width="420" height="22" fill="#3b4a86" fill-opacity=".18"/>
+            <text x="340" y="175" text-anchor="middle" fill="#3b4a86" font-weight="700">1 2 3 4 5 6 7 —— 等价于数据包从未碰撞</text>
+          </g>
+          <text x="20" y="206" font-size="11" fill="#6d726c">每次冲突把「未知」缩小，交错像拉链一样合拢，故名 ZigZag</text>
+        </g>
+      </svg>
+      <figcaption><b>图 2-5</b>　ZigZag 解码：第 1 次冲突→解出奇数块；第 2 次冲突→用已知块剥离干扰，解出偶数块</figcaption>
+    </figure>
+    <div class="card" style="margin-top:12px">
+      <ol style="margin:2px 0 0;padding-left:0;list-style-position:inside">
+        <li><b>找干净块</b>：同一数据再次碰撞，但发送端抖动使两次冲突位置不同 → 总有块是干净的。</li>
+        <li><b>标记 + 剥离</b>：在第二次冲突中标记已解出的块，从信号里「减掉」，剩下的就能解。</li>
+        <li><b>逐比特择优</b>：错误会「多米诺」传播，用两次独立解码 + <b>PHY 置信度</b>逐比特选更可靠的那个。</li>
+      </ol>
+    </div>
+    <div class="callout"><div class="ic">果</div><div><b>优点：</b>不改协议、不改发送端、纯接收端解码，能把「碰撞」变成「可解码的并发」——两个时隙传两个包，等价于没有碰撞。<b>课件数据：</b>平均吞吐提升 <b>25%</b>，隐蔽终端场景丢包率从 <b>72% 降到 0.7%</b>。<b>代价：</b>依赖重传（时延增加），只碰撞一次的场景无效。</div></div>
+    <div class="mem"><b>一句话记住 ZigZag：</b>碰撞不是「丢包」，而是「丢了一部分比特」；两次丢的不是同一部分，那就<b>互相补全</b>。</div>
+  </div>
+</section>
+
+
+<!-- ============ 03 无线传感器网络 ============ -->
+<section id="ch3">
+  <div class="wrap">
+    <div class="ch-head">
+      <div class="ch-no">03</div>
+      <div class="ch-title"><h2>无线传感器网络：节点、体系与定位</h2><p>WSN 定义 · 节点结构 · 网络体系 · 测距与免测距定位 · 序列定位</p></div>
+      <div class="ch-tag">网络层 + 感知层</div>
+    </div>
+
+    <h3>3.1　WSN 是什么：一句话抓住五个关键词<span class="ref">简答第一题常客</span></h3>
+    <div class="card">
+      <p class="lead"><b>定义：</b>无线传感器网络（Wireless Sensor Network, WSN）是由部署在监测区域内<b>大量廉价的微型传感器节点</b>组成，通过<b>无线通信</b>方式形成的<b>多跳、自组织</b>网络系统，其目的是<b>协作地感知、采集和处理</b>网络覆盖区域中感知对象的信息，并发送给<b>观察者</b>。</p>
+      <p class="muted" style="font-size:13.5px">背这句话只要抓 5 个关键词：<b>大量廉价</b> → <b>多跳自组织</b> → <b>协作感知采集处理</b> → <b>覆盖区域</b> → <b>观察者</b>。漏掉「多跳自组织」和「协作」是最常见的扣分点。</p>
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 840 250" role="img" aria-label="无线传感器网络系统组成">
+        <defs><marker id="ar31" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#0e6f63"/></marker></defs>
+        <g font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif">
+          <rect x="20" y="80" width="330" height="130" rx="12" fill="#f7f5ee" stroke="#0e6f63" stroke-opacity=".25" stroke-dasharray="5 4"/>
+          <text x="36" y="103" font-size="12" fill="#7d8078">监测区域（感知对象 + 大量传感器节点）</text>
+          <g fill="#0e6f63">
+            <circle cx="70" cy="140" r="7"/><circle cx="120" cy="175" r="7"/><circle cx="150" cy="125" r="7"/>
+            <circle cx="205" cy="165" r="7"/><circle cx="235" cy="120" r="7"/><circle cx="285" cy="150" r="7"/><circle cx="315" cy="185" r="7"/>
+          </g>
+          <g stroke="#0e6f63" stroke-opacity=".45" stroke-width="1.2">
+            <line x1="70" y1="140" x2="150" y2="125"/><line x1="120" y1="175" x2="150" y2="125"/>
+            <line x1="150" y1="125" x2="235" y2="120"/><line x1="205" y1="165" x2="235" y2="120"/>
+            <line x1="235" y1="120" x2="285" y2="150"/><line x1="285" y1="150" x2="315" y2="185"/>
+          </g>
+          <!-- 汇聚节点 -->
+          <rect x="400" y="120" width="86" height="52" rx="8" fill="#f7ecd9" stroke="#a9701e" stroke-opacity=".6"/>
+          <text x="443" y="143" text-anchor="middle" font-size="12.5" font-weight="700" fill="#a9701e">汇聚节点</text>
+          <text x="443" y="160" text-anchor="middle" font-size="10.5" fill="#6b5a3c">Sink / 网关</text>
+          <line x1="352" y1="146" x2="396" y2="146" stroke="#0e6f63" stroke-width="2" marker-end="url(#ar31)" stroke-dasharray="5 3"/>
+          <text x="356" y="138" font-size="10.5" fill="#0e6f63">多跳</text>
+          <!-- 互联网 -->
+          <rect x="540" y="132" width="110" height="34" rx="17" fill="#e7e9f5" stroke="#3b4a86" stroke-opacity=".4"/>
+          <text x="595" y="154" text-anchor="middle" font-size="12" fill="#3b4a86">Internet / 卫星</text>
+          <line x1="490" y1="146" x2="536" y2="146" stroke="#a9701e" stroke-width="2" marker-end="url(#ar31)"/>
+          <!-- 管理节点 -->
+          <rect x="700" y="118" width="110" height="56" rx="8" fill="#e3f0ec" stroke="#0e6f63" stroke-opacity=".5"/>
+          <text x="755" y="141" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0e6f63">管理节点</text>
+          <text x="755" y="158" text-anchor="middle" font-size="10.5" fill="#41564f">观察者 / 用户</text>
+          <line x1="652" y1="146" x2="696" y2="146" stroke="#3b4a86" stroke-width="2" marker-end="url(#ar31)"/>
+          <text x="430" y="215" font-size="11.5" fill="#7d8078">节点既可采集，也可充当路由器转发他人数据</text>
+        </g>
+      </svg>
+      <figcaption><b>图 3-1</b>　WSN 系统三要素：传感器节点（采集 + 转发）、汇聚节点（收拢 + 接入外网）、管理节点（用户侧处理）</figcaption>
+    </figure>
+
+    <h3>3.2　节点结构：四个模块 + 五层协议栈<span class="ref">简答高频，必须能画</span></h3>
+    <figure>
+      <svg viewBox="0 0 840 270" role="img" aria-label="传感器节点硬件结构与协议栈">
+        <g font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif">
+          <!-- 硬件四模块 -->
+          <rect x="38" y="40" width="186" height="66" rx="9" fill="#e3f0ec" stroke="#0e6f63" stroke-opacity=".5"/>
+          <text x="131" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#0e6f63">传感器模块</text>
+          <text x="131" y="86" text-anchor="middle" font-size="10.5" fill="#41564f">传感器 + A/D 转换</text>
+          <text x="131" y="99" text-anchor="middle" font-size="10" fill="#7d8078">采集 + 数据转换</text>
+
+          <rect x="248" y="40" width="186" height="66" rx="9" fill="#e7e9f5" stroke="#3b4a86" stroke-opacity=".45"/>
+          <text x="341" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#3b4a86">处理器模块</text>
+          <text x="341" y="86" text-anchor="middle" font-size="10.5" fill="#4b5172">处理器 + 存储器</text>
+          <text x="341" y="99" text-anchor="middle" font-size="10" fill="#7d8078">控制 / 存储 / 处理</text>
+
+          <rect x="458" y="40" width="186" height="66" rx="9" fill="#f7ecd9" stroke="#a9701e" stroke-opacity=".5"/>
+          <text x="551" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#a9701e">无线通信模块</text>
+          <text x="551" y="86" text-anchor="middle" font-size="10.5" fill="#6b5a3c">网络 + MAC + 收发器</text>
+          <text x="551" y="99" text-anchor="middle" font-size="10" fill="#7d8078">收发 + 组网</text>
+
+          <rect x="668" y="40" width="140" height="66" rx="9" fill="#f5e6e4" stroke="#a83f38" stroke-opacity=".45"/>
+          <text x="738" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#a83f38">能量供应模块</text>
+          <text x="738" y="88" text-anchor="middle" font-size="10.5" fill="#7a4b46">电池 + AC/DC</text>
+
+          <line x1="224" y1="73" x2="246" y2="73" stroke="#0e6f63" stroke-width="1.6"/>
+          <line x1="434" y1="73" x2="456" y2="73" stroke="#0e6f63" stroke-width="1.6"/>
+          <line x1="644" y1="73" x2="666" y2="73" stroke="#a83f38" stroke-width="1.6" stroke-dasharray="4 3"/>
+          <text x="640" y="132" font-size="10" fill="#a83f38">供电</text>
+          <line x1="738" y1="106" x2="738" y2="128" stroke="#a83f38" stroke-width="1.2" stroke-dasharray="3 3"/>
+
+          <!-- 协议栈 -->
+          <g transform="translate(38,150)">
+            <rect x="0" y="0" width="150" height="24" rx="4" fill="#e7e9f5" stroke="#3b4a86" stroke-opacity=".35"/><text x="75" y="16" text-anchor="middle" font-size="11" fill="#3b4a86">应用层　任务软件</text>
+            <rect x="0" y="26" width="150" height="24" rx="4" fill="#e7e9f5" stroke="#3b4a86" stroke-opacity=".35"/><text x="75" y="42" text-anchor="middle" font-size="11" fill="#3b4a86">传输层　数据流控制</text>
+            <rect x="0" y="52" width="150" height="24" rx="4" fill="#e3f0ec" stroke="#0e6f63" stroke-opacity=".4"/><text x="75" y="68" text-anchor="middle" font-size="11" fill="#0e6f63">网络层　路由生成/选择</text>
+            <rect x="0" y="78" width="150" height="24" rx="4" fill="#f7ecd9" stroke="#a9701e" stroke-opacity=".4"/><text x="75" y="94" text-anchor="middle" font-size="11" fill="#a9701e">数据链路层　成帧/差错</text>
+            <rect x="0" y="104" width="150" height="24" rx="4" fill="#f7ecd9" stroke="#a9701e" stroke-opacity=".4"/><text x="75" y="120" text-anchor="middle" font-size="11" fill="#a9701e">物理层　调制 / 收发</text>
+          </g>
+          <g transform="translate(240,150)">
+            <rect x="0" y="6" width="120" height="30" rx="6" fill="#e3f0ec" stroke="#0e6f63" stroke-opacity=".35"/><text x="60" y="20" text-anchor="middle" font-size="10.5" fill="#0e6f63">能量管理平台</text><text x="60" y="32" text-anchor="middle" font-size="9.5" fill="#7d8078">节点如何使用能源</text>
+            <rect x="0" y="46" width="120" height="30" rx="6" fill="#e7e9f5" stroke="#3b4a86" stroke-opacity=".35"/><text x="60" y="60" text-anchor="middle" font-size="10.5" fill="#3b4a86">移动管理平台</text><text x="60" y="72" text-anchor="middle" font-size="9.5" fill="#7d8078">检测/注册移动，维护路由</text>
+            <rect x="0" y="86" width="120" height="30" rx="6" fill="#f7ecd9" stroke="#a9701e" stroke-opacity=".35"/><text x="60" y="100" text-anchor="middle" font-size="10.5" fill="#a9701e">任务管理平台</text><text x="60" y="112" text-anchor="middle" font-size="9.5" fill="#7d8078">平衡调度监测任务</text>
+            <line x1="124" y1="21" x2="146" y2="21" stroke="#0e6f63" stroke-width="1.4"/>
+            <line x1="124" y1="61" x2="146" y2="61" stroke="#0e6f63" stroke-width="1.4"/>
+            <line x1="124" y1="101" x2="146" y2="101" stroke="#0e6f63" stroke-width="1.4"/>
+          </g>
+          <rect x="400" y="150" width="404" height="112" rx="10" fill="#f7f5ee" stroke="#c9c3b4" stroke-dasharray="5 4"/>
+          <text x="416" y="172" font-size="11.5" font-weight="700" fill="#666">三个管理平台横跨各层</text>
+          <text x="416" y="194" font-size="11" fill="#6b6b62">· 能量管理：决定何时休眠、功率多大</text>
+          <text x="416" y="214" font-size="11" fill="#6b6b62">· 移动管理：节点移动后如何保持连通</text>
+          <text x="416" y="234" font-size="11" fill="#6b6b62">· 任务管理：多个任务如何分配与协同</text>
+          <text x="416" y="254" font-size="10.5" fill="#9a9484">协议栈 = 5 层 + 3 个平台，答题时千万别只写 5 层</text>
+        </g>
+      </svg>
+      <figcaption><b>图 3-2</b>　左：节点四个硬件模块；中：五层协议栈；右：三个管理平台（横跨各层，是 WSN 协议栈的特色）</figcaption>
+    </figure>
+
+    <div class="grid g2">
+      <div class="card tint-teal">
+        <span class="kicker">模块职责</span><h4>一句话背四模块</h4>
+        <p class="muted" style="font-size:13.5px"><b>传感器模块</b>=采（敏感元件 + A/D）；<b>处理器模块</b>=算（CPU + 存储）；<b>无线通信模块</b>=传（收发器 + MAC + 网络）；<b>能量供应模块</b>=供（电池 / AC-DC）。</p>
+      </div>
+      <div class="card tint-amber">
+        <span class="kicker">易错提醒</span><h4>「通信模块主要状态」怎么答</h4>
+        <p class="muted" style="font-size:13.5px">通信模块有 <b>发送、接收、空闲监听、睡眠</b> 四种主要状态。功耗排序：<b>发送 &gt; 接收 &gt; 空闲 ≈ 接收 &gt; 睡眠</b>；空闲监听虽不收发也要持续耗电，所以「让节点尽快睡眠」是 WSN 节能的第一手段。</p>
+      </div>
+    </div>
+
+    <h3>3.3　WSN 的五个特征与三条限制<span class="ref">与 Ad-hoc 的区别 = 送分点</span></h3>
+    <div class="grid g3">
+      <div class="card"><span class="kicker">01</span><h4>大规模</h4><p class="muted" style="font-size:13px">节点数量大、部署区域广，靠冗余提高可靠性。</p></div>
+      <div class="card"><span class="kicker">02</span><h4>自组织</h4><p class="muted" style="font-size:13px">无固定基础设施，节点开机后自行组网、自行成路由。</p></div>
+      <div class="card"><span class="kicker">03</span><h4>动态性</h4><p class="muted" style="font-size:13px">节点失效、新节点加入、环境变化导致拓扑频繁改变。</p></div>
+      <div class="card"><span class="kicker">04</span><h4>可靠性</h4><p class="muted" style="font-size:13px">部署在恶劣甚至无人区，硬件要抗毁、软件要容错。</p></div>
+      <div class="card"><span class="kicker">05</span><h4>与应用相关</h4><p class="muted" style="font-size:13px">不同应用关注不同物理量，协议无法「一套通吃」。</p></div>
+      <div class="card tint-indigo"><span class="kicker">区别</span><h4>最重要的那一条</h4><p class="muted" style="font-size:13px">传统无线网首要目标是 <b>QoS 与带宽利用率</b>；WSN 首要目标是 <b>能源高效利用</b>。</p></div>
+    </div>
+
+    <table class="tbl" style="margin-top:14px">
+      <thead><tr><th style="width:22%">维度</th><th style="width:39%">移动自组网 Ad-hoc</th><th>无线传感器网络 WSN</th></tr></thead>
+      <tbody>
+        <tr><td class="term">节点密度</td><td>几十到上百个节点</td><td>数量更庞大、分布更密集</td></tr>
+        <tr><td class="term">可靠性</td><td>节点相对可靠</td><td>节点更易出故障，环境干扰 + 故障使拓扑频繁变化</td></tr>
+        <tr><td class="term">移动性</td><td>节点动态移动组网</td><td>大多数节点<b>固定不动</b></td></tr>
+        <tr><td class="term">资源</td><td>能量/计算/通信能力相对充足</td><td>能量、计算、通信能力<b>十分有限</b></td></tr>
+        <tr><td class="term">设计目标</td><td>高服务质量、高效带宽利用，其次才考虑节能</td><td><b>能源高效利用优先</b>（最本质区别）</td></tr>
+        <tr><td class="term">标识与寻址</td><td>节点有 ID，按地址寻址</td><td>无全局 ID，<b>以数据为中心</b></td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout warn"><div class="ic">算</div><div><b>通信能耗公式（常考小计算/分析）：</b>E = k·d<sup>n</sup>，其中 2 &lt; n &lt; 4，通常取 <b>n = 3</b>。含义是距离翻倍，能耗涨 2<sup>3</sup>=8 倍——所以 WSN 宁可<b>多跳短传</b>也不愿单跳远传，这正是 LEACH/PEGASIS 这类分簇、链式协议存在的理由。</div></div>
+
+    <h3>3.4　通信体系架构：层次式、分簇式与数据分发<span class="ref">「内爆 / 重叠」必考名词</span></h3>
+    <div class="grid g3">
+      <div class="card tint-teal">
+        <h4>层次式（1/2/3-hop layer）</h4>
+        <p class="muted" style="font-size:13px">一个强大基站 BS + 环绕它的传感节点，<b>与 BS 跳数相同的节点位于同一层</b>。构造方式：BS 广播 beacon，节点以响应方式确定自己所属层。</p>
+        <p class="muted" style="font-size:12px">前提：BS 能量足够大到一次发送可达所有节点。</p>
+      </div>
+      <div class="card tint-amber">
+        <h4>分簇式（clustering）</h4>
+        <p class="muted" style="font-size:13px">节点组成 cluster，每簇一个 <b>cluster head</b>；簇内节点与 head 交换信息，head 与 BS 交换信息，BS 接有线网络。<b>任何消息到达 BS 至多 2 跳</b>。簇的形成与 head 选举必须是<b>自治的分布式过程</b>。</p>
+      </div>
+      <div class="card tint-indigo">
+        <h4>LEACH（分簇实例）</h4>
+        <p class="muted" style="font-size:13px">Low Energy Adaptive Clustering Hierarchy，主动型协议、连续操作。簇头<b>周期性按概率选举</b>以均衡能耗；非簇头就近入簇；簇内 <b>TDMA</b>；分「簇建立」与「稳定（数据传输）」两阶段；簇头与 BS 直接通信。</p>
+      </div>
+    </div>
+    <p class="muted" style="font-size:13px;margin-top:10px">另一个实例 <b>UNPF</b>（Unified Network Protocol Framework）由一组完整实现层次结构的协议组成，定义了两种工作状态：<b>网络自组织状态</b>（发现邻居、获取邻居能量/缓存/本地拓扑）与<b>数据传输状态</b>（路由协议定路由、MAC 协议完成信道访问）。</p>
+
+    <h4 style="margin-top:22px">数据分发：Interest 传播 + Data 传播</h4>
+    <p style="font-size:14.5px">数据分发（data dissemination）指在传感网络中路由<b>查询包</b>与<b>数据包</b>的过程：Sink 对某事件感兴趣 → 广播 <b>interest</b>（每个节点为每个 event 维护 interest cache）→ 检测到 event 的节点沿 cache 回报 → 中间节点维护 <b>data cache</b>，可聚合数据、可改变上报速率、可替换为更优路径。</p>
+
+    <figure>
+      <svg viewBox="0 0 840 300" role="img" aria-label="Flooding 的内爆与数据重叠问题">
+        <defs><marker id="ar32" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#a83f38"/></marker>
+        <marker id="ar33" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#a9701e"/></marker></defs>
+        <g font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif">
+          <!-- 内爆 -->
+          <text x="30" y="26" font-size="13" font-weight="700" fill="#a83f38">① 内部爆炸 Implosion</text>
+          <text x="30" y="46" font-size="11" fill="#7d8078">同一份数据经多条路径重复到达同一节点</text>
+          <circle cx="60" cy="90" r="14" fill="#e3f0ec" stroke="#0e6f63"/><text x="60" y="94" text-anchor="middle" font-size="10" fill="#0e6f63">S</text>
+          <circle cx="140" cy="60" r="14" fill="#e7e9f5" stroke="#3b4a86"/><text x="140" y="64" text-anchor="middle" font-size="10" fill="#3b4a86">B</text>
+          <circle cx="140" cy="120" r="14" fill="#e7e9f5" stroke="#3b4a86"/><text x="140" y="124" text-anchor="middle" font-size="10" fill="#3b4a86">C</text>
+          <circle cx="225" cy="90" r="20" fill="#f5e6e4" stroke="#a83f38" stroke-width="2"/><text x="225" y="95" text-anchor="middle" font-size="11" font-weight="700" fill="#a83f38">D</text>
+          <line x1="74" y1="84" x2="122" y2="66" stroke="#0e6f63" stroke-width="1.5" marker-end="url(#ar33)"/>
+          <line x1="74" y1="96" x2="122" y2="114" stroke="#0e6f63" stroke-width="1.5" marker-end="url(#ar33)"/>
+          <line x1="152" y1="66" x2="207" y2="82" stroke="#a83f38" stroke-width="1.5" marker-end="url(#ar32)"/>
+          <line x1="152" y1="114" x2="207" y2="98" stroke="#a83f38" stroke-width="1.5" marker-end="url(#ar32)"/>
+          <text x="255" y="78" font-size="11" fill="#a83f38">D 收到两份</text>
+          <text x="255" y="96" font-size="11" fill="#a83f38">→ 白耗收发能量</text>
+          <circle cx="225" cy="170" r="0"/>
+
+          <!-- 重叠 -->
+          <text x="30" y="196" font-size="13" font-weight="700" fill="#a9701e">② 数据重叠 Overlap</text>
+          <text x="30" y="216" font-size="11" fill="#7d8078">同一事件被多个交叉覆盖的节点同时感知并上报</text>
+          <ellipse cx="150" cy="262" rx="96" ry="26" fill="#e3f0ec" fill-opacity=".5" stroke="#0e6f63" stroke-opacity=".5" stroke-dasharray="4 3"/>
+          <ellipse cx="255" cy="262" rx="96" ry="26" fill="#f7ecd9" fill-opacity=".5" stroke="#a9701e" stroke-opacity=".5" stroke-dasharray="4 3"/>
+          <circle cx="150" cy="262" r="9" fill="#0e6f63"/><text x="150" y="288" text-anchor="middle" font-size="10" fill="#0e6f63">B</text>
+          <circle cx="255" cy="262" r="9" fill="#a9701e"/><text x="255" y="288" text-anchor="middle" font-size="10" fill="#a9701e">C</text>
+          <text x="203" y="230" text-anchor="middle" font-size="10.5" fill="#a83f38">同一事件</text>
+
+          <!-- 资源盲目 -->
+          <rect x="430" y="40" width="380" height="88" rx="10" fill="#f7f5ee" stroke="#c9c3b4"/>
+          <text x="448" y="64" font-size="13" font-weight="700" fill="#3b4a86">③ 资源盲目 Resource Blindness</text>
+          <text x="448" y="88" font-size="11" fill="#6b6b62">不顾节点剩余能量，一律转发 → 冗余传输缩短网络寿命</text>
+          <text x="448" y="110" font-size="11" fill="#6b6b62">三者共同后果：无谓的发/收浪费能量，节点提前死亡</text>
+
+          <rect x="430" y="150" width="380" height="130" rx="10" fill="#e3f0ec" stroke="#0e6f63" stroke-opacity=".3"/>
+          <text x="448" y="174" font-size="12.5" font-weight="700" fill="#0e6f63">Flooding 的两点好处（写简答要正反都提）</text>
+          <text x="448" y="198" font-size="11" fill="#41564f">· 不需要复杂的拓扑维护</text>
+          <text x="448" y="220" font-size="11" fill="#41564f">· 不需要路由发现算法，实现极简</text>
+          <text x="448" y="246" font-size="11" fill="#41564f">→ 所以它常作为「基线」与其他协议对比</text>
+          <text x="448" y="268" font-size="11" fill="#7d8078">思想：收到 TTL 非 0 的包就广播</text>
+        </g>
+      </svg>
+      <figcaption><b>图 3-3</b>　Flooding 的三大缺点：内部爆炸（同一数据多份到达）、数据重叠（同一事件被多点感知）、资源盲目（不看剩余能量）</figcaption>
+    </figure>
+
+    <table class="tbl">
+      <thead><tr><th style="width:24%">数据搜集算法</th><th style="width:40%">做法</th><th>特点</th></tr></thead>
+      <tbody>
+        <tr><td class="term">Direct transmission</td><td>所有节点直接把数据发给 BS</td><td>离 BS 越远越耗能；必须轮流发避免冲突 → 介质访问延迟大，<b>energy×delay 很大</b></td></tr>
+        <tr><td class="term">LEACH</td><td>分簇，簇头融合成员数据后发给 BS</td><td>减少发送次数；但所有节点只能与簇头直接通信</td></tr>
+        <tr><td class="term">PEGASIS</td><td>所有节点连成一条链，只与<b>最近邻居</b>通信，轮流当 head</td><td>基于 LEACH 思想、节点不移动、位置已知；head 与 BS <b>一跳</b>完成</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout info"><div class="ic">融</div><div><b>数据融合三个好处 + 两个代价：</b>省能量（去冗余、最小化传输量）、更准确（提高精度与可信度）、提高收集效率（减轻拥塞、降低延迟与碰撞）。代价是<b>增加平均延迟</b>、<b>鲁棒性变差</b>（融合点一挂，一片数据全丢）。</div></div>
+
+    <h3>3.5　定位技术：从「测距」到「免测距」<span class="ref">分析题主战场</span></h3>
+    <p style="font-size:14.5px">课件原话：<b>「位置信息对传感器网络的监测活动至关重要，没有位置信息的监测消息往往毫无意义。」</b>定位的本质是：已知少量<b>信标节点（beacon / 锚点）</b>的坐标，求大量<b>未知节点</b>的坐标。</p>
+
+    <figure>
+      <svg viewBox="0 0 840 210" role="img" aria-label="定位技术分类树">
+        <g font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif">
+          <rect x="330" y="12" width="180" height="34" rx="8" fill="#1c211d"/>
+          <text x="420" y="34" text-anchor="middle" font-size="12.5" fill="#f4f1e9" font-weight="700">无线传感器网络定位</text>
+          <line x1="420" y1="46" x2="420" y2="66" stroke="#8a8f86" stroke-width="1.4"/>
+          <line x1="180" y1="66" x2="660" y2="66" stroke="#8a8f86" stroke-width="1.4"/>
+          <line x1="180" y1="66" x2="180" y2="86" stroke="#8a8f86" stroke-width="1.4"/>
+          <line x1="660" y1="66" x2="660" y2="86" stroke="#8a8f86" stroke-width="1.4"/>
+          <rect x="86" y="86" width="188" height="32" rx="7" fill="#e3f0ec" stroke="#0e6f63" stroke-opacity=".5"/>
+          <text x="180" y="107" text-anchor="middle" font-size="12" fill="#0e6f63" font-weight="700">基于测距 range-based</text>
+          <rect x="566" y="86" width="188" height="32" rx="7" fill="#f7ecd9" stroke="#a9701e" stroke-opacity=".5"/>
+          <text x="660" y="107" text-anchor="middle" font-size="12" fill="#a9701e" font-weight="700">免测距 range-free</text>
+          <line x1="180" y1="118" x2="180" y2="138" stroke="#8a8f86" stroke-width="1.2"/>
+          <line x1="660" y1="118" x2="660" y2="138" stroke="#8a8f86" stroke-width="1.2"/>
+          <line x1="60" y1="138" x2="300" y2="138" stroke="#8a8f86" stroke-width="1.2"/>
+          <line x1="540" y1="138" x2="780" y2="138" stroke="#8a8f86" stroke-width="1.2"/>
+          <g font-size="11" fill="#41564f">
+            <rect x="10" y="146" width="100" height="48" rx="6" fill="#fff" stroke="#0e6f63" stroke-opacity=".3"/><text x="60" y="166" text-anchor="middle">三边/多边</text><text x="60" y="184" text-anchor="middle" fill="#7d8078">最小二乘</text>
+            <rect x="120" y="146" width="100" height="48" rx="6" fill="#fff" stroke="#0e6f63" stroke-opacity=".3"/><text x="170" y="166" text-anchor="middle">ToA / TDoA</text><text x="170" y="184" text-anchor="middle" fill="#7d8078">传播时间</text>
+            <rect x="230" y="146" width="100" height="48" rx="6" fill="#fff" stroke="#0e6f63" stroke-opacity=".3"/><text x="280" y="166" text-anchor="middle">RToF / AoA</text><text x="280" y="184" text-anchor="middle" fill="#7d8078">往返 / 角度</text>
+            <rect x="470" y="146" width="100" height="48" rx="6" fill="#fff" stroke="#a9701e" stroke-opacity=".3"/><text x="520" y="166" text-anchor="middle">质心算法</text><text x="520" y="184" text-anchor="middle" fill="#7d8078">连通性</text>
+            <rect x="580" y="146" width="100" height="48" rx="6" fill="#fff" stroke="#a9701e" stroke-opacity=".3"/><text x="630" y="166" text-anchor="middle">DV-Hop</text><text x="630" y="184" text-anchor="middle" fill="#7d8078">跳数×每跳距离</text>
+            <rect x="690" y="146" width="106" height="48" rx="6" fill="#fff" stroke="#a9701e" stroke-opacity=".3"/><text x="743" y="166" text-anchor="middle">APIT</text><text x="743" y="184" text-anchor="middle" fill="#7d8078">三角形内点</text>
+          </g>
+          <text x="420" y="176" text-anchor="middle" font-size="11" fill="#a83f38">需要额外硬件/精确时钟</text>
+          <text x="420" y="196" text-anchor="middle" font-size="11" fill="#7d8078">只依赖连通性与信号强弱 → 便宜、精度略低</text>
+        </g>
+      </svg>
+      <figcaption><b>图 3-4</b>　定位技术分类：基于测距（再分 ToA/TDoA/RToF/AoA + 三边多边）与免测距（质心 / DV-Hop / APIT / 序列）</figcaption>
+    </figure>
+
+    <h4>3.5.1　四种测距方法 + 计算套路<span class="ref">总复习点名：ToA / TDoA / RToF 计算</span></h4>
+    <table class="tbl">
+      <thead><tr><th style="width:11%">方法</th><th style="width:26%">测什么</th><th style="width:30%">距离公式</th><th>关键约束 / 易错</th></tr></thead>
+      <tbody>
+        <tr><td class="term">ToA</td><td>信号<b>单程</b>传播时间</td><td>d = c·(t<sub>2</sub> − t<sub>1</sub>)</td><td>收发双方必须<b>时间同步</b>；1 μs 误差 = 300 m</td></tr>
+        <tr><td class="term">TDoA</td><td>①两个接收机收到同一信号的<b>时间差</b>；②两种速度信号（射频 + 超声）到达差</td><td>①双曲线交点（需接收机间同步）<br>②d = v<sub>1</sub>v<sub>2</sub>/(v<sub>1</sub>−v<sub>2</sub>)·Δt ≈ v<sub>声</sub>·Δt</td><td>方案②最常用：因为电磁波几乎瞬时，Δt 几乎全是声波飞行时间</td></tr>
+        <tr><td class="term">RToF</td><td><b>往返</b>飞行时间（减去对方处理时延）</td><td>d = c·(T<sub>round</sub> − T<sub>reply</sub>)/2</td><td>不需要两端同步，只需测本地往返时间 → 工程上最实用</td></tr>
+        <tr><td class="term">AoA</td><td>接收信号的<b>到达角度</b></td><td>两条射线交点（需天线阵列）</td><td>要阵列天线，成本高、体积大</td></tr>
+      </tbody>
+    </table>
+
+    <div class="card tint-amber" style="margin-top:12px">
+      <span class="kicker">例题</span><h4>三个算例，考场直接套</h4>
+      <p style="font-size:13.5px;line-height:1.9">
+      ① <b>ToA</b>：测得 t<sub>2</sub>−t<sub>1</sub> = 2 μs → d = 3×10<sup>8</sup> × 2×10<sup>−6</sup> = <b>600 m</b>。<br>
+      ② <b>TDoA（射频+超声）</b>：Δt = 10 ms，v<sub>声</sub> = 340 m/s → d ≈ 340 × 0.01 = <b>3.4 m</b>。<br>
+      ③ <b>RToF</b>：T<sub>round</sub> = 2 μs，对方处理时延 T<sub>reply</sub> = 0.5 μs → d = 3×10<sup>8</sup> × (1.5×10<sup>−6</sup>)/2 = <b>225 m</b>。<br>
+      <span class="muted" style="font-size:12.5px">换算口诀：<b>1 μs ↔ 300 m</b>；1 ns ↔ 30 cm。做错基本都错在「忘除以 2」和「μs 没换成 10<sup>−6</sup> s」。</span></p>
+    </div>
+
+    <h4 style="margin-top:22px">三边定位与多边定位</h4>
+    <p style="font-size:14.5px">已知三个信标到未知节点的距离，以信标为圆心、距离为半径画圆，三圆交点即位置。实际测距有误差，三圆往往不交于一点 → 用<b>多边定位（multilateration）</b>：多测几组构成<b>超定方程组</b>，用最小二乘求最优解。课件强调的一句：<b>「多次测量方程的个数等于变量的个数」</b>才能唯一求解。</p>
+
+<figure>
+    <svg viewBox="0 0 700 300" role="img" aria-label="三边定位原理">
+      <g font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif">
+        <circle cx="120" cy="100" r="90" fill="none" stroke="#0e6f63" stroke-opacity=".4" stroke-dasharray="5 4"/>
+        <circle cx="320" cy="90" r="139" fill="none" stroke="#3b4a86" stroke-opacity=".4" stroke-dasharray="5 4"/>
+        <circle cx="250" cy="215" r="86" fill="none" stroke="#a9701e" stroke-opacity=".4" stroke-dasharray="5 4"/>
+        <line x1="120" y1="100" x2="195" y2="150" stroke="#0e6f63" stroke-width="1.4"/>
+        <line x1="320" y1="90" x2="195" y2="150" stroke="#3b4a86" stroke-width="1.4"/>
+        <line x1="250" y1="215" x2="195" y2="150" stroke="#a9701e" stroke-width="1.4"/>
+        <circle cx="120" cy="100" r="7" fill="#0e6f63"/><text x="120" y="78" text-anchor="middle" font-size="13" fill="#0e6f63" paint-order="stroke" stroke="#fffdf7" stroke-width="3.5">信标 A</text>
+        <circle cx="320" cy="90" r="7" fill="#3b4a86"/><text x="320" y="68" text-anchor="middle" font-size="13" fill="#3b4a86" paint-order="stroke" stroke="#fffdf7" stroke-width="3.5">信标 B</text>
+        <circle cx="250" cy="215" r="7" fill="#a9701e"/><text x="250" y="246" text-anchor="middle" font-size="13" fill="#a9701e" paint-order="stroke" stroke="#fffdf7" stroke-width="3.5">信标 C</text>
+        <circle cx="195" cy="150" r="7.5" fill="#a83f38"/>
+        <text x="195" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#a83f38" paint-order="stroke" stroke="#fffdf7" stroke-width="3.5">未知节点</text>
+        <text x="146" y="146" font-size="12" fill="#0e6f63" paint-order="stroke" stroke="#fffdf7" stroke-width="3.5">d₁</text>
+        <text x="258" y="110" font-size="12" fill="#3b4a86" paint-order="stroke" stroke="#fffdf7" stroke-width="3.5">d₂</text>
+        <text x="214" y="192" font-size="12" fill="#a9701e" paint-order="stroke" stroke="#fffdf7" stroke-width="3.5">d₃</text>
+        <text x="470" y="48" font-size="14" font-weight="700">理想情况</text>
+        <text x="470" y="74" font-size="12.5" fill="#4b5172">三圆交于一点 → 直接解方程</text>
+        <text x="470" y="120" font-size="14" font-weight="700">实际情况</text>
+        <text x="470" y="146" font-size="12.5" fill="#4b5172">测距有误差，三圆不交于一点</text>
+        <text x="470" y="172" font-size="12.5" fill="#4b5172">→ 多边定位：方程数 &gt; 变量数</text>
+        <text x="470" y="198" font-size="12.5" fill="#4b5172">→ 最小二乘拟合最优位置</text>
+        <text x="470" y="232" font-size="12.5" fill="#a83f38">方程数 = 变量数才唯一可解</text>
+      </g>
+    </svg>
+    <figcaption><b>图 3-5</b>　三边定位（特例）与多边定位（超定时用最小二乘）：换掉任何一个信标，圆都要重画——这就是「最少 3 个不共线信标」的由来</figcaption>
+    </figure>
+
+    <h4 style="margin-top:22px">3.5.2　质心算法：最便宜的免测距</h4>
+    <p style="font-size:14.5px">未知节点把所有<b>能通信到的信标</b>坐标求平均，作为自己的估计位置：<b>(x, y) = (Σx<sub>i</sub>/n, Σy<sub>i</sub>/n)</b>。质心即多边形的几何中心 = 顶点坐标平均值。</p>
+    <div class="grid g2">
+      <div class="card tint-teal"><h4>优点</h4><p class="muted" style="font-size:13.5px">只需<b>网络连通性</b>，不需要信标与未知节点协调、不需要测距、计算量极小。</p></div>
+      <div class="card tint-red"><h4>缺点</h4><p class="muted" style="font-size:13.5px">假设节点拥有<b>理想球形无线信号传播模型</b>，而实际覆盖区域不规则 → 信标集合的几何中心与实际位置偏差大。</p></div>
+    </div>
+
+    <h4 style="margin-top:22px">3.5.3　DV-Hop：三个阶段的「跳数 × 每跳距离」<span class="ref">必考，要能写三阶段</span></h4>
+    <figure>
+      <svg viewBox="0 0 840 290" role="img" aria-label="DV-Hop 三阶段">
+        <defs><marker id="ar34" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#0e6f63"/></marker></defs>
+        <g font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif">
+          <!-- 阶段1 -->
+          <text x="24" y="24" font-size="12.5" font-weight="700" fill="#0e6f63">阶段一：洪泛，算最小跳数</text>
+          <g fill="#0e6f63"><circle cx="50" cy="76" r="10"/><circle cx="120" cy="56" r="8"/><circle cx="120" cy="100" r="8"/><circle cx="190" cy="76" r="8"/><circle cx="256" cy="76" r="10"/></g>
+          <text x="50" y="102" text-anchor="middle" font-size="9.5" fill="#0e6f63">信标A</text>
+          <text x="256" y="102" text-anchor="middle" font-size="9.5" fill="#7d8078">未知</text>
+          <g stroke="#0e6f63" stroke-opacity=".5" stroke-width="1.2">
+            <line x1="60" y1="76" x2="112" y2="58"/><line x1="60" y1="76" x2="112" y2="98"/>
+            <line x1="128" y1="56" x2="182" y2="76"/><line x1="128" y1="100" x2="182" y2="76"/><line x1="198" y1="76" x2="246" y2="76"/>
+          </g>
+          <text x="150" y="126" font-size="10" fill="#7d8078">每个节点只记录「到各信标的最小跳数」，忽略更大跳数的包</text>
+
+          <!-- 阶段2 -->
+          <text x="24" y="164" font-size="12.5" font-weight="700" fill="#a9701e">阶段二：信标互算「平均每跳距离」并广播</text>
+          <g fill="#a9701e"><circle cx="60" cy="212" r="9"/><circle cx="220" cy="212" r="9"/></g>
+          <text x="60" y="238" text-anchor="middle" font-size="9.5" fill="#a9701e">信标 A</text>
+          <text x="220" y="238" text-anchor="middle" font-size="9.5" fill="#a9701e">信标 B</text>
+          <line x1="70" y1="212" x2="210" y2="212" stroke="#a9701e" stroke-width="1.6" marker-end="url(#ar34)" marker-start="url(#ar34)"/>
+          <text x="140" y="198" text-anchor="middle" font-size="10.5" fill="#a9701e">实际距离 d<tspan baseline-shift="sub" font-size="8">AB</tspan> = 100 m，跳数 h = 5</text>
+          <text x="140" y="256" text-anchor="middle" font-size="11" font-weight="700" fill="#a83f38">平均每跳距离 = 100 / 5 = 20 m</text>
+
+          <!-- 阶段3 -->
+          <text x="420" y="24" font-size="12.5" font-weight="700" fill="#3b4a86">阶段三：未知节点估算距离 → 多边定位</text>
+          <rect x="420" y="42" width="396" height="76" rx="9" fill="#e7e9f5" stroke="#3b4a86" stroke-opacity=".3"/>
+          <text x="438" y="66" font-size="11.5" fill="#4b5172">距 A 的跳数 = 3 跳，每跳 20 m</text>
+          <text x="438" y="90" font-size="12.5" font-weight="700" fill="#3b4a86">估计距离 = 3 × 20 = 60 m</text>
+          <text x="438" y="110" font-size="10.5" fill="#7d8078">对 3 个以上信标都算出距离 → 多边定位求坐标</text>
+
+          <rect x="420" y="140" width="396" height="126" rx="9" fill="#f7f5ee" stroke="#c9c3b4"/>
+          <text x="438" y="164" font-size="12" font-weight="700" fill="#1c211d">改进：无偏估计准则</text>
+          <text x="438" y="186" font-size="11" fill="#6b6b62">单跳平均距离受节点分布影响有偏，</text>
+          <text x="438" y="206" font-size="11" fill="#6b6b62">改用「两两信标实际距离 / 跳数」联合校正，</text>
+          <text x="438" y="226" font-size="11" fill="#6b6b62">使平均每跳距离更接近真实值。</text>
+          <text x="438" y="250" font-size="11" fill="#a83030">误差来源：跳距不均匀 + 平均化掩盖各向异性</text>
+        </g>
+      </svg>
+      <figcaption><b>图 3-6</b>　DV-Hop 三阶段：洪泛记最小跳数 → 用信标间真实距离折算平均每跳距离 → 未知节点「跳数 × 每跳距离」后多边定位</figcaption>
+    </figure>
+
+    <h4 style="margin-top:22px">3.5.4　APIT：把所有「包含我的三角形」叠起来取交集<span class="ref">老师重点：过程 + 优点 + 不足</span></h4>
+    <p style="font-size:14.5px">理论基础是 <b>PIT（Point-In-Triangulation）三角形内点测试</b>：在 WSN 高节点密度下，任取 3 个信标组成三角形，利用<b>邻居间信号强度的相对强弱</b>判断未知节点是否落在该三角形内部（真实 PIT 需移动节点；APIT 用「近似 PIT」——比较多个方向的邻居信号强弱来替代移动）。把所有<b>包含自己</b>的三角形都标记下来，再用<b>格子扫描法（Grid Scan）</b>求这些三角形覆盖区域的重叠部分，取重叠区域的<b>质心</b>作为估计位置。</p>
+    <figure>
+      <svg viewBox="0 0 840 240" role="img" aria-label="APIT 三角形覆盖与重叠区域">
+        <g font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif">
+          <polygon points="60,60 330,40 200,200" fill="#e3f0ec" fill-opacity=".55" stroke="#0e6f63" stroke-opacity=".5"/>
+          <polygon points="150,20 400,120 90,180" fill="#f7ecd9" fill-opacity=".45" stroke="#a9701e" stroke-opacity=".5"/>
+          <polygon points="40,150 250,20 380,190" fill="#e7e9f5" fill-opacity=".45" stroke="#3b4a86" stroke-opacity=".5"/>
+          <circle cx="205" cy="112" r="8" fill="#a83f38"/>
+          <text x="205" y="98" text-anchor="middle" font-size="11" font-weight="700" fill="#a83f38">未知节点</text>
+          <text x="150" y="76" text-anchor="middle" font-size="11" fill="#0e6f63">三角形 1</text>
+          <text x="290" y="96" text-anchor="middle" font-size="11" fill="#a9701e">三角形 2</text>
+          <text x="120" y="182" text-anchor="middle" font-size="11" fill="#3b4a86">三角形 3</text>
+          <rect x="470" y="34" width="346" height="182" rx="10" fill="#f7f5ee" stroke="#c9c3b4"/>
+          <text x="488" y="58" font-size="12.5" font-weight="700" fill="#1c211d">APIT 四步</text>
+          <text x="488" y="82" font-size="11" fill="#6b6b62">① 任取 3 个信标组成三角形</text>
+          <text x="488" y="102" font-size="11" fill="#6b6b62">② 用近似 PIT 判断自己是否在三角形内</text>
+          <text x="488" y="122" font-size="11" fill="#6b6b62">③ 在内部则标记该三角形，遍历所有组合</text>
+          <text x="488" y="142" font-size="11" fill="#6b6b62">④ Grid Scan 求重叠区域 → 取质心</text>
+          <text x="488" y="170" font-size="11.5" font-weight="700" fill="#a83f38">不足</text>
+          <text x="488" y="190" font-size="11" fill="#6b6b62">边界效应 / 依赖高密度 / 近似 PIT 会误判</text>
+          <text x="488" y="208" font-size="11" fill="#7d8078">信标不在监测区边缘时，边缘节点无法被覆盖</text>
+        </g>
+      </svg>
+      <figcaption><b>图 3-7</b>　APIT：三角形越多、交集越小、精度越高；但边界节点找不到「完全包含自己」的三角形</figcaption>
+    </figure>
+
+    <h4 style="margin-top:22px">3.5.5　序列定位：当 RSSI 不可信时，就比「谁离我近」<span class="ref">老师重点：维度不一致怎么算相似度</span></h4>
+    <p style="font-size:14.5px">坑在于：RSSI 与距离<b>并不单调</b>——同一 RSSI 可能对应多个距离，等强度点<b>不构成圆</b>（受多径、遮挡影响），所以「用 RSSI 估距离再画圆」这条路在室内走不通。换个思路：不测绝对强度，只测<b>相对顺序</b>。每个节点把自己 1 跳邻居按 RSSI <b>降序</b>排成一个<b>位置序列</b>（从自己开始），序列本身就是一张「局部拓扑指纹」。</p>
+
+    <div class="card tint-indigo">
+      <h4>为什么不能直接用欧氏距离 / 余弦相似度？</h4>
+      <p style="font-size:13.5px">两个节点的邻居集合不同 → 序列<b>长度（维度）不一致</b>，欧氏距离、余弦相似度都要求等长向量，直接算没有意义。所以改用<b>成对关系（node-pair flip）</b>：不看「值」，只看「两个共同邻居在两条序列里的先后顺序是否一致」。</p>
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 840 280" role="img" aria-label="位置序列与特征距离">
+        <g font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif">
+          <text x="24" y="26" font-size="12.5" font-weight="700" fill="#1c211d">两条邻居序列（按 RSSI 由强到弱）</text>
+          <rect x="24" y="42" width="330" height="34" rx="6" fill="#e3f0ec" stroke="#0e6f63" stroke-opacity=".4"/>
+          <text x="40" y="64" font-size="12" fill="#0e6f63">S₂：</text>
+          <text x="90" y="64" font-size="12" fill="#41564f">2 → 4 → 6 → 0</text>
+          <rect x="24" y="86" width="330" height="34" rx="6" fill="#f7ecd9" stroke="#a9701e" stroke-opacity=".4"/>
+          <text x="40" y="108" font-size="12" fill="#a9701e">S₅：</text>
+          <text x="90" y="108" font-size="12" fill="#6b5a3c">5 → 4 → 2 → 0 → 1</text>
+          <text x="24" y="150" font-size="11" fill="#7d8078">只看共同邻居 {0,2,4} 的成对顺序：</text>
+          <text x="24" y="172" font-size="11" fill="#41564f">S₂: 2&gt;4&gt;0　　S₅: 4&gt;2&gt;0</text>
+          <text x="24" y="196" font-size="11" fill="#a83f38">(2,4) 顺序反转 → 记为 1 个「翻转」</text>
+          <text x="24" y="220" font-size="11" fill="#41564f">(2,0)、(4,0) 顺序一致 → 记 0</text>
+          <text x="24" y="248" font-size="11.5" font-weight="700" fill="#3b4a86">特征距离 SD = 加权不一致数</text>
+          <text x="24" y="268" font-size="11" fill="#7d8078">显式翻转权重 1，疑似翻转权重 0.5</text>
+
+          <!-- 右：中垂线 -->
+          <circle cx="540" cy="120" r="8" fill="#0e6f63"/><text x="540" y="146" text-anchor="middle" font-size="10.5" fill="#0e6f63">Sᵢ</text>
+          <circle cx="700" cy="120" r="8" fill="#3b4a86"/><text x="700" y="146" text-anchor="middle" font-size="10.5" fill="#3b4a86">Sⱼ</text>
+          <line x1="540" y1="120" x2="700" y2="120" stroke="#a83f38" stroke-width="1.6" stroke-dasharray="5 3"/>
+          <text x="620" y="112" text-anchor="middle" font-size="10.5" fill="#a83f38">物理距离</text>
+          <g stroke="#0e6f63" stroke-opacity=".5" stroke-dasharray="3 3">
+            <line x1="620" y1="20" x2="620" y2="110"/><line x1="575" y1="30" x2="600" y2="150"/><line x1="665" y1="30" x2="640" y2="150"/>
+          </g>
+          <text x="620" y="180" text-anchor="middle" font-size="11" fill="#6b6b62">两节点间穿过的邻居中垂线越多</text>
+          <text x="620" y="198" text-anchor="middle" font-size="11" fill="#6b6b62">→ 序列翻转越多 → 距离越远</text>
+          <text x="620" y="226" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3b4a86">中垂线密度均匀时，SD ∝ 物理距离</text>
+          <text x="620" y="248" text-anchor="middle" font-size="11" fill="#7d8078">再用 RSD = SD 规整化（除以 K(K−1)/2 并乘 √K）</text>
+          <text x="620" y="266" text-anchor="middle" font-size="11" fill="#7d8078">消除邻居数量不同带来的偏差</text>
+        </g>
+      </svg>
+      <figcaption><b>图 3-8</b>　序列定位核心：用「共同邻居的先后顺序是否翻转」度量两节点远近；翻转数 = 特征距离 SD，规整化后得 RSD</figcaption>
+    </figure>
+
+    <div class="grid g2" style="margin-top:12px">
+      <div class="card tint-teal">
+        <h4>RSD 的价值（课件总结）</h4>
+        <p class="muted" style="font-size:13px">它不是完整定位机制，而是<b>距离估计</b>手段：相比 Hop 类算法<b>精度更高</b>（可达每跳级精度）；<b>高效</b>——不需要洪泛，两个节点交换序列即可；计算复杂度可控，可集中式也可分布式。</p>
+      </div>
+      <div class="card tint-amber">
+        <h4>实验数据（可作分析题论据）</h4>
+        <p class="muted" style="font-size:13px">线性网络 54 个 MICA2 节点、间距 16 feet、15 跳：多跳下 Hops 与距离 ρ=0.98，RSD 达 <b>ρ=0.99</b>；2D 网格 7×7 节点：Hops ρ=0.75，RSD <b>ρ=0.86</b>。即 RSD 与传统跳数法相关性更强。</p>
+      </div>
+    </div>
+
+    <h3>3.6　典型定位系统：一眼认清谁靠什么测<span class="ref">选择题/填空常客</span></h3>
+    <table class="tbl">
+      <thead><tr><th style="width:24%">系统</th><th style="width:20%">类型</th><th>关键事实</th></tr></thead>
+      <tbody>
+        <tr><td class="term">GPS</td><td>全球卫星导航</td><td>美国 1970 年代陆海空三军联合研制；<b>24 颗</b>卫星，约 <b>2 万公里</b>高空，<b>12 小时</b>周期；地面任一点可同时观测 <b>4 颗以上</b>；民用精度约 <b>5 m</b></td></tr>
+        <tr><td class="term">Galileo</td><td>全球卫星导航</td><td>欧洲自主、独立、多模式；高精度高可靠；<b>完全非军方</b>控制管理</td></tr>
+        <tr><td class="term">GLONASS</td><td>全球卫星导航</td><td>俄语「全球卫星导航系统」缩写，俄罗斯版本</td></tr>
+        <tr><td class="term">北斗</td><td>全球卫星导航</td><td>中国自主；手机常同时支持 GPS + GLONASS + 北斗</td></tr>
+        <tr><td class="term">RSS 类</td><td>WSN 定位</td><td>用接收信号强度估计距离，成本低、精度受环境制约</td></tr>
+        <tr><td class="term">Bat System (1999) / Cricket (2000)</td><td>WSN，ToA/TDoA 类</td><td>超声 + 射频混合测距的代表系统</td></tr>
+        <tr><td class="term">Calamari</td><td>混合定位</td><td>多种测距方式融合</td></tr>
+        <tr><td class="term">Active Badge (1992)</td><td>免测距</td><td>红外徽章，只报「在哪个房间」，最早的室内定位系统之一</td></tr>
+      </tbody>
+    </table>
+
+    <div class="mem"><b>本章一条线串起来：</b>节点（四模块 + 五层栈）→ 组网（层次 / 分簇 / Flooding 三缺点）→ 定位（测距：ToA·TDoA·RToF；免测距：质心·DV-Hop·APIT；退化到只信顺序：序列 + RSD）。考简答按这条线写，考分析就挑一个算法讲「原理—优点—不足—改进」。</div>
+    <h3>3.7　时间同步：为什么要同步、NTP 怎么算、为什么传感网用不了 NTP<span class="ref">老师重点：NTP 原理 + 分类 + 影响因素</span></h3>
+    <p style="font-size:14.5px">在分布式 WSN 里，<b>每个节点都有自己的本地时钟</b>。不同节点的<b>晶体振荡器频率存在偏差</b>，再加上<b>湿度、温度与电磁波干扰</b>，各节点运行时间会逐渐偏离。而数据融合、目标跟踪、休眠/唤醒节能、协同测速等都要靠统一的时钟基准——所以课件说：<b>时间同步机制是分布式系统基础框架的一个关键机制。</b></p>
+
+    <div class="grid g3">
+      <div class="card tint-teal"><span class="kicker">分类 1</span><h4>物理时间 / 逻辑时间</h4><p class="muted" style="font-size:13px"><b>物理时间</b>=人类使用的绝对时间；<b>逻辑时间</b>=只体现事件发生的先后顺序（相对概念）。分布式系统需要一个全局时间，按需取物理或逻辑。</p></div>
+      <div class="card tint-amber"><span class="kicker">分类 2</span><h4>发送者-接收者 / 接收者-接收者</h4><p class="muted" style="font-size:13px">按「谁和谁对表」划分：<b>TPSN</b> 属发送者-接收者；<b>RBS</b> 属接收者-接收者。这是简答题最常问的分类。</p></div>
+      <div class="card tint-indigo"><span class="kicker">分类 3</span><h4>单向 / 双向</h4><p class="muted" style="font-size:13px">单向只发不等回复（省能量、精度低）；双向交换消息可同时估出<b>时钟偏差 offset</b> 与<b>往返时延 delay</b>（NTP、TPSN 都走双向）。</p></div>
+    </div>
+
+    <h4 style="margin-top:22px">3.7.1　同步误差从哪来：六种时延，只有三种是「不确定」的</h4>
+<figure>
+    <svg viewBox="0 0 700 320" role="img" aria-label="消息传输的六种时延">
+      <g font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif">
+        <rect x="30" y="34" width="160" height="38" rx="8" fill="#e3f0ec" stroke="#0e6f63" stroke-opacity=".5"/>
+        <text x="110" y="59" text-anchor="middle" font-size="14" fill="#0e6f63">发送方</text>
+        <rect x="510" y="34" width="160" height="38" rx="8" fill="#e7e9f5" stroke="#3b4a86" stroke-opacity=".5"/>
+        <text x="590" y="59" text-anchor="middle" font-size="14" fill="#3b4a86">接收方</text>
+        <rect x="60" y="126" width="90" height="34" fill="#f5e6e4" stroke="#a83f38" stroke-opacity=".5"/>
+        <text x="105" y="148" text-anchor="middle" font-size="11.5" fill="#a83f38">发送时间</text>
+        <rect x="150" y="126" width="120" height="34" fill="#f5e6e4" stroke="#a83f38" stroke-opacity=".5"/>
+        <text x="210" y="148" text-anchor="middle" font-size="11.5" fill="#a83f38">访问时间</text>
+        <rect x="270" y="126" width="100" height="34" fill="#f7ecd9" stroke="#a9701e" stroke-opacity=".5"/>
+        <text x="320" y="148" text-anchor="middle" font-size="11.5" fill="#a9701e">传送时间</text>
+        <rect x="370" y="126" width="150" height="34" fill="#e3f0ec" stroke="#0e6f63" stroke-opacity=".5"/>
+        <text x="445" y="148" text-anchor="middle" font-size="11.5" fill="#0e6f63">传播时间</text>
+        <rect x="520" y="126" width="80" height="34" fill="#f7ecd9" stroke="#a9701e" stroke-opacity=".5"/>
+        <text x="560" y="148" text-anchor="middle" font-size="11.5" fill="#a9701e">接收时间</text>
+        <rect x="600" y="126" width="60" height="34" fill="#f5e6e4" stroke="#a83f38" stroke-opacity=".5"/>
+        <text x="630" y="148" text-anchor="middle" font-size="10.5" fill="#a83f38">接受时间</text>
+        <line x1="105" y1="160" x2="105" y2="192" stroke="#a83f38" stroke-dasharray="3 3" stroke-opacity=".7"/>
+        <line x1="210" y1="160" x2="210" y2="222" stroke="#a83f38" stroke-dasharray="3 3" stroke-opacity=".7"/>
+        <line x1="630" y1="160" x2="630" y2="192" stroke="#a83f38" stroke-dasharray="3 3" stroke-opacity=".7"/>
+        <text x="60" y="210" font-size="12.5" fill="#a83f38">不确定 0~100 ms（处理器负载）</text>
+        <text x="170" y="240" font-size="12.5" fill="#a83f38">不确定 10~500 ms（信道负载）</text>
+        <text x="660" y="210" text-anchor="end" font-size="12.5" fill="#a83f38">不确定（接受时间）</text>
+        <text x="40" y="278" font-size="12.5" fill="#41564f">确定量：传送 / 接收时间（与报文长度、速率有关，10~20 ms）、传播时间（&lt;1 μs / 300 m 内）</text>
+        <text x="40" y="302" font-size="12.5" fill="#a83f38">不可预测量：发送时间、访问时间（信道竞争等待）、接受时间 → 同步误差的主因</text>
+      </g>
+    </svg>
+    <figcaption><b>图 3-9</b>　一条报文的六段时延。共识：<b>访问时间最不确定</b>，所以 TPSN 在「报文真正开始上信道」的 MAC 层时刻才打时间戳</figcaption>
+    </figure>
+
+    <table class="tbl">
+      <thead><tr><th style="width:16%">时延</th><th style="width:46%">含义</th><th>典型值与特性</th></tr></thead>
+      <tbody>
+        <tr><td class="term">发送时间</td><td>发送方组装报文并递交到 MAC 层的时间</td><td>0~100 ms，<b>不确定</b>（视处理器负载、系统调用开销）</td></tr>
+        <tr><td class="term">访问时间</td><td>MAC 层拿到报文后，等待获得无线信道发送权</td><td>10~500 ms，<b>不确定</b>（与信道负载有关）</td></tr>
+        <tr><td class="term">传送时间</td><td>从第一个字节发出到最后一个字节发完</td><td>10~20 ms，确定（与报文长度、速率有关）</td></tr>
+        <tr><td class="term">传播时间</td><td>电磁波在空间飞行的时间</td><td>300 m 内 &lt;1 μs，确定（与距离、媒介有关）</td></tr>
+        <tr><td class="term">接收时间</td><td>接收方接收报文的时间</td><td>与传送时间完全相同，确定</td></tr>
+        <tr><td class="term">接受时间</td><td>接收方处理已收到报文的时间</td><td>0~100 ms，<b>不确定</b></td></tr>
+      </tbody>
+    </table>
+    <div class="callout warn"><div class="ic">考</div><div><b>答题抓手：</b>问「哪些因素影响时间同步精度」→ ①发送/访问/接受三种<b>非确定时延</b>；②<b>晶振频率漂移</b>（受温度、湿度影响，随时间累积）；③<b>跳数</b>（误差随跳数累积，TPSN 误差与跳数成正比）；④信道负载与冲突；⑤处理器负载；⑥能量约束下不能频繁同步。</div></div>
+
+    <h4 style="margin-top:22px">3.7.2　NTP 原理：四个时间戳，两个公式<span class="ref">必考，会算</span></h4>
+    <p style="font-size:14.5px">NTP 让客户端 A 与时间服务器 B 通过<b>一次请求 + 一次应答</b>交换四个时间戳：<b>T1</b>（A 发出请求的本地时刻）、<b>T2</b>（B 收到请求的时刻）、<b>T3</b>（B 发出应答的时刻）、<b>T4</b>（A 收到应答的时刻）。假设去程与回程时延相等（d<sub>1</sub>=d<sub>2</sub>），即可解出两者时钟偏差与链路时延。</p>
+
+    <figure>
+      <svg viewBox="0 0 840 260" role="img" aria-label="NTP 四时戳时序图">
+        <g font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif">
+          <line x1="170" y1="30" x2="170" y2="240" stroke="#0e6f63" stroke-width="1.6"/>
+          <line x1="640" y1="30" x2="640" y2="240" stroke="#3b4a86" stroke-width="1.6"/>
+          <text x="170" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0e6f63">客户端 A</text>
+          <text x="640" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#3b4a86">服务器 B（时间源）</text>
+          <circle cx="170" cy="66" r="4" fill="#0e6f63"/><text x="184" y="70" font-size="11.5" fill="#0e6f63">T1　A 发出请求</text>
+          <line x1="174" y1="72" x2="634" y2="116" stroke="#a83f38" stroke-width="1.5"/>
+          <polygon points="640,120 630,112 632,122" fill="#a83f38"/>
+          <circle cx="640" cy="120" r="4" fill="#3b4a86"/><text x="626" y="112" text-anchor="end" font-size="11.5" fill="#3b4a86">T2　B 收到</text>
+          <circle cx="640" cy="152" r="4" fill="#3b4a86"/><text x="626" y="146" text-anchor="end" font-size="11.5" fill="#3b4a86">T3　B 发出应答</text>
+          <line x1="170" y1="86" x2="170" y2="200" stroke="#c9c3b4" stroke-dasharray="3 3"/>
+          <line x1="634" y1="156" x2="176" y2="198" stroke="#0e6f63" stroke-width="1.5"/>
+          <polygon points="170,204 180,196 178,206" fill="#0e6f63"/>
+          <circle cx="170" cy="204" r="4" fill="#0e6f63"/><text x="184" y="208" font-size="11.5" fill="#0e6f63">T4　A 收到应答</text>
+          <text x="400" y="98" text-anchor="middle" font-size="10.5" fill="#a83f38">去程 d₁</text>
+          <text x="400" y="182" text-anchor="middle" font-size="10.5" fill="#0e6f63">回程 d₂（假设 d₁ = d₂）</text>
+
+          <rect x="700" y="40" width="132" height="176" rx="8" fill="#f7f5ee" stroke="#c9c3b4"/>
+          <text x="714" y="62" font-size="11" font-weight="700" fill="#1c211d">解方程得</text>
+          <text x="714" y="88" font-size="10.5" fill="#a83f38">offset =</text>
+          <text x="714" y="106" font-size="10.5" fill="#a83f38">[(T2−T1)+(T3−T4)]/2</text>
+          <text x="714" y="134" font-size="10.5" fill="#3b4a86">delay =</text>
+          <text x="714" y="152" font-size="10.5" fill="#3b4a86">(T4−T1)−(T3−T2)</text>
+          <text x="714" y="182" font-size="9.5" fill="#7d8078">与服务器处理</text>
+          <text x="714" y="196" font-size="9.5" fill="#7d8078">时间无关</text>
+        </g>
+      </svg>
+      <figcaption><b>图 3-10</b>　NTP 的双向时戳交换：offset 是 A 需要拨快/拨慢的量，delay 是往返总时延</figcaption>
+    </figure>
+
+    <div class="card tint-amber">
+      <span class="kicker">课件原题</span><h4>算一遍就懂</h4>
+      <p style="font-size:13.5px;line-height:1.9">
+      设 A 的时钟为 10:00:00，B 为 11:00:00，单向传输 1 s。<br>
+      则 <b>T1 = 10:00:00</b>、<b>T2 = 11:00:01</b>、<b>T3 = 11:00:02</b>、<b>T4 = 10:00:03</b>（换算成秒：0 / 3601 / 3602 / 3）。<br>
+      offset = [(3601−0) + (3602−3)] / 2 = <b>3600 s = 1 小时</b>（正是两者真实时差）<br>
+      delay = (3−0) − (3602−3601) = <b>2 s</b>（正好一个来回）<br>
+      <span class="muted" style="font-size:12.5px">结论（课件强调）：结果只与「T2−T1」「T3−T4」相关，<b>与服务器处理请求花多久无关</b>，所以服务器忙不忙不影响算出的时钟偏差。</span></p>
+    </div>
+
+    <h4>为什么 NTP 不能在 WSN 里直接跑？<span class="ref">五条，答出 4 条即可</span></h4>
+    <div class="grid g2">
+      <div class="card"><p style="font-size:13.5px"><b>① 链路假设不成立：</b>NTP 假定链路失效概率很小，而 WSN 无线链路受环境影响大，甚至时常中断。</p></div>
+      <div class="card"><p style="font-size:13.5px"><b>② 拓扑假设不成立：</b>NTP 网络结构相对稳定，可手工配置时间服务器列表；WSN 拓扑动态变化，静态手工配置无法适应。</p></div>
+      <div class="card"><p style="font-size:13.5px"><b>③ 依赖外部基准：</b>NTP 的时间基准服务器之间要靠网络之外的基础设施（如 GPS）同步，WSN 应用满足不了。</p></div>
+      <div class="card"><p style="font-size:13.5px"><b>④ 开销太大：</b>NTP 需频繁交换信息校准频率偏差、用复杂修正算法消除非确定时延，不考虑 CPU 与信道占用；WSN 资源受限，必须算能量账。</p></div>
+      <div class="card"><p style="font-size:13.5px"><b>⑤ GPS 不可行：</b>GPS 可纳秒级同步但代价高，且在室内、森林、水下等有遮挡环境无法使用。</p></div>
+      <div class="card tint-red"><p style="font-size:13.5px"><b>归纳成一句：</b>NTP 是为「链路可靠、拓扑稳定、资源充足、有外部时间源」的 Internet 设计的，而 WSN 恰好四个条件全不满足。</p></div>
+    </div>
+
+    <h4 style="margin-top:22px">3.7.3　传感网时间同步：发送者-接收者 vs 接收者-接收者<span class="ref">两条路线要能对比</span></h4>
+    <figure>
+      <svg viewBox="0 0 840 300" role="img" aria-label="RBS 与 TPSN 对比">
+        <g font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif">
+          <text x="26" y="26" font-size="12.5" font-weight="700" fill="#a9701e">RBS：接收者-接收者（消除发送端不确定性）</text>
+          <rect x="30" y="44" width="86" height="40" rx="7" fill="#f7ecd9" stroke="#a9701e" stroke-opacity=".5"/>
+          <text x="73" y="69" text-anchor="middle" font-size="11" fill="#a9701e">发送节点</text>
+          <rect x="180" y="110" width="86" height="40" rx="7" fill="#e3f0ec" stroke="#0e6f63" stroke-opacity=".5"/>
+          <text x="223" y="128" text-anchor="middle" font-size="10.5" fill="#0e6f63">接收节点 B</text>
+          <text x="223" y="142" text-anchor="middle" font-size="9.5" fill="#7d8078">记录到达时刻</text>
+          <rect x="300" y="110" width="86" height="40" rx="7" fill="#e3f0ec" stroke="#0e6f63" stroke-opacity=".5"/>
+          <text x="343" y="128" text-anchor="middle" font-size="10.5" fill="#0e6f63">接收节点 C</text>
+          <text x="343" y="142" text-anchor="middle" font-size="9.5" fill="#7d8078">记录到达时刻</text>
+          <line x1="116" y1="64" x2="176" y2="112" stroke="#a9701e" stroke-width="1.4"/>
+          <line x1="116" y1="64" x2="296" y2="112" stroke="#a9701e" stroke-width="1.4"/>
+          <line x1="266" y1="130" x2="296" y2="130" stroke="#0e6f63" stroke-width="1.4" stroke-dasharray="4 3"/>
+          <text x="281" y="122" text-anchor="middle" font-size="9" fill="#0e6f63">比较</text>
+          <text x="30" y="176" font-size="10.5" fill="#6b6b62">B、C 只比较「同一信标到达自己的本地时刻之差」→ 发送端时延被消掉</text>
+          <text x="30" y="196" font-size="10.5" fill="#41564f">优点：与 MAC 层协议分离、互操作性好　缺点：协议开销大</text>
+
+          <line x1="420" y1="30" x2="420" y2="290" stroke="#e2ddcf"/>
+          <text x="450" y="26" font-size="12.5" font-weight="700" fill="#3b4a86">TPSN：发送者-接收者（逐级对表到根节点）</text>
+          <circle cx="510" cy="66" r="15" fill="#e7e9f5" stroke="#3b4a86"/><text x="510" y="71" text-anchor="middle" font-size="10" fill="#3b4a86">L0</text>
+          <circle cx="470" cy="140" r="15" fill="#e3f0ec" stroke="#0e6f63"/><text x="470" y="145" text-anchor="middle" font-size="10" fill="#0e6f63">L1</text>
+          <circle cx="560" cy="140" r="15" fill="#e3f0ec" stroke="#0e6f63"/><text x="560" y="145" text-anchor="middle" font-size="10" fill="#0e6f63">L1</text>
+          <circle cx="470" cy="220" r="15" fill="#f7ecd9" stroke="#a9701e"/><text x="470" y="225" text-anchor="middle" font-size="10" fill="#a9701e">L2</text>
+          <circle cx="600" cy="220" r="15" fill="#f7ecd9" stroke="#a9701e"/><text x="600" y="225" text-anchor="middle" font-size="10" fill="#a9701e">L2</text>
+          <g stroke="#3b4a86" stroke-width="1.3" stroke-dasharray="4 3">
+            <line x1="500" y1="78" x2="474" y2="126"/><line x1="522" y1="78" x2="556" y2="126"/>
+            <line x1="466" y1="154" x2="470" y2="204"/><line x1="576" y1="150" x2="596" y2="206"/>
+          </g>
+          <text x="640" y="66" font-size="10.5" fill="#4b5172">L0 根节点（可装 GPS）＝ 全网时钟源</text>
+          <text x="640" y="100" font-size="10.5" fill="#4b5172">① 层次发现：根广播「级别发现」分组</text>
+          <text x="640" y="120" font-size="10.5" fill="#4b5172">② 同步阶段：逐级向下，随机等待后交换</text>
+          <text x="640" y="140" font-size="10.5" fill="#4b5172">　　SYNC_PKT / ACK_PKT 两个消息</text>
+          <text x="640" y="170" font-size="10.5" fill="#a83f38">误差与跳数成正比，需周期性重同步</text>
+          <text x="640" y="198" font-size="10.5" fill="#41564f">TPSN 相邻节点同步公式：</text>
+          <text x="640" y="218" font-size="10.5" fill="#41564f">offset=((T2−T1)−(T4−T3))/2</text>
+          <text x="640" y="238" font-size="10.5" fill="#41564f">delay =(T2−T1)+(T4−T3)</text>
+          <text x="640" y="262" font-size="9.5" fill="#7d8078">（T1 发送、T2 对方收到、T3 对方回复、T4 收到回复）</text>
+        </g>
+      </svg>
+      <figcaption><b>图 3-11</b>　两条技术路线：RBS 让「多个接收者互相对表」，把发送端随机时延彻底消掉；TPSN 让「上下级两两对表」，逐级同步到根节点</figcaption>
+    </figure>
+
+    <table class="tbl">
+      <thead><tr><th style="width:18%">协议</th><th style="width:16%">同步方式</th><th style="width:34%">核心原理</th><th>优点 / 缺点</th></tr></thead>
+      <tbody>
+        <tr><td class="term">RBS<br><span class="muted" style="font-size:11px">Reference Broadcast Synchronization</span></td><td>接收者-接收者</td><td>多个节点接收<b>同一个</b>同步信标信号，各自记录本地到达时刻，再<b>彼此比较</b>时刻差；多次广播取平均消除「非同时记录」影响；用<b>最小平方误差线性回归</b>拟合时钟漂移</td><td>消除发送端不确定性；与 MAC 层协议分离、互操作性较好。<b>缺点：协议开销大</b></td></tr>
+        <tr><td class="term">TPSN<br><span class="muted" style="font-size:11px">Timing-sync Protocol for Sensor Networks</span></td><td>发送者-接收者</td><td>层次结构：根节点为 0 级；<b>层次发现</b>阶段广播级别分组逐级编号（已定级则忽略，防洪泛）；<b>同步</b>阶段逐级与上级交换 SYNC/ACK 两个消息算 offset；在 <b>MAC 层真正发信道的时刻打时戳</b>消除访问时间</td><td>全网同步、类似 NTP；<b>误差随跳数增长</b>，只能短时间同步，需周期性重同步</td></tr>
+      </tbody>
+    </table>
+
+    <div class="card tint-teal" style="margin-top:12px">
+      <h4>应用小例：为什么要同步才能测速</h4>
+      <p style="font-size:13.5px">磁阻传感器网络测车辆速度：两个探测节点分别记录车辆经过时的磁感应信号<b>脉冲峰值时刻</b>，再由 <b>v = d / Δt</b>（d 为两节点间距，Δt 为峰值时差）算出车速。若两节点时钟不同步，Δt 就错，速度直接算错——这就是「时间同步是应用前提」的最直观例子。</p>
+    </div>
+
+  </div>
+</section>
+
+
+<section id="ch4">
+<div class="wrap">
+  <div class="ch-head">
+    <div class="ch-no">04</div>
+    <div class="ch-title"><h2>工业互联网 · 数字孪生 · 工业大模型</h2></div>
+    <div class="ch-tag">从“机器换人”到“数据驱动”</div>
+  </div>
+
+  <p class="lead">这一章的名词最多、最容易混。抓住一条主线就不会乱：<b>工业 4.0 是德国的"愿景"→ 工业互联网是"实现路径"→ 数字孪生是"关键技术底座"→ 工业大模型是"最新一层智能"</b>。四个词是同一件事的四层，不是四个并列概念。</p>
+
+  <div class="mem"><b>记忆钩子｜四层关系</b>4.0 提目标（自组织·自优化·自配置·自诊断）→ 工业互联网给架构（网络·数据·安全）→ 数字孪生给模型（五维）→ 大模型给智能（三路线）。</div>
+
+  <h3>4.1 四次工业革命：一条时间轴看懂"4.0"</h3>
+  <div class="timeline">
+    <div class="tl"><span class="yr">18 世纪 60 年代</span><b>工业 1.0 · 机械化</b><span class="d">蒸汽机 + 机器制造，告别手工</span></div>
+    <div class="tl"><span class="yr">19 世纪末</span><b>工业 2.0 · 电气化</b><span class="d">电力 + 流水线，大规模生产</span></div>
+    <div class="tl"><span class="yr">20 世纪四五十年代</span><b>工业 3.0 · 信息化</b><span class="d">可编程控制器 + 自动化，机器部分替代脑力</span></div>
+    <div class="tl"><span class="yr">2013 年（德国）</span><b>工业 4.0 · 网络化 + 智能化</b><span class="d">CPS 把信息世界和物理世界打通</span></div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card tint-teal">
+      <div class="kicker">定义（背这句就够）</div>
+      <p><b>工业 4.0 = 把信息物理系统 CPS 技术一体化地应用于制造业和物流业，并在工业生产过程中使用物联网与服务技术。</b></p>
+      <p class="muted">关键词拆解：CPS（信息物理系统）+ 一体化应用 + 物联网/服务技术。</p>
+      <p class="ref">课件 P20｜德国 2013 年汉诺威工博会首提（P25）</p>
+    </div>
+    <div class="card tint-amber">
+      <div class="kicker">为什么是德国先提？</div>
+      <p>因为德国在<b>复杂工业过程管理</b>和<b>装备制造</b>上高度专业化 —— 它的强项是"把机器做到极致"，所以它的路线是<b>从设备向上长</b>（自下而上）。</p>
+      <p>而美国的强项是互联网，路线是<b>从互联网向下扎</b>（自上而下）—— 这就是 GE 的"工业互联网"。</p>
+      <p class="ref">课件 P21–24、P15"当汉诺威遇到波士顿"</p>
+    </div>
+  </div>
+
+  <div class="callout info"><span class="ic">愿景</span><b>工业 4.0 的四个"自"：</b>机器与产品具备 <b>自组织、自优化、自配置、自诊断</b> 能力，形成一个由物联网、互联网、云计算连接起来的网络化、分布式智能生产系统。<span class="ref">P29</span></div>
+
+  <h3>4.2 中国制造 2025：三个文件、三步走、十大领域</h3>
+  <table class="tbl">
+    <thead><tr><th style="width:22%">时间</th><th style="width:26%">事件</th><th>要点</th></tr></thead>
+    <tbody>
+      <tr><td>2012.11</td><td>GE 提出"工业互联网"</td><td>美国路线：互联网企业主导，从商业系统向生产系统渗透</td></tr>
+      <tr><td>2013.4</td><td>德国发布"工业 4.0"</td><td>汉诺威工博会，工业界 + 政府联合推进</td></tr>
+      <tr><td>2014.3</td><td>GE、AT&amp;T、思科、IBM 成立工业互联网联盟 IIC</td><td>把概念做成产业联盟与标准</td></tr>
+      <tr><td>2015.5</td><td>国务院发布《中国制造 2025》</td><td>我国工业未来 10 年的发展纲领与顶层设计</td></tr>
+    </tbody>
+  </table>
+
+  <div class="card">
+    <div class="kicker">三步走（考名词解释/简答的高频点）</div>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><b>到 2025 年</b>：制造业整体达到世界制造强国阵营<b>中等水平</b>，迈入制造强国行列。</div>
+      <div class="step"><span class="n">2</span><b>到 2035 年</b>：综合实力进入世界制造强国<b>前列</b>。</div>
+      <div class="step"><span class="n">3</span><b>到新中国成立一百年</b>：制造业大国地位更加巩固。</div>
+    </div>
+    <p class="muted">十大重点领域：新一代信息技术产业、高档数控机床和机器人、航空航天装备、海洋工程装备及高技术船舶、先进轨道交通装备、节能与新能源汽车、电力装备、农机装备、新材料、生物医药及高性能医疗器械。</p>
+  </div>
+
+  <div class="callout warn"><span class="ic">辨析</span><b>三者关系（老师常问）：</b>工业 4.0 是德国的<b>战略愿景</b>，工业互联网是美国的<b>技术路径</b>，中国制造 2025 是中国的<b>国家规划</b>。课件原话：中国制造 2025 相比工业 4.0 与工业互联网"<b>目标更明确、内涵更确切、路线更清晰</b>"，因为它更多地结合了我国国情。<span class="ref">P48</span></div>
+
+  <h3>4.3 工业互联网：先记住"为什么需要它"</h3>
+  <p>传统制造系统有三个天花板，工业互联网就是来拆这三个天花板的 —— 三个问题正好对应三种技术手段，非常好记：</p>
+  <table class="tbl">
+    <thead><tr><th style="width:24%">瓶颈</th><th style="width:38%">问题表现</th><th>破解手段</th></tr></thead>
+    <tbody>
+      <tr><td><b>① 感知深度不足</b></td><td>传统仪表自动化系统只感知过程变量，信息维度低，难以反映物理过程的深层次动态特性</td><td>多路摄像头对<b>温度场</b>建模（从"检测温度点"到"感知温度场"）<span class="ref">P56</span></td></tr>
+      <tr><td><b>② 互联广度不足</b></td><td>跨领域信息孤岛难以互联互通，无法描述领域间复杂关联，决策全局性差</td><td>德国"数字工厂"：设计-生产、工艺-过程、数据互联<span class="ref">P57</span></td></tr>
+      <tr><td><b>③ 分析预见性不足</b></td><td>对工业运行数据挖掘深度不足，决策不准确、盲目</td><td>从<b>反应式控制</b>（坏了再修）到<b>预测式控制</b>（预测性维护）<span class="ref">P58</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="card tint-indigo">
+    <div class="kicker">工业互联网定义（一字别丢）</div>
+    <p>工业互联网是<b>新一代信息技术与生产技术深度融合</b>的产物，它通过<b>人、机、物的深度互联</b>，实现<b>全要素、全生产链、全价值链的全面链接</b>，推动形成新的<b>工业生产制造和服务体系</b>。</p>
+    <p class="muted">一句话本质：<b>IT（信息技术）+ OT（工业控制技术）的深度融合</b>。</p>
+  </div>
+
+  <h4>三大体系：网络是基础、数据是核心、安全是保障</h4>
+  <figure>
+    <svg viewBox="0 0 720 260" role="img" aria-label="工业互联网三大体系与三大闭环">
+      <defs><marker id="a4" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#0e6f63"/></marker></defs>
+      <rect x="30" y="40" width="200" height="180" rx="10" fill="#e7f0ee" stroke="#0e6f63"/>
+      <text x="130" y="70" text-anchor="middle" font-size="15" fill="#0e6f63" font-weight="700">网络（支撑基础）</text>
+      <text x="130" y="98" text-anchor="middle" font-size="12" fill="#3a4640">网络互联 · 标识解析</text>
+      <text x="130" y="118" text-anchor="middle" font-size="12" fill="#3a4640">采集交换 · 反馈控制</text>
+      <text x="130" y="150" text-anchor="middle" font-size="11" fill="#6b7472">相当于"神经系统"</text>
+      <text x="130" y="172" text-anchor="middle" font-size="11" fill="#6b7472">让数据流得动</text>
+
+      <rect x="260" y="40" width="200" height="180" rx="10" fill="#f7eede" stroke="#a9701e"/>
+      <text x="360" y="70" text-anchor="middle" font-size="15" fill="#a9701e" font-weight="700">数据（核心驱动）</text>
+      <text x="360" y="98" text-anchor="middle" font-size="12" fill="#3a4640">数据集成处理</text>
+      <text x="360" y="118" text-anchor="middle" font-size="12" fill="#3a4640">建模 · 仿真 · 分析</text>
+      <text x="360" y="150" text-anchor="middle" font-size="11" fill="#6b7472">相当于"血液与养料"</text>
+      <text x="360" y="172" text-anchor="middle" font-size="11" fill="#6b7472">让价值长得出来</text>
+
+      <rect x="490" y="40" width="200" height="180" rx="10" fill="#f6e3e1" stroke="#a83f38"/>
+      <text x="590" y="70" text-anchor="middle" font-size="15" fill="#a83f38" font-weight="700">安全（重要保障）</text>
+      <text x="590" y="98" text-anchor="middle" font-size="12" fill="#3a4640">设备 · 控制 · 网络</text>
+      <text x="590" y="118" text-anchor="middle" font-size="12" fill="#3a4640">应用 · 数据安全</text>
+      <text x="590" y="150" text-anchor="middle" font-size="11" fill="#6b7472">相当于"免疫系统"</text>
+      <text x="590" y="172" text-anchor="middle" font-size="11" fill="#6b7472">让系统敢连着跑</text>
+
+      <path d="M150 232 L230 232" stroke="#0e6f63" stroke-width="1.6" marker-end="url(#a4)"/>
+      <text x="360" y="248" text-anchor="middle" font-size="12.5" fill="#1c211d">三大优化闭环：面向机器设备运行 / 面向生产运营 / 面向商业活动</text>
+    </svg>
+    <figcaption>图 4-1　工业互联网体系架构（版本 1.0）的三大体系 —— 网络、数据、安全 <span class="ref">P74–75</span></figcaption>
+  </figure>
+
+  <h4>七个视角：同一栋楼，七张平面图</h4>
+  <div class="grid g2">
+    <div class="card">
+      <p><b>网络视角 —— "三网四层"</b>（数据像水往上流，服务像雨往下落）</p>
+      <p class="muted">智能感知层（实体联网：识别、感知、采集）→ 网络互联层（数据联网：传输、汇聚）→ 数据分析层（快速处理、时效分析）→ 开放服务层（服务联网：开放服务反馈生产）。</p>
+      <p class="ref">P65</p>
+    </div>
+    <div class="card">
+      <p><b>云计算视角 —— "端-管-云"</b></p>
+      <p class="muted">端：生产实体（机床、机器人、传感器、无人车）；管：工厂内网络（无线 AP、交换机）+ 工厂外网络（移动网、Internet）；云：工业云平台（数据处理、分析、算法模型、科学决策）。</p>
+      <p class="ref">P66</p>
+    </div>
+    <div class="card">
+      <p><b>平台视角 —— "三层蛋糕"</b></p>
+      <p class="muted">数据采集（泛在感知、多源采集、云端汇聚）→ <b>工业 PaaS</b>（在 IaaS 之上构建的可扩展操作系统，为工业 App 开发提供基础平台）→ <b>工业 APP</b>（把技术、经验、知识、最佳实践模型化 → 软件化 → 再封装）。<b>工业 APP 是关键</b>。</p>
+      <p class="ref">P67</p>
+    </div>
+    <div class="card">
+      <p><b>CPS 视角 —— 五层</b></p>
+      <p class="muted">智能连接层（即插即用、非接触采集）→ 智能分析层（装备健康评估、趋势预测）→ 智能网络层（部件级-系统级网络综合模型）→ 智能认知层（评估、预测、决策协同，<b>人在回路</b>）→ 智能执行层（自重构、自调节、自优化）。</p>
+      <p class="ref">P68</p>
+    </div>
+  </div>
+  <p class="muted">另外三个视角：<b>工业视角</b>（从生产系统到商业系统的智能化，变革牵引）vs <b>互联网视角</b>（从商业系统到生产系统，服务增值带动）；<b>软件视角</b>（软件定义的工业互联网：应用层-平台层-网络层-资源层 + 安全层）。<span class="ref">P63–64、P72–73</span></p>
+
+  <h3>4.4 ★ 工业互联网 vs 消费互联网（四特征表，必背）</h3>
+  <p>这是老师画重点里明确的一条。答题时按"<b>连接对象 → 技术要求 → 技术成熟度 → 发展模式</b>"四步答，一步不落：</p>
+  <table class="tbl">
+    <thead><tr><th style="width:18%">维度</th><th style="width:36%">消费互联网</th><th>工业互联网</th></tr></thead>
+    <tbody>
+      <tr><td><b>连接对象</b></td><td>以<b>人</b>为主</td><td>以<b>物</b>为主，人机物协同</td></tr>
+      <tr><td><b>技术要求</b></td><td>"<b>尽力而为</b>"即可（时延不敏感、允许偶尔丢包）</td><td><b>低延迟、安全可靠</b>（毫秒级、99.999% 可用、故障可能伤人毁设备）</td></tr>
+      <tr><td><b>技术成熟度</b></td><td>核心技术<b>非常成熟</b>，架构清晰</td><td>核心技术<b>待突破</b>，应用落地复杂度高（协议碎片化、OT 设备封闭）</td></tr>
+      <tr><td><b>发展模式</b></td><td>应用门槛低，<b>模式可复制</b>（一套电商模型全球通用）</td><td>应用<b>专业化</b>，<b>无普适发展模式</b>（每个行业、每个厂都要定制）</td></tr>
+    </tbody>
+  </table>
+  <div class="mem"><b>一分钟口诀</b>人→物、尽力而为→低时延可靠、成熟→待突破、可复制→专业化。再补一句结论：<b>工业互联网是互联网的延伸和演进</b>（不是另起炉灶）。</div>
+
+  <h3>4.5 ★ 边缘 AI 与云 AI：把算力搬到数据旁边</h3>
+  <p class="lead">为什么需要边缘？因为工业现场"等不起"：摄像头 30fps，一帧只有 33ms；把 4K 视频全传回云再等结果，产线早就跑过去了。<b>边缘计算的核心思想是：把计算搬到离数据产生地最近的地方。</b></p>
+
+  <figure>
+    <svg viewBox="0 0 740 300" role="img" aria-label="端边云三级架构">
+      <defs>
+        <marker id="a5" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#3b4a86"/></marker>
+        <marker id="a5b" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#a83f38"/></marker>
+      </defs>
+      <!-- cloud -->
+      <ellipse cx="370" cy="58" rx="120" ry="42" fill="#e9ecf7" stroke="#3b4a86"/>
+      <text x="370" y="50" text-anchor="middle" font-size="14.5" fill="#3b4a86" font-weight="700">云：数据中心</text>
+      <text x="370" y="70" text-anchor="middle" font-size="11.5" fill="#4a5568">大模型训练 · 全局优化 · 数据湖</text>
+      <text x="370" y="86" text-anchor="middle" font-size="11" fill="#a83f38">时延 &gt; 100 ms（广域网）</text>
+
+      <!-- edge -->
+      <rect x="220" y="140" width="300" height="72" rx="10" fill="#e7f0ee" stroke="#0e6f63" stroke-width="1.6"/>
+      <text x="370" y="164" text-anchor="middle" font-size="14.5" fill="#0e6f63" font-weight="700">边：基站 / 网关 / 机房（边缘节点）</text>
+      <text x="370" y="184" text-anchor="middle" font-size="11.5" fill="#3a4640">推理 · 融合 · 局部建图 · 模型压缩部署</text>
+      <text x="370" y="201" text-anchor="middle" font-size="11" fill="#a9701e">时延 &lt; 几十 ms（WLAN / 4G / 5G）</text>
+
+      <!-- ends -->
+      <rect x="60" y="238" width="120" height="46" rx="8" fill="#f2f4f2" stroke="#8b9490"/>
+      <text x="120" y="258" text-anchor="middle" font-size="12.5" fill="#3a4640">终端 A</text>
+      <text x="120" y="274" text-anchor="middle" font-size="11" fill="#6b7472">相机 / 传感器</text>
+      <rect x="310" y="238" width="120" height="46" rx="8" fill="#f2f4f2" stroke="#8b9490"/>
+      <text x="370" y="258" text-anchor="middle" font-size="12.5" fill="#3a4640">终端 B</text>
+      <text x="370" y="274" text-anchor="middle" font-size="11" fill="#6b7472">AGV / 机器人</text>
+      <rect x="560" y="238" width="120" height="46" rx="8" fill="#f2f4f2" stroke="#8b9490"/>
+      <text x="620" y="258" text-anchor="middle" font-size="12.5" fill="#3a4640">终端 C</text>
+      <text x="620" y="274" text-anchor="middle" font-size="11" fill="#6b7472">PLC / 机床</text>
+
+      <path d="M370 100 L370 136" stroke="#3b4a86" stroke-width="2" marker-end="url(#a5)"/>
+      <path d="M370 136 L370 102" stroke="#a83f38" stroke-width="2" marker-end="url(#a5b)"/>
+      <text x="386" y="122" font-size="10.5" fill="#6b7472">上传原始/压缩数据</text>
+      <text x="250" y="122" font-size="10.5" fill="#a83f38">下发模型与指令</text>
+      <path d="M120 238 L235 214" stroke="#0e6f63" stroke-width="1.6" marker-end="url(#a5)"/>
+      <path d="M370 238 L370 216" stroke="#0e6f63" stroke-width="1.6" marker-end="url(#a5)"/>
+      <path d="M620 238 L505 214" stroke="#0e6f63" stroke-width="1.6" marker-end="url(#a5)"/>
+    </svg>
+    <figcaption>图 4-2　端-边-云三级计算：越靠近数据，时延越低、算力越小；越往云走，算力越大、时延越高 <span class="ref">05 课件 P10、P16</span></figcaption>
+  </figure>
+
+  <table class="tbl">
+    <thead><tr><th style="width:16%">对比维度</th><th style="width:42%">边缘计算</th><th>云计算</th></tr></thead>
+    <tbody>
+      <tr><td>部署位置</td><td>终端附近的机房、基站、网关</td><td>云计算中心、大型数据中心</td></tr>
+      <tr><td>硬件配置</td><td>资源小型或中等</td><td>资源大型或高端</td></tr>
+      <tr><td>通信方式</td><td>无线局域网、蜂窝 4G/5G</td><td>广域网（Internet 骨干）</td></tr>
+      <tr><td>时间延迟</td><td><b>小于几十毫秒</b></td><td><b>大于一百毫秒</b></td></tr>
+      <tr><td>服务对象</td><td>移动设备、物联网设备</td><td>传统互联网应用</td></tr>
+    </tbody>
+  </table>
+
+  <div class="grid g2">
+    <div class="card tint-teal">
+      <div class="kicker">计算卸载三种形态</div>
+      <p><b>端边协同</b>：终端把重任务 → 边缘节点（本课程主角）。<br>
+      <b>云边协同</b>：边缘把训练/全局优化 → 云。<br>
+      <b>边边协同</b>：边缘节点之间互相分担。</p>
+      <p class="muted">卸载什么？模型卸载、数据卸载、计算迁移三类。</p>
+    </div>
+    <div class="card tint-amber">
+      <div class="kicker">一句话理解"为什么边缘 AI 更强"</div>
+      <p>云 AI 是"<b>通用但远</b>"：模型大、见得多，可网络一跳就是几十上百毫秒，还怕断网；边缘 AI 是"<b>专用且近</b>"：模型小、只干一件事，但就在设备旁边。</p>
+      <p>工业场景真正的约束常常不是算力，而是<b>时延、带宽、隐私和断网可用性</b>——这四条恰好都是边缘赢。</p>
+    </div>
+  </div>
+
+  <h3>4.6 数字孪生：给物理世界做一个"活的镜像"</h3>
+  <p class="lead">名字的来历要记准：<b>2003 年 Michael Grieves 首次提出</b>概念（当时叫"信息镜像模型 Information Mirroring Model"），之后十年没有成果发表；<b>2010 年 NASA 演讲</b>提到，<b>2011 年 3 月美国空军研究实验室 AFRL 白皮书</b>明确指出数字孪生体，<b>2014 年 NASA 的 Digital Twin 白皮书</b>定义了未来飞行器范例 —— 所以"最早提出"和"最早成功应用"是两个人/机构，别写混。</p>
+
+  <div class="card tint-indigo">
+    <div class="kicker">定义（NASA/AFRL 版，考试用这个）</div>
+    <p>数字孪生是<b>充分利用物理模型、传感器更新、运行历史等数据</b>，集成<b>多学科、多物理量、多尺度、多概率</b>的仿真过程，从而<b>反映相对应实体全生命周期过程</b>的虚拟映射。</p>
+    <p class="muted">初期三部分：物理空间的实体产品 + 虚拟空间的虚拟产品 + 虚实之间的连接数据和信息。</p>
+  </div>
+
+  <h4>从三维到五维：陶飞五维模型 DT = (PE, VE, Ss, DD, CN)</h4>
+  <figure>
+    <svg viewBox="0 0 720 330" role="img" aria-label="数字孪生五维模型">
+      <defs><marker id="a6" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#7a3d63"/></marker></defs>
+      <!-- Ss top -->
+      <rect x="270" y="16" width="180" height="54" rx="9" fill="#f3e6ee" stroke="#7a3d63"/>
+      <text x="360" y="38" text-anchor="middle" font-size="13.5" fill="#7a3d63" font-weight="700">Ss 服务</text>
+      <text x="360" y="57" text-anchor="middle" font-size="10.5" fill="#4a5568">Function, Input, Output, QoS, State</text>
+
+      <!-- DD center -->
+      <circle cx="360" cy="176" r="52" fill="#f7eede" stroke="#a9701e" stroke-width="1.6"/>
+      <text x="360" y="172" text-anchor="middle" font-size="14" fill="#a9701e" font-weight="700">DD 孪生数据</text>
+      <text x="360" y="192" text-anchor="middle" font-size="10.5" fill="#4a5568">Dp·Dv·Ds·Dk·Df</text>
+
+      <!-- PE left -->
+      <rect x="30" y="120" width="170" height="104" rx="9" fill="#e7f0ee" stroke="#0e6f63"/>
+      <text x="115" y="144" text-anchor="middle" font-size="13.5" fill="#0e6f63" font-weight="700">PE 物理实体</text>
+      <text x="115" y="166" text-anchor="middle" font-size="11" fill="#3a4640">各子系统 + 传感器</text>
+      <text x="115" y="186" text-anchor="middle" font-size="11" fill="#3a4640">采集设备与环境数据</text>
+      <text x="115" y="208" text-anchor="middle" font-size="10.5" fill="#6b7472">如风力机：叶片/齿轮箱/发电机</text>
+
+      <!-- VE right -->
+      <rect x="520" y="104" width="176" height="136" rx="9" fill="#e9ecf7" stroke="#3b4a86"/>
+      <text x="608" y="128" text-anchor="middle" font-size="13.5" fill="#3b4a86" font-weight="700">VE 虚拟实体</text>
+      <text x="608" y="150" text-anchor="middle" font-size="11.5" fill="#3a4640">VE = (G, P, B, R)</text>
+      <text x="608" y="170" text-anchor="middle" font-size="11" fill="#3a4640">G 几何模型</text>
+      <text x="608" y="188" text-anchor="middle" font-size="11" fill="#3a4640">P 物理模型</text>
+      <text x="608" y="206" text-anchor="middle" font-size="11" fill="#3a4640">B 行为模型</text>
+      <text x="608" y="224" text-anchor="middle" font-size="11" fill="#3a4640">R 规则模型</text>
+
+      <!-- CN dashed -->
+      <path d="M200 172 L306 172" stroke="#7a3d63" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#a6)"/>
+      <path d="M414 172 L520 172" stroke="#7a3d63" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#a6)"/>
+      <path d="M360 70 L360 122" stroke="#7a3d63" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#a6)"/>
+      <text x="360" y="288" text-anchor="middle" font-size="12" fill="#7a3d63">CN 连接：CN = (CN_SD, CN_PD, CN_VD, CN_PS, CN_VS, CN_PV) 六类接口，保证虚实实时同步、数据互驱</text>
+      <text x="360" y="312" text-anchor="middle" font-size="11" fill="#6b7472">连接的作用：① 使物理设备、虚拟设备、服务保持交互一致同步 ② 使三者产生的数据实时存入孪生数据并反过来驱动三者运行</text>
+    </svg>
+    <figcaption>图 4-3　数字孪生五维模型（陶飞等）—— 从"物理 + 虚拟 + 连接"三部分，扩展为五维 <span class="ref">P300–312</span></figcaption>
+  </figure>
+
+  <div class="grid g3">
+    <div class="card"><div class="kicker">为什么加 Ss</div><p class="muted">光有模型没用，得能<b>对外提供服务</b>：优化物理设备、测试与矫正虚拟模型。</p></div>
+    <div class="card"><div class="kicker">为什么加 DD</div><p class="muted">物理数据 + 虚拟数据 + 服务数据 + 知识 + 融合衍生数据，是模型的"燃料"。</p></div>
+    <div class="card"><div class="kicker">为什么加 CN</div><p class="muted">没有实时连接，孪生体就是一张死照片；有了连接才能"随动"。</p></div>
+  </div>
+
+  <h4>数字孪生车间 DTS：三层模型 + 三步运行机制</h4>
+  <div class="grid g2">
+    <div class="card">
+      <div class="kicker">三层（从下往上长）</div>
+      <div class="steps">
+        <div class="step"><span class="n">1</span><b>单元级 DT（设备）</b>：可计算、可交互、可延展、可决策。</div>
+        <div class="step"><span class="n">2</span><b>系统级 DT（产线）</b>：自组织、自配置、自决策、自优化。</div>
+        <div class="step"><span class="n">3</span><b>复杂系统 DT（车间）</b>：全面感知、深度分析、科学决策、精准执行。</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="kicker">运行机制（数据驱动，逐级最优）</div>
+      <div class="steps">
+        <div class="step"><span class="n">①</span><b>生产要素配置最优</b>：对生产要素管理迭代优化。</div>
+        <div class="step"><span class="n">②</span><b>生产计划最优</b>：虚拟车间对计划仿真迭代优化。</div>
+        <div class="step"><span class="n">③</span><b>生产过程最优</b>：对实际生产过程实时迭代优化。</div>
+      </div>
+      <p class="ref">P317–318｜信息空间演变四阶段：无交互 → 有交互 → 实时交互融合 → 深度融合</p>
+    </div>
+  </div>
+
+  <div class="callout info"><span class="ic">应用</span><b>数字孪生已有 11 个领域、45 个细分类的应用</b>（电力、航空航天、制造、医疗、城市、农业、船舶、油气、建筑、汽车、环境）。研究国家以<b>美国、中国、德国</b>为主；按阶段看，<b>产中（生产阶段）和产后（服务阶段）研究多，产前（设计阶段）相对少</b>。<span class="ref">P303–304</span></div>
+
+  <h3>4.7 工业大模型：把"会说话"变成"会干活"</h3>
+  <div class="grid g2">
+    <div class="card tint-teal">
+      <div class="kicker">概念阶梯（一层层往下套）</div>
+      <p>人工智能 ⊃ 机器学习 ⊃ 深度学习 ⊃ <b>大模型</b>（预训练的基础模型：海量数据 + 大算力 + 大参数）⊃ <b>GPT</b>（生成式预训练）。</p>
+      <p class="muted"><b>大模型</b>：在海量数据和计算资源基础上预训练出来、具有大参数规模的深度学习模型。<br><b>AIGC</b>：能生成文本/图片/视频的智能技术，大模型提供技术手段。<br><b>AGI</b>：AI 终极目标，具备认知、理解、推理、学习、创造与社会协作能力。</p>
+    </div>
+    <div class="card tint-amber">
+      <div class="kicker">工业大模型 = 工业 + 大模型</div>
+      <p>以 <b>Transformer</b> 为基础框架，在大量通用数据上预训练（参数一般十亿以上），再叠加工业知识与工业软件/装备融合。</p>
+      <p class="muted">两条协同路径：<b>工业大模型</b>（泛化强、单模型应对多任务、低成本运维、快速迭代）＋ <b>工业专用小模型</b>（特定任务效果更好、可轻量化部署）。二者不是替代关系。</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="kicker">★ 适用边界：大模型并不是万金油（三个条件同时满足才适合）</div>
+    <div class="grid g3">
+      <div><p><b>大场景</b></p><p class="muted">工业场景具备一定通用性，涉及关联复杂的智能任务。</p></div>
+      <div><p><b>大语料</b></p><p class="muted">基础数据/语料/规则约束充足，数据边界直接影响决策效果。</p></div>
+      <div><p><b>问题边界清晰</b></p><p class="muted">结果存在于封闭信息环境，不依赖语料之外的信息。</p></div>
+    </div>
+  </div>
+
+  <table class="tbl">
+    <thead><tr><th style="width:20%">核心能力</th><th style="width:32%">相对传统 AI 的变革</th><th>典型工业应用</th></tr></thead>
+    <tbody>
+      <tr><td>语言理解与推理</td><td>从"预制型对话"到与设备/系统自然交互</td><td>工业问答、设备维保助手、文档检索</td></tr>
+      <tr><td>生成创作</td><td>从"规则式生成"到"涌现式"生成</td><td>PLC 代码生成、CAD 草图、HMI 生成</td></tr>
+      <tr><td>识别 / 模拟 / 预测</td><td>从"局部建模预测"到基于全局信息的高精度预测优化</td><td>预测性维护、缺陷检测、生产优化</td></tr>
+      <tr><td>多模态</td><td>从"单一格式处理"到多格式综合转化分析</td><td>异常图像 + 故障机理融合诊断</td></tr>
+    </tbody>
+  </table>
+
+  <div class="grid g2">
+    <div class="card">
+      <div class="kicker">三条技术路线（覆盖不同粒度）</div>
+      <table class="tbl" style="font-size:13px">
+        <tbody>
+          <tr><td><b>通用工业大模型</b></td><td>以理解并管理通用工业知识为目的，云端开源，覆盖工业全领域</td></tr>
+          <tr><td><b>行业大模型</b></td><td>以服务工业垂直行业为目的（钢铁、石化、煤炭），私有化部署</td></tr>
+          <tr><td><b>场景大模型</b></td><td>以解决细分场景问题为目的（研发仿真、质检、安全生产），私有化部署</td></tr>
+        </tbody>
+      </table>
+      <p class="ref">"一"个本质（制造业数字化网络化智能化的新质体）、"二"条路径、"三"大类型、"四"大要素（数据·算力·模型·知识）、"四"类产品形态（知识智能·业务智能·具身智能·体系智能）、"五"大典型场景（生成化研发·精准化生产·智辅化管理·增值化服务·具身化设备）P118–119</p>
+    </div>
+    <div class="card tint-red">
+      <div class="kicker">四大挑战（简答很好用）</div>
+      <p><b>① 低时效性</b>：认知决策依赖历史训练数据，对动态工业问题效果差。<br>
+      <b>② 低可信度（幻觉）</b>：知识广博但精度低，而工业场景要求 99%+ 甚至 100%；机器视觉可"机器换人"且 ROI 清晰，大模型准确率约 80%。<br>
+      <b>③ 场景选择难</b>：怎么用、怎么创新不清晰，ROI 无法直接判断。<br>
+      <b>④ 工程化难</b>：工业语料匮乏、私有化成本高、系统集成难。</p>
+      <p class="muted">应对：建标准（数据标准规范）· 定政策（顶层设计）· 促产业（与智能设备/工业软件/工业互联网融合）· 研技术（关键共性、场景应用、安全保障）· 拓应用。</p>
+      <p class="ref">P127–129</p>
+    </div>
+  </div>
+
+  <div class="card tint-indigo">
+    <div class="kicker">★ 大语言模型怎么和物联网结合？（综合题答题骨架，25 分题）</div>
+    <p>按"<b>四层映射</b>"来写，天然对得上 IoT 三层架构，阅卷老师一眼看到结构：</p>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><b>感知层：让 LLM 变成"能读传感器的嘴"</b>——多模态大模型直接理解图像/声音/点云，或用 LLM 把自然语言需求翻译成查询（"把冷库温度高于 8℃ 的记录找出来"→ SQL/DSL）；再用 LLM 做异常数据清洗与语义标注，解决传感器数据"海量、异构、低质"的问题。</div>
+      <div class="step"><span class="n">2</span><b>网络层：让 LLM 参与"管网络"</b>——用 RAG + 运维知识库做网络故障诊断与配置生成；用 LLM Agent 编排边缘节点的卸载决策，把"人配策略"变成"语言下指令"。</div>
+      <div class="step"><span class="n">3</span><b>智能计算层：LLM 当"总调度 + 知识中枢"</b>——挂知识库（RAG）解决幻觉；把 LLM 作为 Agent 的大脑调用工具（数据库、仿真、控制接口）；小模型（蒸馏/量化）下沉到边缘做实时推理，云端大模型做全局优化 —— 这就是<b>云边端协同的"大模型 + 小模型"分工</b>。</div>
+      <div class="step"><span class="n">4</span><b>闭环与安全：</b>人机协同（人在回路审批关键动作）、数据不出厂（私有化部署）、设置置信度阈值与回退规则（低于阈值转人工）。<b>务必写"不把 LLM 直接放进控制回路"</b>——时效性与可靠性不达标，这正是上面四大挑战。</div>
+    </div>
+    <p class="muted">举例落点（挑一个写具体）：矿山巡检机器人用 LLM 做"自然语言派单 + 多模态异常识别 + 报告自动生成"；或数字孪生 + AIGC 生成虚拟工况做训练数据。</p>
+  </div>
+
+  <div class="callout warn"><span class="ic">易错</span>
+    <b>①</b> 工业 4.0 是<b>德国</b>提出（2013 汉诺威），工业互联网是<b>GE/美国</b>提出（2012.11），中国制造 2025 是<b>2015.5 国务院</b>。<br>
+    <b>②</b> 数字孪生<b>概念</b>是 Grieves 2003 提出，<b>工程应用</b>是 NASA/AFRL 2011 推动，别都写成 NASA。<br>
+    <b>③</b> 五维模型是 (PE, VE, Ss, DD, CN) 五个字母，<b>Ss 是服务不是软件</b>，<b>CN 是连接不是网络</b>。<br>
+    <b>④</b> 工业互联网四特征别只答"人 vs 物"，另外三条（尽力而为 vs 低时延可靠、成熟 vs 待突破、可复制 vs 专业化）才是得分点。
+  </div>
+</div>
+</section>
+
+
+<!-- ============ 05 前沿专题 ============ -->
+<section id="ch5">
+  <div class="wrap">
+    <div class="ch-head">
+      <div class="ch-no">05</div>
+      <div class="ch-title"><h2>前沿专题：端边协同 · 具身智能 · 地下空间定位</h2><p>具身智能与 SLAM · 边缘计算与卸载 · 非视距 UWB · 多智能体协同</p></div>
+      <div class="ch-tag">综合题素材</div>
+    </div>
+
+    <p>这一讲是老师自己的科研工作（煤矿井下救援机器人），看起来「很论文」，但考试的用法很明确：<b>它是「边缘 AI」「具身智能」「定位技术」三个考点的活案例</b>。答题时把「挑战 → 思路 → 方法 → 效果」四段拎出来，就是标准的分析题结构。</p>
+
+    <h3>5.1　具身智能：智能必须有「身体」<span class="ref">名词解释级</span></h3>
+    <div class="card">
+      <p class="lead">具身智能（Embodied Intelligence）：<b>智能体通过身体与环境的动态交互，实现自主学习和进化</b>。核心在于<b>感知、行为与决策的深度融合</b>；而智能体对<b>自身位置与周围环境</b>的感知，是其一切能力的基础与前提。</p>
+    </div>
+    <div class="grid g3" style="margin-top:14px">
+      <div class="card tint-teal"><span class="kicker">Step 1</span><h4>感知</h4><p class="muted" style="font-size:13px;margin:0">我是谁、我在哪、周围是什么（定位 + 建图 + 识别）</p></div>
+      <div class="card tint-amber"><span class="kicker">Step 2</span><h4>决策</h4><p class="muted" style="font-size:13px;margin:0">路径规划、任务分配、避障（在边缘/云上算）</p></div>
+      <div class="card tint-indigo"><span class="kicker">Step 3</span><h4>行动</h4><p class="muted" style="font-size:13px;margin:0">执行并改变环境，环境变化又成为新的感知输入 → 闭环</p></div>
+    </div>
+    <div class="mem"><b>与传统 AI 的区别一句话：</b>传统 AI 在「离线数据」上学习，输出符号结论；具身智能在「物理世界」中试错，输出动作并承担后果。所以它必须解决<b>实时性、鲁棒性、真实世界的分布漂移</b>——这正是端边协同要解决的问题。</div>
+
+    <h3>5.2　SLAM：具身智能的「定位 + 建图」底座</h3>
+    <div class="grid g2">
+      <div class="card">
+        <h4>SLAM 是什么</h4>
+        <p style="margin-bottom:6px"><b>S</b>imultaneous <b>L</b>ocalization <b>A</b>nd <b>M</b>apping，<b>即时定位与建图</b>：利用传感器在估计<b>自身位姿</b>的同时构建<b>环境地图</b>。</p>
+        <p class="muted" style="font-size:13px;margin:0">为什么需要它：自主导航、路径规划、实时避障、安全巡检、智能运输、灾害探测与救援——没有位姿和地图，后面全都无从谈起。</p>
+      </div>
+      <div class="card">
+        <h4>经典 SLAM 三段式</h4>
+        <ol style="margin-bottom:0">
+          <li><b>前端里程计</b>：特征提取/匹配、点云配准（视觉光流、ICP），估计相邻帧运动</li>
+          <li><b>后端优化</b>：最大后验估计、位姿图优化、卡尔曼滤波，抑制累积误差</li>
+          <li><b>闭环检测</b>：识别「回到老地方」，把漂移一把拉回</li>
+        </ol>
+      </div>
+    </div>
+    <p class="muted" style="font-size:13px">传感器组合决定流派：<b>视觉 SLAM</b>（相机，便宜、纹理依赖）、<b>激光 SLAM</b>（LiDAR，精度高、结构依赖）、<b>视觉惯性 VIO</b>、<b>激光惯性 LIO</b>，以及把三者绑在一起的<b>多模态融合 SLAM</b>。</p>
+
+    <div class="callout warn"><div class="ic">!</div><div><b>井下为什么难：</b>照度不均 + 纹理缺失 → <b>视觉 SLAM 急剧退化</b>；粉尘弥漫 + 结构单一（长直巷道）→ <b>激光 SLAM 严重累积漂移</b>。单一传感器在退化场景下必然失效，这是「多模态融合」的根本动机。</div></div>
+
+    <h3>5.3　边缘计算 vs 云计算：为什么要把算力搬到「边上」<span class="ref">高频分析题</span></h3>
+    <table class="tbl">
+      <thead><tr><th style="width:16%">对比维度</th><th style="width:42%">边缘计算</th><th>云计算</th></tr></thead>
+      <tbody>
+        <tr><td class="term">部署位置</td><td>终端附近的机房、基站、网关、边缘服务器</td><td>云计算中心、大型数据中心</td></tr>
+        <tr><td class="term">硬件配置</td><td>资源小型或中等</td><td>资源大型或高端</td></tr>
+        <tr><td class="term">通信方式</td><td>无线局域网、4G/5G</td><td>广域网</td></tr>
+        <tr><td class="term">传输时延</td><td><b>小于几十毫秒</b></td><td><b>大于一百毫秒</b></td></tr>
+        <tr><td class="term">服务对象</td><td>移动设备、物联网设备</td><td>传统互联网应用</td></tr>
+        <tr><td class="term">典型能力</td><td>实时推理、数据脱敏、就近决策</td><td>大规模训练、全局调度、长期存储</td></tr>
+      </tbody>
+    </table>
+
+    <figure>
+      <svg viewBox="0 0 840 250" role="img" aria-label="端边云三层协同架构">
+        <defs><marker id="ar5" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#7a3d63"/></marker></defs>
+        <g font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif">
+          <rect x="30" y="90" width="200" height="70" rx="10" fill="#e3f0ec" stroke="#0e6f63" stroke-opacity=".4"/>
+          <text x="130" y="118" text-anchor="middle" font-size="14" font-weight="700" fill="#0e6f63">终端层</text>
+          <text x="130" y="140" text-anchor="middle" font-size="11.5" fill="#41564f">传感器 · 机器人 · 摄像头</text>
+
+          <rect x="320" y="90" width="200" height="70" rx="10" fill="#f7ecd9" stroke="#a9701e" stroke-opacity=".4"/>
+          <text x="420" y="118" text-anchor="middle" font-size="14" font-weight="700" fill="#a9701e">边缘层</text>
+          <text x="420" y="140" text-anchor="middle" font-size="11.5" fill="#6b5a3c">边缘服务器 / 基站 / 网关</text>
+
+          <rect x="610" y="90" width="200" height="70" rx="10" fill="#e7e9f5" stroke="#3b4a86" stroke-opacity=".4"/>
+          <text x="710" y="118" text-anchor="middle" font-size="14" font-weight="700" fill="#3b4a86">云层</text>
+          <text x="710" y="140" text-anchor="middle" font-size="11.5" fill="#4b5172">数据中心 / 大模型训练</text>
+
+          <line x1="232" y1="112" x2="316" y2="112" stroke="#7a3d63" stroke-width="2" marker-end="url(#ar5)"/>
+          <text x="274" y="102" text-anchor="middle" font-size="11" fill="#7a3d63">数据上传</text>
+          <line x1="316" y1="140" x2="232" y2="140" stroke="#7a3d63" stroke-width="2" marker-end="url(#ar5)"/>
+          <text x="274" y="158" text-anchor="middle" font-size="11" fill="#7a3d63">模型下发</text>
+
+          <line x1="522" y1="112" x2="606" y2="112" stroke="#7a3d63" stroke-width="2" marker-end="url(#ar5)"/>
+          <text x="564" y="102" text-anchor="middle" font-size="11" fill="#7a3d63">聚合/训练</text>
+          <line x1="606" y1="140" x2="522" y2="140" stroke="#7a3d63" stroke-width="2" marker-end="url(#ar5)"/>
+          <text x="564" y="158" text-anchor="middle" font-size="11" fill="#7a3d63">全局模型</text>
+
+          <text x="420" y="218" text-anchor="middle" font-size="12" fill="#6d726c">端边协同（实时响应） · 云边协同（训练与全局优化） · 边边协同（多边缘负载均衡）</text>
+        </g>
+      </svg>
+      <figcaption><b>图 5-1</b>　端—边—云三层：时延敏感的任务下沉到边缘，重训练与全局优化留在云上</figcaption>
+    </figure>
+
+    <div class="card tint-teal">
+      <h4 style="margin-top:0">计算卸载（Computation Offloading）三种形态</h4>
+      <ul style="margin-bottom:0">
+        <li><b>端边协同</b>：终端只做采集与轻量推理，重任务传到边缘服务器——本讲 SLAM 用的就是这条路</li>
+        <li><b>云边协同</b>：边缘负责推理，云负责大规模训练与模型更新</li>
+        <li><b>边边协同</b>：多个边缘节点之间分担负载、共享地图</li>
+      </ul>
+    </div>
+
+    <h3>5.4　端边协作的多模态融合 SLAM：一个完整的「挑战—方法—效果」案例</h3>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><div><b>挑战：</b>多模态融合虽然让精度提升 40% 以上，但<b>算不动</b>——Jetson 级板载设备只有 5 FPS，系统延迟 &gt;180 ms，内存占用 &gt;60%。</div></div>
+      <div class="step"><div class="n">2</div><div><b>难点：</b>VIO 与 LIO 是<b>相互依赖的紧耦合任务</b>（视觉优化用到激光的平面，激光运动补偿用到惯导），加上传感器退化、端边算力不均衡，很难简单「切一刀」。</div></div>
+      <div class="step"><div class="n">3</div><div><b>方法一 · 细粒度解耦重构：</b>移动端保留激光跟踪 + 局部建图，边缘端做视觉优化 + 全局建图；把 LIO/VIO 拆成 Track/Update/Append 等功能模块，按耗时与数据依赖决定谁上云。<b>室内卸载 LIO 降 77.5 ms，卸载 VIO 降 107.8 ms</b>。</div></div>
+      <div class="step"><div class="n">4</div><div><b>方法二 · 基于位姿不确定性的自适应卸载：</b>用 <b>D-最优性</b>理论量化位姿不确定性（最大化 <b>log det</b> 信息矩阵），在通信与算力受限下求「卸载哪些帧/模块最能降低不确定性」，属于 NP 难的约束非子模优化，用 AdaptSLAM 近似求解。</div></div>
+      <div class="step"><div class="n">5</div><div><b>方法三 · 多模态融合位姿图优化：</b>同时构造<b>顺序边</b>（相邻帧）、<b>融合边</b>（激光与视觉的关联）、<b>闭环边</b>（回环），统一最小化残差，压低累积漂移、提高全局一致性。</div></div>
+      <div class="step"><div class="n">6</div><div><b>效果：</b>NTU-VIRAL 上平均定位精度 <b>9.2 cm</b>、平均延迟 <b>119 ms</b>，较 Fast-LIVO 精度提升 26%、较 R3LIVE 延迟降低 32%；煤矿实景用低成本固态雷达做到 <b>6.7 cm / 16 fps</b>，精度提升 45%。</div></div>
+    </div>
+    <div class="mem"><b>这个案例的通用答法：</b>「感知任务重 → 端上算不动 → 拆任务（解耦）→ 挑着传（不确定性/优先级）→ 边上合（图优化）→ 指标验证（精度/延迟/内存）」。任何「边缘 AI 落地」类综合题都能套。</div>
+
+    <h3>5.5　非视距 UWB 定位：当「看不见」成为常态</h3>
+    <div class="grid g2">
+      <div class="card">
+        <h4>为什么选 UWB</h4>
+        <ul style="margin-bottom:0">
+          <li><b>时空分辨率高</b>：纳秒级窄脉冲，多径可分辨</li>
+          <li><b>穿透能力强</b>、抗干扰</li>
+          <li>能给 SLAM 提供<b>全局绝对坐标</b>，抑制相对位姿漂移（井下无 GPS）</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>痛点：NLOS 遮挡</h4>
+        <p style="margin-bottom:6px">人员、墙体、金属、木箱遮挡 → 首达径被削弱/延迟 → <b>测距正偏差</b>，定位精度急剧下降；且不同材料的影响不同。</p>
+        <p class="muted" style="font-size:13px;margin:0">传统方法难以对<b>多通道</b>（多种遮挡类型）做识别与缓解。</p>
+      </div>
+    </div>
+    <div class="grid g3" style="margin-top:4px">
+      <div class="card"><span class="kicker">Method 1</span><h4>CNN 多通道识别/缓解</h4><p class="muted" style="font-size:13px;margin:0">用轻量 CNN 处理 1×350 的信道脉冲响应（CIR），分类遮挡类型并回归测距误差；比 Transformer 更适合一维信号、推理更快。</p></div>
+      <div class="card"><span class="kicker">Method 2</span><h4>边缘半监督自训练</h4><p class="muted" style="font-size:13px;margin:0">井下标签难采，用高置信度<b>伪标签</b>扩充训练集；训练放边缘服务器，识别与缓解在终端实时跑（33 ms）。</p></div>
+      <div class="card"><span class="kicker">Method 3</span><h4>距离补偿 ESKF</h4><p class="muted" style="font-size:13px;margin:0">把补偿后的距离送入误差状态卡尔曼滤波，与 IMU 融合；比 EKF/GGMF 精度更高且计算量更小。</p></div>
+    </div>
+    <div class="callout"><div class="ic">数</div><div>定位 RMSE 在室内走廊 <b>9.6 cm</b>、煤矿巷道 <b>13.9 cm</b>，较现有方法提升 15% 以上；多通道识别准确率 <b>98.1%</b>；95% 的测距误差在 10 cm 内。</div></div>
+
+    <h3>5.6　多智能体协同 SLAM：从「一个机器人」到「一群机器人」</h3>
+    <p>单机器人覆盖慢、易受阻，多机协同可提升监测、勘探与救援效率。但直接把 CCM-SLAM、SwarmMap 堆上去会崩：</p>
+    <table class="tbl">
+      <thead><tr><th style="width:26%">问题</th><th style="width:30%">表现（课件实测）</th><th>对策</th></tr></thead>
+      <tbody>
+        <tr><td class="term">缺乏直接相对约束</td><td>绝对轨迹误差随机器人数量增长，&gt;0.4 m</td><td>用 <b>UWB 测距</b>构造相对距离约束，做联合位姿图优化</td></tr>
+        <tr><td class="term">边缘服务器算力瓶颈</td><td>系统延迟 &gt;250 ms、内存 &gt;60 GB</td><td><b>基于请求优先级的任务调度</b>，关键帧优先</td></tr>
+        <tr><td class="term">频繁交互的传输延迟</td><td>带宽需求 &gt;100 MB/s</td><td><b>最大延迟约束的自适应传输</b>：移动端先评估状态，只传必要数据</td></tr>
+      </tbody>
+    </table>
+
+    <div class="mem"><b>一句话总结这一讲：</b>具身智能要「动」，就得先知道「我在哪、周围是什么」；井下让单传感器和单机器人都不够用，于是<b>多模态融合</b>补感知、<b>端边协同</b>补算力、<b>UWB 相对测距</b>补全局一致性。三条主线，正好对应「感知—计算—协同」。</div>
+  </div>
+</section>
+
+
+<section id="exam">
+<div class="wrap">
+  <div class="ch-head">
+    <div class="ch-no">06</div>
+    <div class="ch-title"><h2>大题答题模板：按得分点写，不按篇幅写</h2><p>简答 40 分 / 5 题 · 分析 35 分 / 3 题 · 综合 25 分 / 2 题</p></div>
+    <div class="ch-tag">考场模板</div>
+  </div>
+
+  <p class="lead">老师已说明综合题"<b>无标准答案</b>"（如"大语言模型和物联网怎么结合，设计一个方案"）。没有标准答案 ≠ 没有评分标准。这种题给分靠的是<b>结构完整、层次清晰、有具体落点</b>，而不是把知道的都堆上去。</p>
+
+  <div class="card tint-teal">
+    <div class="kicker">通用三步法（所有大题都适用）</div>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><b>先给定义/结论</b>（1–2 句，把关键词写全，这是"踩点分"）。<b>先戴帽子，再穿衣服。</b></div>
+      <div class="step"><span class="n">2</span><b>再讲机制/过程</b>（分点、编号、每点一个小标题，用"①…②…③…"）。阅卷是按点给分，点必须能被一眼看到。</div>
+      <div class="step"><span class="n">3</span><b>最后补对比、举例或图</b>（"与传统 X 相比…"／"例如在矿山场景中…"／画一个三层框图）。这一步是拉开分差的地方。</div>
+    </div>
+  </div>
+
+  <div class="callout info"><span class="ic">分值</span>简答约 <b>8 分/题</b> → 3~4 个要点即可，别写小作文；分析约 <b>11~12 分/题</b> → 必须有过程/公式/对比；综合 <b>12.5 分/题</b> → 必须有方案框架 + 分层 + 一个具体场景，最好画图。</div>
+
+  <h3>6.1 简答题：五个高频题的"成品答案"</h3>
+
+  <div class="card">
+    <div class="kicker">Q1 · 为什么 CSMA/CD 不能直接用于无线局域网？<span class="tag">必考级</span></div>
+    <p><b>① 无法有效冲突检测。</b>无线网卡是半双工，发送时天线发出的信号强度远大于接收信号，无法一边发一边听；且无线信号动态范围极大，碰撞时的微小功率变化检测不到。<br>
+    <b>② 存在隐蔽站问题。</b>相距较远的两个站彼此听不到，却可能同时向同一个 AP 发送，冲突发生在接收端而不是发送端，发送方根本察觉不到。<br>
+    <b>③ 冲突代价高、范围不可控。</b>无线冲突会让整个覆盖区内的接收都失败（"冲突传播"），不像有线只在冲突域局部；因此必须"<b>尽量避免冲突</b>"而不是"检测后重发"，于是改用 <b>CSMA/CA（冲突避免）</b>：先监听、再预约（RTS/CTS）、用 ACK 确认。</p>
+  </div>
+
+  <div class="card">
+    <div class="kicker">Q2 · RSSI 与 CSI 的区别，为什么 CSI 更适合感知？</div>
+    <p><b>RSSI</b> 是接收信号强度指示，一个<b>标量</b>（单位 dBm），表示所有多径分量的叠加功率，粒度粗、多径叠加后"一平均就没了信息"，且不同网卡定义不一，<b>易获取</b>。<br>
+    <b>CSI</b> 是信道状态信息，描述每个子载波上的<b>幅度与相位</b>，是一个 K×N×M 的<b>复数矩阵</b>（子载波×天线×链路），<b>细粒度</b>，能刻画多径指纹；但需改驱动/专用设备才能采集。<br>
+    <b>结论</b>：RSSI 适合粗粒度存在检测与测距趋势；CSI 在<b>固定位置稳定、相邻位置可区分</b>，适合精细动作识别、呼吸/心跳检测、隔墙感知。</p>
+  </div>
+
+  <div class="card">
+    <div class="kicker">Q3 · ToA、TDoA、RToF 三种测距方式的区别</div>
+    <table class="tbl">
+      <thead><tr><th style="width:14%">方式</th><th style="width:26%">测量量</th><th style="width:30%">公式</th><th>对同步的要求</th></tr></thead>
+      <tbody>
+        <tr><td><b>ToA</b></td><td>单程传播时间 t₂−t₁</td><td>d = c·(t₂−t₁)</td><td>收发双方必须<b>严格时间同步</b>（1μs 误差 = 300m）</td></tr>
+        <tr><td><b>TDoA</b></td><td>两路信号到达时间差 Δt</td><td>双接收机：双曲线交点；双信号：d ≈ v声·Δt</td><td>接收机之间同步即可，<b>发送端不必与接收端同步</b></td></tr>
+        <tr><td><b>RToF</b></td><td>往返时间 Tround 与处理时间 Treply</td><td>d = c·(Tround − Treply)/2</td><td><b>无需两端同步</b>，只需测本地往返</td></tr>
+      </tbody>
+    </table>
+    <p class="muted">答题加分句：RToF 用"往返"消掉了时钟偏差，代价是引入处理时延误差，需要标定 Treply。</p>
+  </div>
+
+  <div class="card">
+    <div class="kicker">Q4 · NTP 原理，以及为什么不适合无线传感器网络</div>
+    <p><b>原理</b>：客户端与服务器交换四个时戳 T1（客户端发）、T2（服务器收）、T3（服务器回）、T4（客户端收），假设往返路径对称，则<br>
+    时钟偏差 <b>offset = [(T2−T1) + (T3−T4)] / 2</b>，往返时延 <b>delay = (T4−T1) − (T3−T2)</b>。该式与服务器处理时间无关，只与往返对称性有关。</p>
+    <p><b>不适合 WSN 的原因</b>：① 链路质量差、丢包率高，多次交换难以完成；② 拓扑动态变化，层次结构难维持；③ 依赖外部 UTC 基准（GPS/原子钟），传感器节点不具备；④ 协议开销大、报文长，与节点能量/带宽受限矛盾；⑤ 节点无全局标识、数量巨大，逐节点同步成本过高。<br>
+    <b>于是</b>改用与 MAC 层解耦的 RBS（接收者-接收者）或用 MAC 打时戳的 TPSN（发送者-接收者）。</p>
+  </div>
+
+  <div class="card">
+    <div class="kicker">Q5 · 边缘 AI 与云 AI 的差异，为什么工业场景需要边缘？</div>
+    <p><b>差异</b>：部署位置（终端附近 vs 数据中心）、硬件（小型中等 vs 大型高端）、通信（WLAN/4G/5G vs 广域网）、时延（<b>&lt;几十 ms vs &gt;100 ms</b>）、服务对象（移动/物联网设备 vs 传统互联网应用）。<br>
+    <b>工业需要边缘的四条理由</b>：① <b>实时性</b>——控制回路要求毫秒级，云往返已超时；② <b>带宽</b>——多路高清视频/点云全上传不现实；③ <b>可靠性</b>——工厂断网仍需运行（本地自治）；④ <b>隐私与安全</b>——工艺数据不出厂。<br>
+    <b>结论</b>：不是"边缘取代云"，而是<b>端-边-云协同</b>：边缘做实时推理与数据预处理，云做大模型训练与全局优化。</p>
+  </div>
+
+  <h3>6.2 分析题：过程要写"可复述"的程度</h3>
+
+  <div class="card tint-amber">
+    <div class="kicker">Q6 · 叙述 ZigZag 的工作过程并说明其优点 <span class="tag">画重点</span></div>
+    <p><b>背景</b>：无线冲突导致丢包，被丢的包往往<b>连续成串</b>而非随机散落，传统"整包重传"或"等长间隔重传"效率低。</p>
+    <p><b>过程（三步）</b>：① 接收端发现某段连续丢包后<b>只针对丢失段</b>发起解码请求，而不是重传整个包；② 发送端<b>重新编码</b>丢失段的后续数据并再次发送；③ 接收端把新收到的片段与之前缓存的片段<b>拼接/解码</b>，从而"绕过"那次冲突把数据补齐。</p>
+    <p><b>优点</b>：把"一次冲突导致整包报废"变成"只补冲突的那一小段"，<b>无需改变 MAC 协议</b>、对上层透明；实测吞吐提升约 25%，丢包率可从 72% 降到 0.7%。<b>代价</b>：接收端需要缓存与解码开销，且要求冲突有局部性。</p>
+  </div>
+
+  <div class="card tint-amber">
+    <div class="kicker">Q7 · 序列定位为什么不能直接用 RSSI 值？维度不一致时如何借助"成对关系"计算？</div>
+    <p><b>不能直接用 RSSI 的三条理由</b>：RSSI 与距离<b>非单调</b>（多径导致近处反而弱）；同一强度可能对应<b>多个距离</b>；等强度的点<b>不构成圆</b>（各向异性），所以"距离圆求交"的思路失效。</p>
+    <p><b>改用序列</b>：每个节点把自己 1 跳邻居按 RSSI <b>降序排列</b>，得到"位置序列"——排序本身比绝对值稳健，因为多径对同一节点的所有邻居影响相似。</p>
+    <p><b>维度不一致的问题</b>：两个节点邻居数不同，序列长度不同，欧氏距离/余弦相似度都<b>没有定义</b>。<b>解法</b>：不看"值"，看"<b>相对次序</b>"——对两个序列做成对比较，统计<b>顺序翻转的对数</b>（node-pair flip），得到<b>特征距离 SD</b>；对显式邻居计权重 1、疑似邻居计 0.5。理论上 SD 与两点连线<b>穿过中垂线的邻居数</b>成正比，因此与物理距离单调相关。再规整化（除以 K(K−1)/2 并乘 √K）得 RSD，即可跨节点比较。<b>意义</b>：RSD 只做"距离估计"，不做完整坐标定位，因此<b>不需要洪泛、不需要信标</b>，可集中也可分布计算。</p>
+  </div>
+
+  <div class="card tint-amber">
+    <div class="kicker">Q8 · APIT 与 DV-Hop 的对比（免测距家族的两条路线）</div>
+    <table class="tbl">
+      <thead><tr><th style="width:16%">维度</th><th style="width:42%">DV-Hop</th><th>APIT</th></tr></thead>
+      <tbody>
+        <tr><td>核心思想</td><td>用<b>跳数 × 平均每跳距离</b>估计距离，再多边定位</td><td>用<b>三角形内点测试</b>判断是否在某三个信标围成的三角形内，取所有包含自己的三角形的重叠区质心</td></tr>
+        <tr><td>三阶段</td><td>①洪泛算最小跳数 ②信标互算平均每跳距离并广播 ③未知节点算距离并多边定位</td><td>①收集信标信息 ②PIT/近似 PIT 测试每一组三角形 ③格子扫描（Grid Scan）求重叠区质心</td></tr>
+        <tr><td>依赖</td><td>网络连通性与跳数分布，<b>不需要高密度</b></td><td>需要<b>较高节点密度</b>（否则邻居不足无法判断进出）</td></tr>
+        <tr><td>误差来源</td><td>平均每跳距离在各向异性网络中偏差大；改进用无偏估计准则校正</td><td>边界效应（靠边的节点无法被三角形覆盖）、密度依赖、PIT 误判</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>6.3 综合题：两套可直接套用的方案骨架</h3>
+
+  <div class="card tint-indigo">
+    <div class="kicker">Q9 · 设计"大语言模型 + 物联网"的智能矿山巡检方案（25 分题示范）</div>
+    <p><b>第一步：一句话总起。</b>"本方案面向矿山巷道巡检，采用<b>端-边-云三级架构</b>，把大语言模型作为<b>交互层与决策编排层</b>，把小模型作为<b>实时感知层</b>，实现'自然语言下达任务—多模态自主巡检—结构化报告回传'的闭环。"</p>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><b>感知层</b>：巡检机器人搭载相机、激光雷达、IMU、气体与温湿度传感器；UWB/激光 SLAM 提供位置；多模态模型（视觉+点云）做异常识别（设备缺陷、积水、人员违规）。</div>
+      <div class="step"><span class="n">2</span><b>网络层</b>：井下 5G/WiFi6 + 边缘网关；采用<b>细粒度任务解耦</b>，把重计算（全局建图、视觉优化）卸载到边缘服务器，机器人端保留实时跟踪（如本课程案例：卸载后延迟降低 77.5~107.8ms）。</div>
+      <div class="step"><span class="n">3</span><b>智能计算层（LLM 的位置）</b>：LLM 做三件事——① <b>任务理解</b>：把"3 号巷道查一下皮带机"转成巡检路线与传感器配置；② <b>知识问答</b>：RAG 外挂矿山安全规程与设备手册，回答"这台风机上次故障原因"；③ <b>报告生成</b>：把多模态识别结果与位姿数据组织成带位置的巡检报告。</div>
+      <div class="step"><span class="n">4</span><b>安全与可信</b>：LLM <b>不进实时控制回路</b>（时延与幻觉不满足要求）；关键动作人在回路审批；置信度低于阈值转人工；数据私有化部署、工艺数据不出矿。</div>
+      <div class="step"><span class="n">5</span><b>效果与评估</b>：给出可量化指标——定位精度（cm 级）、端到端时延（&lt;200ms）、缺陷识别召回率、报告生成时间从小时级到分钟级。</div>
+    </div>
+    <p class="muted"><b>加分句</b>：方案本质是"<b>大模型管语义、小模型管像素；云管训练、边管推理</b>"，正好对应工业大模型的适用边界（大场景、大语料、问题边界清晰）。</p>
+  </div>
+
+  <div class="card tint-indigo">
+    <div class="kicker">Q10 · 数字孪生车间的构建思路（另一个高频综合方向）</div>
+    <p><b>总起</b>：按五维模型 DT=(PE, VE, Ss, DD, CN) 逐维落地，落在车间尺度就是 DTS。</p>
+    <div class="steps">
+      <div class="step"><span class="n">①</span><b>PE 物理实体</b>：设备、产线、人员、环境 + 传感网（振动、温度、电流、视觉）；用 IIHub 类感知接入装置实现即插即用、协议解析。</div>
+      <div class="step"><span class="n">②</span><b>VE 虚拟实体</b>：几何模型（三维建模）+ 物理模型（力学/热学仿真）+ 行为模型（启停、加工节拍）+ 规则模型（工艺约束、决策逻辑）。</div>
+      <div class="step"><span class="n">③</span><b>DD 孪生数据</b>：物理数据、虚拟数据、服务数据、知识（工艺机理）、融合衍生数据，统一数据总线与接口。</div>
+      <div class="step"><span class="n">④</span><b>Ss 服务</b>：面向物理设备的（监控、优化、预测性维护）与面向虚拟设备的（模型校准、仿真测试）。</div>
+      <div class="step"><span class="n">⑤</span><b>CN 连接</b>：六类接口保证虚实实时同步，数据能驱动三者运行。</div>
+      <div class="step"><span class="n">⑥</span><b>运行机制</b>：生产要素配置最优 → 生产计划最优 → 生产过程最优（三级迭代优化）。</div>
+    </div>
+    <p class="muted"><b>收尾</b>：价值在于把"事后维修"变成"预测性维护"、把"经验排产"变成"仿真排产"，即课件所说从<b>反应式控制</b>走向<b>预测式控制</b>。</p>
+  </div>
+
+  <div class="callout warn"><span class="ic">提醒</span>综合题最忌讳只谈概念。哪怕方案不完美，也要写出<b>具体设备、具体协议、具体指标、具体场景</b>——"某矿巷道 + 5G + 激光 SLAM + 200ms"比"利用先进技术提升智能化水平"高一个档次。</div>
+</div>
+</section>
+
+
+<section id="quiz">
+<div class="wrap">
+  <div class="ch-head">
+    <div class="ch-no">07</div>
+    <div class="ch-title"><h2>课堂练习 21 题：填空 + 解析</h2><p>雨课堂《第十三次课》 · 21 题 · 原卷无答案</p></div>
+    <div class="ch-tag">练习</div>
+  </div>
+
+  <p class="lead">这 21 道填空跨越了感知、通信、存储、物流、建筑与 WSN 六块内容，属于"<b>覆盖面考试</b>"——难度不高，但漏一个就白丢分。建议做法：<b>先盖住答案自测一遍</b>，只标出错的题，考前只看错题。</p>
+
+  <div class="quiz-cover">
+    <div class="pills">
+      <span class="pill t">感知与情境 6 题</span>
+      <span class="pill t">无线与 3G 3 题</span>
+      <span class="pill a">存储 4 题</span>
+      <span class="pill a">物流/建筑 3 题</span>
+      <span class="pill r">WSN 4 题</span>
+      <span class="pill">WLAN 四要素 1 题</span>
+    </div>
+    <button onclick="document.body.classList.toggle('hide-ans')">👁 显示 / 隐藏所有答案</button>
+  </div>
+
+  <table class="tbl q-table" onclick="if(event.target.classList.contains('ans'))event.target.classList.add('reveal')">
+    <thead><tr><th style="width:5%">#</th><th style="width:46%">题目</th><th style="width:22%">答案</th><th>为什么是它</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>RFID 利用射频信号通过空间耦合（交变磁场或电磁场）实现无接触信息传递，并通过所传递的信息达到 <u>　</u> 的目的。</td><td class="ans">自动识别（非接触识别）</td><td>RFID 的落脚点是"识别"，不是"通信"——它是自动识别技术（与条码、磁卡并列），只是用射频代替了光/磁。</td></tr>
+
+      <tr><td>2</td><td>RFID 标签根据是否内置电源，可分为 <u>　</u> 标签、主动式标签和半主动式标签。</td><td class="ans">被动式</td><td>三分法的依据是"<b>有没有电源</b>"：无源=被动式（靠读写器电磁场取能）；有源=主动式（自己发信号，距离远）；半主动=有电池但只在响应时用，通信仍靠反射。</td></tr>
+
+      <tr><td>3</td><td>传感器一般由 <u>　</u> 、转换元件和基本电路组成。</td><td class="ans">敏感元件</td><td>三者是"感受 → 变换 → 调理输出"的链条：敏感元件感受被测量，转换元件把非电量转成电信号，基本电路放大/滤波/输出。</td></tr>
+
+      <tr><td>4</td><td><u>　</u> 是指传感器中能直接感受被测（物理）量的部分。</td><td class="ans">敏感元件</td><td>题干中"直接感受"就是敏感元件的定义关键词；转换元件是"转换"，别混。</td></tr>
+
+      <tr><td>5</td><td>关于情境感知建模的研究可分为两大类：基于 <u>　</u> 的方法和基于逻辑的方法。</td><td class="ans">本体</td><td>本体（Ontology）用类、属性、关系形式化描述"人-地-时-事"，可推理可共享；另一类用逻辑规则（if-then）推理。记忆：<b>本体管"是什么"，逻辑管"怎么推"</b>。</td></tr>
+
+      <tr><td>6</td><td>情境感知接口包含上下文信息元组、动作元组、推导上下文和基于 <u>　</u> 的情境表达式。</td><td class="ans">规则</td><td>四个成分：描述状态（上下文元组）、描述动作（动作元组）、推理出高层状态（推导上下文）、用规则把"状态→动作"绑定起来。</td></tr>
+
+      <tr><td>7</td><td>无线网络用户是指具备无线通信能力，并可将无线通信信号转化为有效信息的 <u>　</u> 。</td><td class="ans">终端设备</td><td>注意主语是"用户"，在无线网络的术语里"用户"指的不是人，而是<b>终端设备</b>（站）。</td></tr>
+
+      <tr><td>8</td><td>无线连接是指无线网络用户与基站或者无线网络用户之间用以传输 <u>　</u> 的通路。</td><td class="ans">数据（信息）</td><td>"连接/链路"是通路，"通路"跑的东西是数据/信息。对应 WLAN 四要素里的<b>无线介质 WM</b>。</td></tr>
+
+      <tr><td>9</td><td><u>　</u> 是基于无线传感器网络的，是人体上的或移植到人体内的生物传感器共同形成的一个无线网络。</td><td class="ans">无线体域网（WBAN / BAN）</td><td>关键词"人体上/体内"。它是 WSN 在医疗方向的分支，节点是穿戴式/植入式生物传感器。</td></tr>
+
+      <tr><td>10</td><td><u>　</u> 是指在该网络中端到端的路径通常很难建立，消息传播具有很大延时，使得基于 TCP/IP 的协议、无线 Ad-hoc 中面向端到端的路由协议变得失效。</td><td class="ans">无线传感器网络（WSN）</td><td>这是 WSN "以数据为中心、无全局 ID、能量受限"的必然结果：不能维持端到端连接，只能逐跳转发/以数据为中心路由（如定向扩散）。</td></tr>
+
+      <tr><td>11</td><td>CDMA 系统是与 GSM 系统并列的第二大移动通信系统，其采用的 <u>　</u> 技术同时也是第三代移动系统的基础。</td><td class="ans">扩频</td><td>CDMA（码分多址）的本质是<b>扩频</b>+正交码区分用户；3G 三标准全部沿用它，所以说 3G 的基础是扩频。</td></tr>
+
+      <tr><td>12</td><td>我国采用的三种 3G 标准分别是 TD-SCDMA、<u>　</u> 和 CDMA2000。</td><td class="ans">WCDMA</td><td>记法：<b>TD-SCDMA</b>（中国提出，时分+同步）、<b>WCDMA</b>（欧洲/全球最广）、<b>CDMA2000</b>（美国高通）。</td></tr>
+
+      <tr><td>13</td><td><u>　</u> 实现了计算机内存储到存储子系统的跨越，其优点在于管理容易、成本较低、结构也相对简单。</td><td class="ans">NAS（网络附加存储）</td><td>"跨越"指存储从机箱内走到网络上；NAS 是"<b>文件级</b>、即插即用、便宜简单"，所以对应"管理容易成本低"。</td></tr>
+
+      <tr><td>14</td><td><u>　</u> 将网络作为存储实体，更容易实现文件级别的共享。</td><td class="ans">SAN（存储区域网络）</td><td>按教材原句填 SAN。务必分清：<b>NAS 面向文件</b>（走 TCP/IP，共享目录）；<b>SAN 面向块</b>（走光纤通道，像本地磁盘）。若考辨析题按这个说。</td></tr>
+
+      <tr><td>15</td><td>在关系数据库中，<u>　</u> 不仅定义了数据库的结构，而且提供了查询数据和修改数据的方法。</td><td class="ans">关系模型（SQL）</td><td>"定义结构"=关系模式（表/属性/约束）；"查询与修改"=SQL。答"关系模型"或"SQL"均可，写"关系模型（SQL）"最稳。</td></tr>
+
+      <tr><td>16</td><td>数据库技术在 WSN 中的重要性体现在如何管理网络中产生的 <u>　</u> 。</td><td class="ans">海量数据</td><td>WSN 的特点就是数据"海量、时空相关、冗余大"，所以需要以数据为中心的存储与查询（如 TinyDB）。</td></tr>
+
+      <tr><td>17</td><td>现代物流的发展经历了四个阶段：粗放型物流 → 系统化物流 → 电子化物流 → <u>　</u> 物流。</td><td class="ans">智能化</td><td>四阶段的关键词：粗放（人扛车拉）→ 系统（流程整合）→ 电子（信息系统）→ 智能（数据驱动决策）。</td></tr>
+
+      <tr><td>18</td><td><u>　</u> 的发展呈现精准化、智能化和协同化的特点。</td><td class="ans">现代物流</td><td>把三"化"记成"<b>准、智、协</b>"，主体是现代物流（不是物联网）。</td></tr>
+
+      <tr><td>19</td><td>物联网的感知、识别、通信和 <u>　</u> 实现了建筑内各种信息的采集、分析、综合决策和控制。</td><td class="ans">计算</td><td>四个动词刚好对应四层能力：感知（采）、识别（认）、通信（传）、计算（算与决）。</td></tr>
+
+      <tr><td>20</td><td>相对于传统 <u>　</u> 方式，无线传感网具有监测范围广、持续时间长、感知能力强、信息传递及时等特点。</td><td class="ans">监测</td><td>对比对象是"传统监测方式"（人工巡检/有线监测）。四个优点正好是 WSN 相对人工巡检的卖点。</td></tr>
+
+      <tr><td>21</td><td>无线局域网由 <u>　</u> 、 <u>　</u> 、 <u>　</u> 、 <u>　</u> 四部分组成。</td><td class="ans">站 STA · 接入点 AP · 无线介质 WM · 分布式系统 DS</td><td>这是<b>4 分题</b>，四个词一个都不能少、不能错字。逻辑：STA 是用户、AP 是桥、WM 是空中的路、DS 是把多个 AP 连起来的有线骨干。</td></tr>
+    </tbody>
+  </table>
+
+  <div class="grid g2">
+    <div class="card tint-teal">
+      <div class="kicker">从这 21 题反推：老师偏爱考什么</div>
+      <p class="muted">① <b>组成类</b>（传感器三部分、WLAN 四要素）——考"分几块、分别叫什么"；<br>
+      ② <b>分类类</b>（RFID 按电源、情境建模分两类、3G 三标准）——考"按什么分、分成哪几种"；<br>
+      ③ <b>对比类</b>（WSN vs 传统监测、NAS vs SAN）——考"和谁比、强在哪"；<br>
+      ④ <b>演进类</b>（物流四阶段、3G 技术基础）——考"先后顺序与发展主线"。</p>
+    </div>
+    <div class="card tint-amber">
+      <div class="kicker">最容易写错的四个字</div>
+      <p class="muted"><b>①"敏感元件"</b>不是"传感元件"；<br>
+      <b>②"被动式"</b>不是"无源式"（虽同义，按课件词写）；<br>
+      <b>③"扩频"</b>不是"码分"（码分多址是系统名，扩频是技术名）；<br>
+      <b>④"智能计算层"</b>——本次课件把 IoT 第三层叫"智能计算层"，不要写成"应用层"。</p>
+    </div>
+  </div>
+</div>
+</section>
+
+
+<section id="check">
+<div class="wrap">
+  <div class="ch-head">
+    <div class="ch-no">08</div>
+    <div class="ch-title"><h2>考前自检 · 数字速记 · 易混对照</h2><p>考前 40 分钟只看这三张表</p></div>
+    <div class="ch-tag">冲刺</div>
+  </div>
+
+  <p class="lead">复习到最后，"会不会"已经不是问题，"<b>记不记得住</b>"才是。这一节只做三件事：<b>用打勾确认覆盖</b>、<b>用数字表锁死细节</b>、<b>用对照表分辨近义词</b>。</p>
+
+  <h3>8.1 考点自检清单（按老师画的重点逐条覆盖）</h3>
+  <div class="check">
+    <label><input type="checkbox"><span><b>绪论</b>｜能说出物联网定义四要素（ITU 2005）与三大特征，能画三层概念模型并说明"智能计算层"为什么不是"应用层"</span></label>
+    <label><input type="checkbox"><span><b>绪论</b>｜能列出传感器数据 7 个特点（海量、多源异构、时空相关、噪声、冗余、稀疏、流式）</span></label>
+    <label><input type="checkbox"><span><b>绪论</b>｜能区分"基于传感器的感知"与"无传感器感知（无线感知）"，说清 WiFi 雷达的四大优势</span></label>
+    <label><input type="checkbox"><span><b>WLAN</b>｜能按时间顺序说出 802.11 → b → a → g → n → ac → ax 的关键速率与关键技术</span></label>
+    <label><input type="checkbox"><span><b>WLAN</b>｜能从 5 个维度对比 RSSI 与 CSI，并解释"固定位置稳定、相邻位置可区分"</span></label>
+    <label><input type="checkbox"><span><b>WLAN</b>｜能画隐蔽站/暴露站示意图，说出 CSMA/CD 不适用的 3 条理由</span></label>
+    <label><input type="checkbox"><span><b>WLAN</b>｜能完整叙述 CSMA/CA：物理+虚拟载波监听、退避、RTS/CTS、ACK</span></label>
+    <label><input type="checkbox"><span><b>WLAN</b>｜能背 SIFS &lt; PIFS &lt; DIFS（10/30/50μs）并解释"RTS 没有优先权"</span></label>
+    <label><input type="checkbox"><span><b>WLAN</b>｜能叙述 ZigZag 三步过程与优点、代价</span></label>
+    <label><input type="checkbox"><span><b>WSN</b>｜能给出 WSN 定义（五关键词）并说出节点四模块、通信模块四状态及能耗排序</span></label>
+    <label><input type="checkbox"><span><b>WSN</b>｜能说出 WSN 与 Ad-hoc 的六点区别，并指出最本质区别是"首要目标是能源高效"</span></label>
+    <label><input type="checkbox"><span><b>WSN</b>｜能写 E = k·d^n（2&lt;n&lt;4）并解释为什么用多跳短传</span></label>
+    <label><input type="checkbox"><span><b>WSN</b>｜能说出层次式/分簇式/LEACH/UNPF 的基本思路与"至多 2 跳"结论</span></label>
+    <label><input type="checkbox"><span><b>WSN</b>｜能解释 Flooding 的内爆、重叠、资源盲目，以及数据融合的好处与代价</span></label>
+    <label><input type="checkbox"><span><b>定位</b>｜能画出定位技术分类树（测距/免测距、绝对/相对、集中/分布…）</span></label>
+    <label><input type="checkbox"><span><b>定位</b>｜能写 ToA / TDoA / RToF / AoA 公式并说明各自对同步的要求，会算 2μs→600m</span></label>
+    <label><input type="checkbox"><span><b>定位</b>｜能说明三边/多边定位原理（方程数=变量数，超定用最小二乘）</span></label>
+    <label><input type="checkbox"><span><b>定位</b>｜能叙述 DV-Hop 三阶段并做"平均每跳距离 → 距离 → 多边定位"的算例</span></label>
+    <label><input type="checkbox"><span><b>定位</b>｜能叙述 APIT：PIT 内点测试 + 三角形覆盖 + Grid Scan 质心，及其三个不足</span></label>
+    <label><input type="checkbox"><span><b>定位</b>｜能解释序列定位为何改用排序、维度不一致时如何用成对翻转（SD/RSD）</span></label>
+    <label><input type="checkbox"><span><b>时间同步</b>｜能列出六个时延及其是否确定</span></label>
+    <label><input type="checkbox"><span><b>时间同步</b>｜能推导 NTP 的 offset 与 delay 公式，并说明为什么与服务器处理时间无关</span></label>
+    <label><input type="checkbox"><span><b>时间同步</b>｜能说出 NTP 不适合 WSN 的 5 条原因</span></label>
+    <label><input type="checkbox"><span><b>时间同步</b>｜能对比发送者-接收者（TPSN）与接收者-接收者（RBS）：原理、优点、局限</span></label>
+    <label><input type="checkbox"><span><b>新技</b>｜能说出数字孪生定义、五维模型五个字母，以及 DTS 三层与运行机制</span></label>
+    <label><input type="checkbox"><span><b>新技</b>｜能说清工业 4.0 / 工业互联网 / 中国制造 2025 三者的提出者、时间与关系</span></label>
+    <label><input type="checkbox"><span><b>新技</b>｜能背工业互联网 vs 消费互联网四特征</span></label>
+    <label><input type="checkbox"><span><b>新技</b>｜能从 5 个维度对比边缘 AI 与云 AI，并说出计算卸载三种形态</span></label>
+    <label><input type="checkbox"><span><b>新技</b>｜能说明具身智能与传统 AI 的关系（身体+交互+闭环），以及 SLAM 三段式</span></label>
+    <label><input type="checkbox"><span><b>新技</b>｜能给出"LLM + IoT"方案的四层结构与安全边界</span></label>
+  </div>
+
+  <h3>8.2 数字速记表：考场上最怕"大概记得"</h3>
+  <table class="tbl">
+    <thead><tr><th style="width:26%">量</th><th style="width:26%">数值</th><th>记法</th></tr></thead>
+    <tbody>
+      <tr><td>光速与距离换算</td><td>1 μs ↔ 300 m</td><td>c≈3×10⁸ m/s，2μs 往返 600m 单程 300m</td></tr>
+      <tr><td>声速与 TDoA</td><td>Δt = 10 ms → 3.4 m</td><td>v声≈340 m/s</td></tr>
+      <tr><td>帧间隔</td><td>SIFS 10μs &lt; PIFS 30μs &lt; DIFS 50μs</td><td>"短-中-长"，每级 +20μs；数值随 802.11 版本/速率变化，比例关系才是考点</td></tr>
+      <tr><td>802.11 速率</td><td>b 11M / a 54M / g 54M / n 600M / ac 6.9G / ax 9.6G</td><td>b 只有 11，a/g 都是 54，n 起用 MIMO，ac 起用 5G 频段+MU-MIMO</td></tr>
+      <tr><td>WSN 通信能耗</td><td>发送 &gt; 接收 &gt; 空闲 ≈ 接收 &gt; 睡眠；E=k·d^n，n≈3</td><td>距离翻倍 → 能耗 ×8，所以多跳短传</td></tr>
+      <tr><td>DV-Hop 三阶段</td><td>3 阶段、至少 3 个信标</td><td>"跳数 → 每跳距离 → 距离"</td></tr>
+      <tr><td>APIT</td><td>3 步、需高密度</td><td>"PIT 测试 → 标记三角形 → 网格扫描"</td></tr>
+      <tr><td>数字孪生五维</td><td>(PE, VE, Ss, DD, CN)</td><td>实体·虚拟·服务·数据·连接</td></tr>
+      <tr><td>工业互联网体系</td><td>3 大体系、3 大闭环</td><td>网络（基础）数据（核心）安全（保障）</td></tr>
+      <tr><td>中国制造 2025</td><td>3 步走、10 大领域</td><td>2025 入列 → 2035 前列 → 百年巩固</td></tr>
+      <tr><td>边缘 vs 云时延</td><td>&lt;几十 ms vs &gt;100 ms</td><td>"近就快，远就慢"</td></tr>
+    </tbody>
+  </table>
+
+  <h3>8.3 易混对照：十对最容易写串的名词</h3>
+  <table class="tbl">
+    <thead><tr><th style="width:30%">容易混的一对</th><th>一句话分开它们</th></tr></thead>
+    <tbody>
+      <tr><td><b>RSSI / CSI</b></td><td>RSSI 是一个数（功率），CSI 是一个矩阵（每个子载波的幅相）。</td></tr>
+      <tr><td><b>CSMA/CD / CSMA/CA</b></td><td>有线能"撞了再退"（检测），无线只能"先躲再发"（避免）。</td></tr>
+      <tr><td><b>隐蔽站 / 暴露站</b></td><td>隐蔽站是"我没听见你在发，所以撞了"；暴露站是"我听见了但其实是别人的事，所以我白等了"。</td></tr>
+      <tr><td><b>基于测距 / 免测距</b></td><td>要不要先把距离量出来：ToA/TDoA 要（range-based），DV-Hop/APIT 不要（range-free）。</td></tr>
+      <tr><td><b>ToA / TDoA</b></td><td>ToA 测"单程绝对时间"要双方同步；TDoA 测"两路到达时间差"只需接收侧同步。</td></tr>
+      <tr><td><b>发送者-接收者 / 接收者-接收者</b></td><td>TPSN 是前者（靠 ACK 往返），RBS 是后者（收同一个信标互比到达时刻）。</td></tr>
+      <tr><td><b>内爆 / 重叠</b></td><td>内爆是"同一份数据被多路径送到同一处"；重叠是"多个节点报了同一件事"。</td></tr>
+      <tr><td><b>工业 4.0 / 工业互联网</b></td><td>德国愿景（自下而上，从设备长）vs 美国路径（自上而下，从互联网扎）。</td></tr>
+      <tr><td><b>数字孪生 / 仿真</b></td><td>仿真是"离线算一次"，孪生是"实时连着你、一直随动"。</td></tr>
+      <tr><td><b>NAS / SAN</b></td><td>NAS 是"网络上的文件夹"（文件级），SAN 是"网络上的硬盘"（块级）。</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout info"><span class="ic">最后</span><b>答题节奏建议：</b>先扫一遍全卷（2 分钟）→ 先写最有把握的简答（建立节奏）→ 分析题留足过程公式 → 综合题先列提纲再写（画图比写字快且得分稳）→ 留 10 分钟回头补漏点。遇到不会的题，<b>把相关的定义、分类、对比先写上去</b>，按点给分的题里，写了就有分。</div>
+
+  <div class="foot">
+    <div>物联网与传感器 · 期末复习手册｜依据《总复习》画重点 + 五个课件 + 课堂练习 21 题整理</div>
+    <div>标注 P 页码对应原课件，便于回看</div>
+  </div>
+</div>
+</section>
+
+
+</main>
+</div>
+
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+  var map = {};
+  links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+  var secs = Array.prototype.slice.call(document.querySelectorAll('section[id]'));
+  function sync() {
+    var y = window.scrollY + 140, cur = secs[0];
+    secs.forEach(function (s) { if (s.offsetTop <= y) cur = s; });
+    links.forEach(function (a) { a.classList.remove('active'); });
+    if (cur && map[cur.id]) map[cur.id].classList.add('active');
+  }
+  window.addEventListener('scroll', sync, { passive: true });
+  window.addEventListener('resize', sync);
+  sync();
+  document.querySelectorAll('.q-table td.ans').forEach(function (td) { td.title = '点击显现'; });
+})();
+</script>
+</body>
+</html>
+
